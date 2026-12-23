@@ -36,7 +36,8 @@ On Windows the commands are the same with WinLibs, a MinGW-w64 package that has 
 3. Check the style: `python3 tools/check_style.py`, and let it repair the layout: `python3 tools/check_style.py --fix`
 4. Let cppcheck 2.22 read the last state of the course, it has to find nothing: `python3 tools/run_cppcheck.py`. `bash tools/install_cppcheck.sh` builds this version.
 
-GitHub builds every change with the oldest and the newest GCC, with Clang, with the sanitizers and with MinGW. The Actions page of the repository shows the results.
+GitHub builds every change with the oldest and the newest GCC, with Clang, with the sanitizers and with MinGW.
+On a Windows computer it builds everything with WinLibs and types the commands of the lectures in PowerShell. The Actions page of the repository shows the results.
 
 ## License
 
