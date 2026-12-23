@@ -1,7 +1,6 @@
 # std::vector
 
-The program keeps the points of a player in a `std::vector`, prints each value with its index
-and adds them up.
+The program keeps lists of values in a `std::vector`, prints them and changes them.
 
 ## Build
 
@@ -20,3 +19,7 @@ On Windows add `-static` at the end of the `g++` command.
     round 2: 4
     round 3: 9
     Total: 20
+    Doubled: 14 8 18
+    game: darts
+    game: cards
+    game: chess
