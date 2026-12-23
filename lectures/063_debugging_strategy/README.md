@@ -1,7 +1,7 @@
 # Debugging strategy
 
-The program adds up the points of a game with a bonus, and its total is wrong on purpose: 39 is
-right. It is used to practise the search for a mistake with `gdb`.
+The program adds up the points of a game with a bonus. The mistake is found with `gdb` and
+repaired, and a test keeps it away.
 
 ## Build
 
@@ -12,9 +12,11 @@ right. It is used to practise the search for a mistake with `gdb`.
 
     ./build/score_hunt
     gdb -q ./build/score_hunt
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\score_hunt.exe`.
+On Windows the program is `build\score_hunt.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
-    Total: 34
+    Total: 39
