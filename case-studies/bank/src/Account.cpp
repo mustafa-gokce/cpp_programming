@@ -19,6 +19,17 @@ bool Account::deposit(const int64_t cents)
     return true;
 }
 
+ResultType Account::withdraw(const int64_t cents)
+{
+    // never more than the balance
+    if (cents > this->balance) {
+        return ResultType::NOT_ENOUGH_MONEY;
+    }
+
+    this->balance -= cents;
+    return ResultType::DONE;
+}
+
 int Account::getNumber() const
 {
     return this->number;
