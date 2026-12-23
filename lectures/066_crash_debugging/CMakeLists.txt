@@ -15,3 +15,9 @@ add_executable(${PROJECT_NAME} main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE
     course_settings
 )
+
+# program that divides by zero when the input is 0
+add_executable(${PROJECT_NAME}_divide divide.cpp)
+target_link_libraries(${PROJECT_NAME}_divide PRIVATE
+    course_settings
+)
