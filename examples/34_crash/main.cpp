@@ -1,0 +1,22 @@
+#include <cstddef>
+#include <iostream>
+#include <vector>
+
+/*
+ * Get the points of one round, the first round has the index 0.
+ */
+int pick(const std::vector<int> &points, std::size_t index);
+
+int main()
+{
+    // wrong on purpose: this program crashes, and we hunt the reason
+    const std::vector<int> points{7, 12, 10};
+
+    std::cout << "Last round: " << pick(points, 3) << "\n";
+}
+
+int pick(const std::vector<int> &points, const std::size_t index)
+{
+    // at() checks the index, and a wrong one ends this program
+    return points.at(index);
+}
