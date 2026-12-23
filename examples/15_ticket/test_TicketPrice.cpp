@@ -2,13 +2,13 @@
 
 #include "TicketPrice.h"
 
-TEST_CASE("On a weekday a ticket costs 5 euros from the age of 6")
+TEST_CASE("At the age of 6 a weekday ticket goes from 0 to 5 euros")
 {
     REQUIRE(ticket::getPrice(5, 1) == 0);
     REQUIRE(ticket::getPrice(6, 1) == 5);
 }
 
-TEST_CASE("On a weekday a ticket costs 10 euros from the age of 18")
+TEST_CASE("At the age of 18 a weekday ticket goes from 5 to 10 euros")
 {
     REQUIRE(ticket::getPrice(17, 1) == 5);
     REQUIRE(ticket::getPrice(18, 1) == 10);
