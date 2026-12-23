@@ -8,3 +8,6 @@ examples/26_square/test_Square.cpp T-102 fixtures come later, the first tests ar
 examples/27_leap_year/LeapYear.cpp C-203 the folders include, src and tests come later, so source files lie flat in the folder
 examples/27_leap_year/test_LeapYear.cpp C-203 the folder tests comes later, so the test file lies flat beside LeapYear.cpp
 examples/27_leap_year/test_LeapYear.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
+examples/15_ticket/TicketPrice.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
+examples/15_ticket/test_TicketPrice.cpp C-203 the folder tests comes later, so the test file lies flat beside TicketPrice.cpp
+examples/15_ticket/test_TicketPrice.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
