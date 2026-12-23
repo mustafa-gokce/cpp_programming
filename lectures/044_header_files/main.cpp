@@ -1,5 +1,6 @@
 #include <iostream>
 
+#include "Limits.h"
 #include "Square.h"
 
 int main()
@@ -9,4 +10,5 @@ int main()
 
     // the calculation stands in Square.cpp, here we only print
     std::cout << number << " squared is " << getSquare(number) << "\n";
+    std::cout << "The largest number allowed is " << MAXIMUM_NUMBER << "\n";
 }
