@@ -3,3 +3,4 @@
 # The path is a file, or a folder with / at the end. The rule is a number of docs/STYLE-CPP.md or docs/STYLE-CMAKE.md.
 lectures/029_sum_count_maximum/main.cpp C-613 functions come later, so everything stands in main
 lectures/034_loops_exercise/main.cpp C-613 functions come later, so everything stands in main
+lectures/035_functions/main.cpp C-308 const references as parameters come in lecture 42
