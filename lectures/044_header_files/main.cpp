@@ -9,6 +9,6 @@ int main()
     static constexpr int number = 5;
 
     // the calculation stands in Square.cpp, here we only print
-    std::cout << number << " squared is " << getSquare(number) << "\n";
+    std::cout << number << " squared is " << square::getSquare(number) << "\n";
     std::cout << "The largest number allowed is " << MAXIMUM_NUMBER << "\n";
 }
