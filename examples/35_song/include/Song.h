@@ -1,6 +1,7 @@
 #ifndef SONG_SONG_H
 #define SONG_SONG_H
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -26,6 +27,13 @@ struct Song
  * The seconds of each song must be 0 or more.
  */
 [[nodiscard]] int getTotalSeconds(const std::vector<Song> &songs);
+
+/*
+ * Get the first song with this title.
+ * The result holds no value when no song has the title.
+ */
+[[nodiscard]] std::optional<Song> getSongWithTitle(const std::vector<Song> &songs,
+                                                   const std::string &title);
 
 } // namespace song
 

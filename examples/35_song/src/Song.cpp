@@ -30,4 +30,17 @@ int getTotalSeconds(const std::vector<Song> &songs)
     return total;
 }
 
+std::optional<Song> getSongWithTitle(const std::vector<Song> &songs, const std::string &title)
+{
+    // the first song with this title ends the search
+    for (const Song &song : songs) {
+        if (song.title == title) {
+            return song;
+        }
+    }
+
+    // no song has this title
+    return std::nullopt;
+}
+
 } // namespace song
