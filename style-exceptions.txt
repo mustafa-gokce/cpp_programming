@@ -22,3 +22,4 @@ examples/30_words/test_TextTools.cpp T-102 fixtures come later, the first tests 
 examples/33_score_hunt/Score.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
 examples/33_score_hunt/test_Score.cpp C-203 the folder tests comes later, so the test file lies flat beside Score.cpp
 examples/33_score_hunt/test_Score.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
+examples/26_square/CMakeLists.txt M-205 the lecture writes the warnings and checks of the g++ command into the project itself
