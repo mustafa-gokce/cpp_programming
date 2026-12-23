@@ -5,9 +5,6 @@ lectures/006_cout/main.cpp C-506 the program is older than the rule, comments co
 lectures/008_int_variables/main.cpp C-506 the program is older than the rule, comments come in lecture 15
 lectures/008_int_variables/main.cpp C-607 the program is older than the rule, const comes in lecture 13
 lectures/009_integer_division/main.cpp C-506 the program is older than the rule, comments come in lecture 15
-lectures/009_integer_division/main.cpp C-607 the program is older than the rule, const comes in lecture 13
 lectures/010_assignment/main.cpp C-506 the program is older than the rule, comments come in lecture 15
 lectures/011_decimal_numbers/main.cpp C-506 the program is older than the rule, comments come in lecture 15
-lectures/011_decimal_numbers/main.cpp C-607 the program is older than the rule, const comes in lecture 13
 lectures/012_strings/main.cpp C-506 the program is older than the rule, comments come in lecture 15
-lectures/012_strings/main.cpp C-607 the program is older than the rule, const comes in lecture 13
