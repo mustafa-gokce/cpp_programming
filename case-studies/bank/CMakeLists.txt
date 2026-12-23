@@ -10,9 +10,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # settings of every target of the course
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 
-# money of the bank, written as a text
+# money and accounts of the bank
 add_library(${PROJECT_NAME}_lib
     include/Money.h src/Money.cpp
+    include/Account.h src/Account.cpp
 )
 target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
@@ -30,6 +31,7 @@ enable_testing()
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
 add_executable(${PROJECT_NAME}_test
     tests/test_Money.cpp
+    tests/test_Account.cpp
 )
 target_link_libraries(${PROJECT_NAME}_test PRIVATE
     ${PROJECT_NAME}_lib
