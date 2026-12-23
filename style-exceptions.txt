@@ -1,10 +1,13 @@
 # Places where a lecture has to show what a rule of the style forbids, one on each line:
 #   path rule reason
 # The path is a file, or a folder with / at the end. The rule is a number of docs/STYLE-CPP.md or docs/STYLE-CMAKE.md.
-examples/26_square/Square.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
+examples/26_square/CMakeLists.txt M-403 the test joins the project in L074, until then CMake builds only the program
+examples/26_square/include/Square.h C-210 the namespace keeps its name square, so that the code of the earlier lectures stays as it is
+examples/26_square/src/Square.cpp C-210 the namespace keeps its name square, so that the code of the earlier lectures stays as it is
+examples/26_square/include/Limits.h C-202 the header holds only a constant, so it has no source file
+examples/26_square/include/Limits.h C-210 the constant stays outside the namespace, so that the code of the earlier lectures stays as it is
 examples/catch C-201 Catch2 in two files for the tests before CMake, a folder that every program uses and no project
-examples/26_square/test_Square.cpp C-203 the folder tests comes later, so the test file lies flat beside Square.cpp
-examples/26_square/test_Square.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
+examples/26_square/tests/test_Square.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
 examples/27_leap_year/LeapYear.cpp C-203 the folders include, src and tests come later, so source files lie flat in the folder
 examples/27_leap_year/test_LeapYear.cpp C-203 the folder tests comes later, so the test file lies flat beside LeapYear.cpp
 examples/27_leap_year/test_LeapYear.cpp T-102 fixtures come later, the first tests are plain TEST_CASE

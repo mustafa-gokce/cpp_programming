@@ -1,6 +1,6 @@
 #include <catch2/catch_all.hpp>
 
-#include "Square.h"
+#include "../include/Square.h"
 
 TEST_CASE("The square of 3 is 9")
 {
