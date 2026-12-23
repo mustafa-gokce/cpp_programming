@@ -2,16 +2,16 @@
 
 int main()
 {
-    int total = 0;
-    int price = 120;
-    total = total + price;
-    std::cout << "Total: " << total << " cents\n";
+    // the prices of the shopping, in cents
+    const int breadPrice = 120;
+    const int cheesePrice = 250;
+    const int applePrice = 80;
 
-    price = 250;
-    total = total + price;
+    // add one price after the other and show each new total
+    int total = breadPrice;
     std::cout << "Total: " << total << " cents\n";
-
-    price = 80;
-    total += price;
+    total += cheesePrice;
+    std::cout << "Total: " << total << " cents\n";
+    total += applePrice;
     std::cout << "Total: " << total << " cents\n";
 }
