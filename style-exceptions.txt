@@ -1,3 +1,4 @@
 # Places where a lecture has to show what a rule of the style forbids, one on each line:
 #   path rule reason
 # The path is a file, or a folder with / at the end. The rule is a number of docs/STYLE-CPP.md or docs/STYLE-CMAKE.md.
+lectures/029_sum_count_maximum/main.cpp C-613 functions come later, so everything stands in main
