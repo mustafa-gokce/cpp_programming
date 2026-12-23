@@ -1,6 +1,6 @@
 # Functions
 
-The program prints a small menu and calls a function for each line of stars.
+The program prints a small menu and calls functions for the titles and the lines of stars.
 
 ## Build
 
@@ -20,3 +20,7 @@ On Windows add `-static` at the end of the `g++` command.
     Tea:  2 euros
     Cake: 3 euros
     ********************
+    Drinks
+    ********************
+    Water: 1 euro
+    **********
