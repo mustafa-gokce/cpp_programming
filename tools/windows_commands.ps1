@@ -118,8 +118,14 @@ Invoke-Part 'L032 end of the input' {
 }
 
 Invoke-Part 'L049 L050 first test' {
-    Copy-Item "$repository/examples/catch", "$repository/examples/26_square" $Folder -Recurse
+    Copy-Item "$repository/examples/catch" $Folder -Recurse
+
+    # the folder as it is in these lectures, all files side by side and each header included by its name
+    New-Item -ItemType Directory "$Folder/26_square"
     Set-Location "$Folder/26_square"
+    foreach ($file in Get-ChildItem "$repository/examples/26_square/*/*") {
+        (Get-Content $file) -replace '"\.\./include/', '"' | Set-Content $file.Name -Encoding ascii
+    }
     Invoke-Typed 'cd ../catch'
     Invoke-Typed 'g++ -std=c++17 -c catch_amalgamated.cpp'
     Add-Check 'Catch2 is built with one command' ((Invoke-Typed 'ls') -match 'catch_amalgamated\.o$')
