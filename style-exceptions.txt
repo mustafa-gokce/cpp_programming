@@ -30,3 +30,5 @@ examples/36_order_status/include/OrderStatus.h C-210 the short namespace order i
 examples/36_order_status/src/OrderStatus.cpp C-210 the short namespace order is enough, order_status::OrderStatus would make every line very long
 examples/36_order_status/tests/test_OrderStatus.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
 examples/36_order_status/CMakeLists.txt M-205 the lecture needs the warning for a missing case in the plain cmake build of the learner
+examples/37_tank/main.cpp C-212 the first class stays beside main, header and source file come two lectures later
+examples/37_tank/main.cpp C-401 the members get their first value in the class until the next lecture writes the constructor
