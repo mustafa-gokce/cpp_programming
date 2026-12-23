@@ -1,6 +1,6 @@
-#include "Square.h"
-
 #include <iostream>
+
+#include "Square.h"
 
 int main()
 {
