@@ -4,7 +4,7 @@ namespace order {
 
 StatusType getNext(const StatusType status)
 {
-    // most orders keep their status
+    // without a next step the status stays
     StatusType next = status;
 
     // one case for each status
