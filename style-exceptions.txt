@@ -23,3 +23,6 @@ examples/33_score_hunt/Score.cpp C-203 the folders include, src and tests come l
 examples/33_score_hunt/test_Score.cpp C-203 the folder tests comes later, so the test file lies flat beside Score.cpp
 examples/33_score_hunt/test_Score.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
 examples/26_square/CMakeLists.txt M-205 the lecture writes the warnings and checks of the g++ command into the project itself
+examples/35_song/include/Song.h C-210 the namespace is the name of the project, a second Song for the file would only repeat it
+examples/35_song/src/Song.cpp C-210 the namespace is the name of the project, a second Song for the file would only repeat it
+examples/35_song/tests/test_Song.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
