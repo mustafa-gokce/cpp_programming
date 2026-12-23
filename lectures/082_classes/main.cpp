@@ -8,12 +8,16 @@ struct OpenTank
     int amount = 0; // water in the tank in litres
 };
 
-/*
- * Water tank with a fixed capacity in litres.
- * A new tank is empty.
- */
 class Tank
 {
+public:
+    /*
+     * Water tank with a fixed capacity in litres.
+     * A new tank is empty.
+     * A negative capacity becomes zero.
+     */
+    explicit Tank(int capacity);
+
 public:
     /*
      * Put water into the tank and get whether the amount was right.
@@ -33,8 +37,8 @@ public:
     [[nodiscard]] int getAmount();
 
 private:
-    int capacity = 100; // capacity in litres
-    int amount = 0;     // water in the tank in litres
+    int capacity; // capacity in litres
+    int amount;   // water in the tank in litres
 };
 
 /*
@@ -55,12 +59,26 @@ int main()
     std::cout << "struct: " << openTank.amount << "\n";
 
     // only fill and use change a Tank, with 50 of 100 litres in it they refuse 80 and 70
-    Tank tank;
+    Tank tank(100);
     fillTank(tank, 50);
     useTank(tank, 80);
     fillTank(tank, 70);
     useTank(tank, 20);
     std::cout << "class: " << tank.getAmount() << "\n";
+
+    // a wrong capacity becomes zero
+    Tank broken(-5);
+    fillTank(broken, 10);
+}
+
+Tank::Tank(const int capacity)
+    : capacity(capacity)
+    , amount(0)
+{
+    // capacity must not be negative, a tank cannot hold less than zero
+    if (capacity < 0) {
+        this->capacity = 0;
+    }
 }
 
 bool Tank::fill(const int added)
