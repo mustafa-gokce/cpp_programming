@@ -73,6 +73,8 @@ def run_step(command, directory, log):
 def build(source, directory, options, jobs, log, target=None):
     """Configure and build one project, return whether it worked."""
     os.makedirs(directory, exist_ok=True)
+    # CMake writes a path with /, on Windows too
+    options = [option.replace(os.sep, '/') for option in options]
     return (run_step(['cmake', '-S', source, '-B', directory] + options, ROOT, log)
             and run_step(['cmake', '--build', directory, '--parallel', str(jobs)]
                          + (['--target', target] if target else []), ROOT, log))
