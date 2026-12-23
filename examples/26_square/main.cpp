@@ -1,5 +1,6 @@
 #include <iostream>
 
+#include "Limits.h"
 #include "Square.h"
 
 int main()
@@ -8,4 +9,5 @@ int main()
     constexpr int NUMBER = 5;
 
     std::cout << NUMBER << " squared is " << getSquare(NUMBER) << "\n";
+    std::cout << "The largest number allowed is " << MAXIMUM_NUMBER << "\n";
 }
