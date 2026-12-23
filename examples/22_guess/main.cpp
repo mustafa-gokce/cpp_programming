@@ -1,5 +1,10 @@
 #include <iostream>
 
+/*
+ * Read one guess and check that it is a number in the range.
+ */
+[[nodiscard]] bool readGuess(int &guess, int minimum, int maximum);
+
 int main()
 {
     // the rules of the game, each number with a name
@@ -15,12 +20,10 @@ int main()
     // one round for each try, until the number is found
     bool found = false;
     for (int tryNumber = 1; tryNumber <= MAXIMUM_TRIES; ++tryNumber) {
-        // a wrong input ends the game, so it is never compared
+        // a wrong input ends the game
         int guess = 0;
         std::cout << "Try " << tryNumber << ": ";
-        if (!(std::cin >> guess) || guess < MINIMUM_NUMBER || guess > MAXIMUM_NUMBER) {
-            std::cerr << "I need a number from " << MINIMUM_NUMBER << " to " << MAXIMUM_NUMBER
-                      << "\n";
+        if (!readGuess(guess, MINIMUM_NUMBER, MAXIMUM_NUMBER)) {
             return 1;
         }
 
@@ -44,4 +47,14 @@ int main()
     } else {
         std::cout << "No tries left, my number was " << SECRET_NUMBER << "\n";
     }
+}
+
+bool readGuess(int &guess, const int minimum, const int maximum)
+{
+    // a wrong input is reported and never compared
+    if (!(std::cin >> guess) || guess < minimum || guess > maximum) {
+        std::cerr << "I need a number from " << minimum << " to " << maximum << "\n";
+        return false;
+    }
+    return true;
 }
