@@ -18,6 +18,12 @@ target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
 )
 
+# warnings, also for a missing case
+target_compile_options(
+    ${PROJECT_NAME}_lib PRIVATE
+    -Wall -Wextra
+)
+
 # test program, run by ctest
 enable_testing()
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
