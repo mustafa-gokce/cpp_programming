@@ -1,0 +1,20 @@
+# Places where cppcheck 2.22 finds something and the code is right, one on each line: path id reason
+
+# tools/run_cppcheck.py reads this list, it belongs to the last state of the course. A line that fits nothing any more is a finding.
+
+lectures/019_else_if/main.cpp knownConditionTrueFalse the learner changes the temperature and builds the program again
+lectures/054_vectors/main.cpp useStlAlgorithm the algorithms come in lecture 105
+lectures/058_vector_parameters/Average.cpp useStlAlgorithm the algorithms come in lecture 105
+lectures/066_crash_debugging/divide.cpp zerodivcond the lecture shows what a division by zero does
+lectures/066_crash_debugging/main.cpp containerOutOfBounds the lecture hunts this crash
+lectures/077_structs/src/Song.cpp useStlAlgorithm the algorithms come in lecture 105
+lectures/087_operator_overloading/src/Date.cpp knownConditionTrueFalse cppcheck knows only the first values of the struct, every date has its own
+lectures/122_object_lifetime/main.cpp accessMoved the lecture shows what std::move leaves behind
+lectures/122_object_lifetime/main.cpp unreadVariable the second owner only has to live until its block ends
+lectures/145_function_templates/tests/test_Larger.cpp knownConditionTrueFalse a test checks what is always true
+lectures/146_class_templates/include/History.h shadowMember a parameter has the name of its member, as in every class
+lectures/155_string_views/main.cpp unreadVariable the lecture shows what a view sees when its text changes
+lectures/156_copy_and_move/main.cpp accessMoved the lecture shows what a move leaves behind
+lectures/156_copy_and_move/tests/test_TemporaryFile.cpp redundantCopyLocalConst the test needs a real copy
+case-studies/bank/tests/test_Account.cpp useStlAlgorithm the algorithms come in lecture 105
+case-studies/text_game_engine/src/Room.cpp shadowMember a parameter has the name of its member, as in every class
