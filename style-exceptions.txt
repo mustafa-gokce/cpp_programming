@@ -2,9 +2,12 @@
 #   path rule reason
 # The path is a file, or a folder with / at the end. The rule is a number of docs/STYLE-CPP.md or docs/STYLE-CMAKE.md.
 lectures/029_sum_count_maximum/main.cpp C-613 functions come later, so everything stands in main
-lectures/044_header_files/Square.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
+lectures/044_header_files/CMakeLists.txt M-403 the test joins the project in L074, until then CMake builds only the program
+lectures/044_header_files/include/Square.h C-210 the namespace keeps its name square, so that the code of the earlier lectures stays as it is
+lectures/044_header_files/src/Square.cpp C-210 the namespace keeps its name square, so that the code of the earlier lectures stays as it is
+lectures/044_header_files/include/Limits.h C-202 the header holds only a constant, so it has no source file
+lectures/044_header_files/include/Limits.h C-210 the constant stays outside the namespace, so that the code of the earlier lectures stays as it is
 lectures/049_catch C-201,C-216 the folder holds Catch2 and no program
-lectures/044_header_files/test_Square.cpp C-203 the folder tests comes later, so the test file lies flat beside Square.cpp
 lectures/052_test_first/LeapYear.cpp C-203 the folders include, src and tests come later, so source files lie flat in the folder
 lectures/052_test_first/test_LeapYear.cpp C-203 the folder tests comes later, so the test file lies flat beside LeapYear.cpp
 lectures/025_conditions_exercise/TicketPrice.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp

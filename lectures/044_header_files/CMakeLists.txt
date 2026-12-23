@@ -10,6 +10,6 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # program of the example
 add_executable(${PROJECT_NAME}
     main.cpp
-    Limits.h
-    Square.h Square.cpp
+    include/Limits.h
+    include/Square.h src/Square.cpp
 )

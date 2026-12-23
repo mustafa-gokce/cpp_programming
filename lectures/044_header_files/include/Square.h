@@ -1,7 +1,7 @@
 #ifndef SQUARE_SQUARE_H
 #define SQUARE_SQUARE_H
 
-#include "Limits.h"
+#include "../include/Limits.h"
 
 namespace square {
 

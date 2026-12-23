@@ -1,7 +1,7 @@
 #include <iostream>
 
-#include "Limits.h"
-#include "Square.h"
+#include "include/Limits.h"
+#include "include/Square.h"
 
 int main()
 {
