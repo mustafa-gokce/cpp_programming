@@ -2,5 +2,3 @@
 #   path rule reason
 # The path is a file, or a folder with / at the end. The rule is a number of docs/STYLE-CPP.md or docs/STYLE-CMAKE.md.
 examples/26_square/Square.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
-examples/26_square/Square.h C-204 the header gets its include guard in the next lecture
-examples/26_square/Square.h C-209 without the include guard the comment of the function is the first line
