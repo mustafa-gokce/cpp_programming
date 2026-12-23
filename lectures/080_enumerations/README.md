@@ -1,7 +1,7 @@
 # Enumerations
 
-An `enum class` names the status of an order, and a function with a `switch` uses it. The
-folder has no program of its own, only the tests.
+An `enum class` names the status of an order, and functions with a `switch` use it. The folder
+has no program of its own, only the tests.
 
 ## Build
 
@@ -17,4 +17,4 @@ On Windows the program is `build\order_status_test.exe`.
 ## Output
 
     RNG seed: 1
-    All tests passed (3 assertions in 3 test cases)
+    All tests passed (8 assertions in 5 test cases)
