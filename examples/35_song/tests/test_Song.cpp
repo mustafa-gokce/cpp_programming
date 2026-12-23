@@ -15,3 +15,17 @@ TEST_CASE("70 seconds are written as 1:10")
 
     REQUIRE(song::getLengthText(longerSong) == "1:10");
 }
+
+TEST_CASE("The total of 65 and 200 seconds is 265")
+{
+    const std::vector<song::Song> songs{{"First", 65}, {"Second", 200}};
+
+    REQUIRE(song::getTotalSeconds(songs) == 265);
+}
+
+TEST_CASE("The total of an empty list is 0")
+{
+    const std::vector<song::Song> noSongs;
+
+    REQUIRE(song::getTotalSeconds(noSongs) == 0);
+}
