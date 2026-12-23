@@ -11,6 +11,12 @@ class Tank
 {
 public:
     /*
+     * Create an empty tank that holds this many litres.
+     */
+    explicit Tank(const int capacity);
+
+public:
+    /*
      * Put water into the tank.
      */
     void fill(const int added);
@@ -26,8 +32,8 @@ public:
     [[nodiscard]] int getAmount();
 
 private:
-    int capacity = 100; // litres that fit
-    int amount = 0;     // litres inside
+    int capacity; // litres that fit
+    int amount;   // litres inside
 };
 
 int main()
@@ -38,12 +44,27 @@ int main()
     std::cout << "struct: " << openTank.amount << "\n";
 
     // only fill and use change a Tank
-    Tank tank;
+    Tank tank{100};
     tank.fill(50);
     tank.use(80);
     tank.fill(70);
     tank.use(20);
     std::cout << "class: " << tank.getAmount() << "\n";
+
+    // a wrong capacity becomes zero
+    Tank broken{-5};
+    broken.fill(10);
+}
+
+Tank::Tank(const int capacity)
+    : capacity(capacity)
+    , amount(0)
+{
+    // a tank cannot hold less than zero
+    if (capacity < 0) {
+        std::cerr << "wrong capacity " << capacity << "\n";
+        this->capacity = 0;
+    }
 }
 
 void Tank::fill(const int added)
