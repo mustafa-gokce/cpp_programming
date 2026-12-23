@@ -35,7 +35,6 @@ elseif (CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
     if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
         list(APPEND COURSE_WARNINGS
             -Wlogical-op
-            -Wnoexcept
             -Wtrampolines
             -Wduplicated-cond
             -Wduplicated-branches
