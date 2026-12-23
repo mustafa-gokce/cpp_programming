@@ -1,6 +1,7 @@
 # Structures
 
-A `struct` keeps the title and the length of a song together, and the program prints two songs.
+A `struct` keeps the title and the length of a song together, and the program prints a list of
+songs and its whole length.
 
 ## Build
 
@@ -19,3 +20,5 @@ On Windows the program is `build\song.exe`. In PowerShell type `cd build` and
 
     Morning Rain, 1:05
     Long Road, 3:20
+    Night Train, 2:05
+    Total: 390 seconds
