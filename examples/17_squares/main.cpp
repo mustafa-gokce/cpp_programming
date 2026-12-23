@@ -2,9 +2,19 @@
 
 int main()
 {
-    // from 1 to 5: with <= the loop runs for 5 too, so five times
-    for (int number = 1; number <= 5; ++number) {
+    // the last number of the list, fixed when the program is built
+    constexpr int MAXIMUM_NUMBER = 5;
+
+    // say first what the list shows
+    std::cout << "Squares from 1 to " << MAXIMUM_NUMBER << "\n";
+
+    // <= runs the loop for the last number too
+    for (int number = 1; number <= MAXIMUM_NUMBER; ++number) {
         // squared means: the number times itself
-        std::cout << number << " squared is " << number * number << "\n";
+        const int square = number * number;
+        std::cout << number << " squared is " << square << "\n";
     }
+
+    // the list starts at 1, so the last number is also the count
+    std::cout << "Squares printed: " << MAXIMUM_NUMBER << "\n";
 }
