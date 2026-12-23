@@ -1,14 +1,23 @@
 #include <iostream>
+#include <vector>
 
 #include "include/Song.h"
 
 int main()
 {
-    // two objects of one type
-    const song::Song::Song first{"Morning Rain", 65};
-    const song::Song::Song second{"Long Road", 200};
+    // three songs in one list
+    const std::vector<song::Song::Song> playlist{
+        {"Morning Rain", 65},
+        {"Long Road", 200},
+        {"Night Train", 125},
+    };
 
-    // the dot reads one member of an object
-    std::cout << first.title << ", " << song::Song::getLengthText(first) << "\n";
-    std::cout << second.title << ", " << song::Song::getLengthText(second) << "\n";
+    // one line for each song
+    for (const song::Song::Song &song : playlist) {
+        std::cout << song.title << ", " << song::Song::getLengthText(song) << "\n";
+    }
+
+    // the length of the whole list
+    const int total = song::Song::getTotalSeconds(playlist);
+    std::cout << "Total: " << total << " seconds\n";
 }
