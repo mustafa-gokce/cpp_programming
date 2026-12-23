@@ -6,6 +6,17 @@
 
 namespace bank::Account {
 
+/*
+ * The result of a change of money.
+ */
+enum class ResultType : uint8_t {
+    UNKNOWN = 0,          // not set
+    DONE = 1,             // money moved
+    WRONG_AMOUNT = 2,     // not allowed
+    NOT_ENOUGH_MONEY = 3, // too little
+    UNKNOWN_ACCOUNT = 4,  // no such number
+};
+
 class Account
 {
 public:
@@ -22,6 +33,12 @@ public:
      * Return false when it is refused.
      */
     [[nodiscard]] bool deposit(int64_t cents);
+
+    /*
+     * Take out an amount in whole cents.
+     * More than the balance is refused.
+     */
+    [[nodiscard]] ResultType withdraw(int64_t cents);
 
     /*
      * Get the number of the account.
