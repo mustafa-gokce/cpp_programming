@@ -5,6 +5,11 @@
  */
 [[nodiscard]] bool readGuess(int &guess, int minimum, int maximum);
 
+/*
+ * Print whether the secret number is larger or smaller than the guess.
+ */
+void printHint(int guess, int secret);
+
 int main()
 {
     // the rules of the game, each number with a name
@@ -33,12 +38,8 @@ int main()
             break;
         }
 
-        // a wrong guess gets a hint: which way to go
-        if (guess < secretNumber) {
-            std::cout << "My number is larger\n";
-        } else {
-            std::cout << "My number is smaller\n";
-        }
+        // a wrong guess gets a hint
+        printHint(guess, secretNumber);
     }
 
     // both ways out of the loop arrive here
@@ -59,4 +60,14 @@ bool readGuess(int &guess, const int minimum, const int maximum)
 
     // the number lies between the limits
     return true;
+}
+
+void printHint(const int guess, const int secret)
+{
+    // the hint says which way to go
+    if (guess < secret) {
+        std::cout << "My number is larger\n";
+    } else {
+        std::cout << "My number is smaller\n";
+    }
 }
