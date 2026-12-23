@@ -2,6 +2,7 @@
 #   path rule reason
 # The path is a file, or a folder with / at the end. The rule is a number of docs/STYLE-CPP.md or docs/STYLE-CMAKE.md.
 lectures/029_sum_count_maximum/main.cpp C-613 functions come later, so everything stands in main
+lectures/082_classes/main.cpp C-411,C-412 const members and const member functions come in lecture 84
 lectures/044_header_files/include/Square.h C-210 the namespace keeps its name square, so that the code of the earlier lectures stays as it is
 lectures/044_header_files/src/Square.cpp C-210 the namespace keeps its name square, so that the code of the earlier lectures stays as it is
 lectures/044_header_files/include/Limits.h C-202 the header holds only a constant, so it has no source file
@@ -24,3 +25,7 @@ lectures/063_debugging_strategy/test_Score.cpp C-203 the folder tests comes late
 lectures/066_crash_debugging T-114 the lecture hunts a crash, a test would end with it
 lectures/044_header_files/CMakeLists.txt M-205 the lecture writes the warnings and checks of the g++ command into the project itself
 lectures/080_enumerations/CMakeLists.txt M-205 the lecture needs the warning for a missing case in the plain cmake build of the learner
+lectures/082_classes/main.cpp C-407 final comes in lecture 132
+lectures/082_classes T-114 the tests come in lecture 086
+lectures/082_classes/main.cpp C-212 the first class stays beside main, header and source file come two lectures later
+lectures/082_classes/main.cpp C-401 the members get their first value in the class until the next lecture writes the constructor
