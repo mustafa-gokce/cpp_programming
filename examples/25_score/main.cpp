@@ -3,7 +3,7 @@
 /*
  * Add points to a score.
  */
-void addPoints(int score, int points);
+void addPoints(int &score, int points);
 
 int main()
 {
@@ -15,7 +15,7 @@ int main()
     std::cout << "Score: " << score << "\n";
 }
 
-void addPoints(int score, const int points)
+void addPoints(int &score, const int points)
 {
     // add the points and show the score inside the function
     score += points;
