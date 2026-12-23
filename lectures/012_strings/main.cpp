@@ -3,12 +3,12 @@
 
 int main()
 {
-    std::string firstName = "Ada";
-    std::string familyName = "Lovelace";
-    std::string fullName = firstName + " " + familyName;
+    const std::string firstName = "Ada";
+    const std::string familyName = "Lovelace";
+    const std::string fullName = firstName + " " + familyName;
     std::cout << "Hello, " << fullName << "!\n";
 
-    int age = 36;
-    std::string sentence = fullName + " is " + std::to_string(age) + " years old.";
+    const int age = 36;
+    const std::string sentence = fullName + " is " + std::to_string(age) + " years old.";
     std::cout << sentence << "\n";
 }
