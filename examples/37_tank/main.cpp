@@ -6,7 +6,7 @@ struct OpenTank
     int amount; // litres of water
 };
 
-// a class: the members are private
+// a class: the values are private
 class Tank
 {
 public:
