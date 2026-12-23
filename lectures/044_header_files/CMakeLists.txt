@@ -13,6 +13,7 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 # program of the example
 add_executable(${PROJECT_NAME}
     main.cpp
+    Limits.h
     Square.h Square.cpp
 )
 target_link_libraries(${PROJECT_NAME} PRIVATE
