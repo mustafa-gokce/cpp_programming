@@ -34,12 +34,22 @@ public:
     /*
      * Get the litres in the tank.
      */
-    [[nodiscard]] int getAmount();
+    [[nodiscard]] int getAmount() const;
+
+    /*
+     * Get the litres that fit into the tank.
+     */
+    [[nodiscard]] int getCapacity() const;
 
 private:
-    int capacity; // capacity in litres
-    int amount;   // water in the tank in litres
+    const int capacity; // capacity in litres
+    int amount;         // water in the tank in litres
 };
+
+/*
+ * Get the capacity, or zero when it is below zero.
+ */
+[[nodiscard]] int getValidCapacity(int capacity);
 
 /*
  * Put water into a tank and tell the user when the tank refuses it.
@@ -50,6 +60,11 @@ void fillTank(Tank &tank, int litres);
  * Take water out of a tank and tell the user when the tank refuses it.
  */
 void useTank(Tank &tank, int litres);
+
+/*
+ * Print the litres in a tank and the litres that fit.
+ */
+void printTank(const Tank &tank);
 
 int main()
 {
@@ -64,7 +79,7 @@ int main()
     useTank(tank, 80);
     fillTank(tank, 70);
     useTank(tank, 20);
-    std::cout << "class: " << tank.getAmount() << "\n";
+    printTank(tank);
 
     // a wrong capacity becomes zero
     Tank broken(-5);
@@ -72,14 +87,9 @@ int main()
 }
 
 Tank::Tank(const int capacity)
-    : capacity(capacity)
+    : capacity(getValidCapacity(capacity))
     , amount(0)
-{
-    // capacity must not be negative, a tank cannot hold less than zero
-    if (capacity < 0) {
-        this->capacity = 0;
-    }
-}
+{}
 
 bool Tank::fill(const int added)
 {
@@ -119,10 +129,27 @@ bool Tank::use(const int used)
     return true;
 }
 
-int Tank::getAmount()
+int Tank::getAmount() const
 {
     // expose the amount
     return this->amount;
+}
+
+int Tank::getCapacity() const
+{
+    // expose the capacity
+    return this->capacity;
+}
+
+int getValidCapacity(const int capacity)
+{
+    // capacity must not be negative, a tank cannot hold less than zero
+    if (capacity < 0) {
+        return 0;
+    }
+
+    // every other number is a capacity
+    return capacity;
 }
 
 void fillTank(Tank &tank, const int litres)
@@ -139,4 +166,11 @@ void useTank(Tank &tank, const int litres)
     if (!tank.use(litres)) {
         std::cerr << "cannot use " << litres << "\n";
     }
+}
+
+void printTank(const Tank &tank)
+{
+    // a const reference: only read, no copy
+    std::cout << "class: " << tank.getAmount();
+    std::cout << " of " << tank.getCapacity() << "\n";
 }
