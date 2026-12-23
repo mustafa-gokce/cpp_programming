@@ -11,8 +11,10 @@ tells the user what the tank refuses. The constructor sets the capacity.
 ## Run
 
     ./build/tank
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\tank.exe`.
+On Windows the program is `build\tank.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
