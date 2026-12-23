@@ -11,10 +11,8 @@ from `main.cpp`. A second header holds the largest number allowed.
 ## Run
 
     ./build/square
-    cd build && ctest --output-on-failure
 
-On Windows the program is `build\square.exe`. In PowerShell type `cd build` and
-`ctest --output-on-failure` on two lines.
+On Windows the program is `build\square.exe`.
 
 ## Output
 
