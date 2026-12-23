@@ -10,11 +10,18 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # settings of every target of the course
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 
-# the date and how two dates are compared
+# the date, how it is compared and printed
 add_library(${PROJECT_NAME}_lib
     include/Date.h src/Date.cpp
 )
 target_link_libraries(${PROJECT_NAME}_lib PRIVATE
+    course_settings
+)
+
+# program that prints a date
+add_executable(${PROJECT_NAME} main.cpp)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    ${PROJECT_NAME}_lib
     course_settings
 )
 
