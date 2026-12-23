@@ -36,3 +36,19 @@ TEST_CASE_METHOD(TestAccount, "Zero and less are refused", "[Account][testDeposi
     REQUIRE_FALSE(account.deposit(-500));
     REQUIRE(account.getBalance() == 0);
 }
+
+TEST_CASE_METHOD(TestAccount, "A withdrawal lowers the balance", "[Account][testWithdraw]")
+{
+    REQUIRE(account.deposit(500));
+    REQUIRE(account.withdraw(200) == bank::Account::ResultType::DONE);
+    REQUIRE(account.getBalance() == 300);
+}
+
+TEST_CASE_METHOD(TestAccount, "At most the balance is paid out", "[Account][testWithdraw]")
+{
+    REQUIRE(account.deposit(500));
+    REQUIRE(account.withdraw(501) == bank::Account::ResultType::NOT_ENOUGH_MONEY);
+    REQUIRE(account.getBalance() == 500);
+    REQUIRE(account.withdraw(500) == bank::Account::ResultType::DONE);
+    REQUIRE(account.getBalance() == 0);
+}
