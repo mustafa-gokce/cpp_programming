@@ -9,3 +9,4 @@ lectures/052_test_first/LeapYear.cpp C-203 the folders include, src and tests co
 lectures/052_test_first/test_LeapYear.cpp C-203 the folder tests comes later, so the test file lies flat beside LeapYear.cpp
 lectures/025_conditions_exercise/TicketPrice.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
 lectures/025_conditions_exercise/test_TicketPrice.cpp C-203 the folder tests comes later, so the test file lies flat beside TicketPrice.cpp
+lectures/054_vectors T-114 the code stands only in main
