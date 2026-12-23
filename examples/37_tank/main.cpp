@@ -29,12 +29,22 @@ public:
     /*
      * Get the litres in the tank.
      */
-    [[nodiscard]] int getAmount();
+    [[nodiscard]] int getAmount() const;
+
+    /*
+     * Get the litres that fit into the tank.
+     */
+    [[nodiscard]] int getCapacity() const;
 
 private:
     int capacity; // litres that fit
     int amount;   // litres inside
 };
+
+/*
+ * Print the litres in a tank and the litres that fit.
+ */
+void printTank(const Tank &tank);
 
 int main()
 {
@@ -49,11 +59,18 @@ int main()
     tank.use(80);
     tank.fill(70);
     tank.use(20);
-    std::cout << "class: " << tank.getAmount() << "\n";
+    printTank(tank);
 
     // a wrong capacity becomes zero
     Tank broken{-5};
     broken.fill(10);
+}
+
+void printTank(const Tank &tank)
+{
+    // a const reference: only read, no copy
+    std::cout << "class: " << tank.getAmount();
+    std::cout << " of " << tank.getCapacity() << "\n";
 }
 
 Tank::Tank(const int capacity)
@@ -87,7 +104,12 @@ void Tank::use(const int used)
     this->amount -= used;
 }
 
-int Tank::getAmount()
+int Tank::getAmount() const
 {
     return this->amount;
+}
+
+int Tank::getCapacity() const
+{
+    return this->capacity;
 }
