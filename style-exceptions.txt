@@ -14,3 +14,6 @@ examples/15_ticket/test_TicketPrice.cpp T-102 fixtures come later, the first tes
 examples/29_average/Average.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
 examples/29_average/test_Average.cpp C-203 the folder tests comes later, so the test file lies flat beside Average.cpp
 examples/29_average/test_Average.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
+examples/30_words/TextTools.cpp C-203 the folders include, src and tests come later, so source files lie flat in the folder
+examples/30_words/test_TextTools.cpp C-203 the folder tests comes later, so the test file lies flat beside TextTools.cpp
+examples/30_words/test_TextTools.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
