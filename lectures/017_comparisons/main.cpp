@@ -12,7 +12,7 @@ int main()
     const bool moneyLeft = budget > price;
     const bool noMoneyLeft = budget <= price;
 
-    // one = gives a name its value, two == ask whether two values are equal
+    // = gives a name its value, == asks whether two values are equal
     const bool sameAmount = budget == price;
     const bool differentAmount = budget != price;
 
