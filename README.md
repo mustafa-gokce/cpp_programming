@@ -35,7 +35,8 @@ On Windows the commands are the same with WinLibs, a MinGW-w64 package that has 
 2. Choose a compiler: `python3 tools/build.py --compiler clang-18`
 3. Check the style: `python3 tools/check_style.py`, and let it repair the layout: `python3 tools/check_style.py --fix`
 
-GitHub builds every change with the oldest and the newest GCC, with Clang, with the sanitizers and with MinGW. The Actions page of the repository shows the results.
+GitHub builds every change with the oldest and the newest GCC, with Clang, with the sanitizers and with MinGW.
+On a Windows computer it builds everything with WinLibs and types the commands of the lectures in PowerShell. The Actions page of the repository shows the results.
 
 ## License
 
