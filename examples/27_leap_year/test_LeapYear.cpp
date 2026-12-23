@@ -2,7 +2,7 @@
 
 #include "LeapYear.h"
 
-TEST_CASE("A year that 4 divides is a leap year")
+TEST_CASE("A year that 4 divides and 100 does not is a leap year")
 {
     REQUIRE(leap_year::isLeapYear(2024));
 }
