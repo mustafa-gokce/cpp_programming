@@ -21,7 +21,7 @@ import style_cpp
 PROJECT_FOLDERS = ('examples', 'case-studies')
 
 # files outside the projects that follow the style too
-SHARED_FILES = ('dep/Catch2.cmake', 'tools/mingw-w64.cmake', 'tools/strict_warnings.cmake')
+SHARED_FILES = ('dep/Catch2.cmake', 'tools/course_settings.cmake', 'tools/mingw-w64.cmake', 'tools/strict_warnings.cmake')
 
 EXCEPTIONS_FILE = 'style-exceptions.txt'
 

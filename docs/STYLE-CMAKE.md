@@ -37,17 +37,27 @@ A lecture sometimes has to show what a rule forbids. Then `style-exceptions.txt`
 - M-306 A header and its source stand on one line: `include/Counter.h src/Counter.cpp`.
 - M-307 Own headers are found by their relative path, so a target needs no `target_include_directories` for them.
 - M-308 Blocks that repeat become a function with a comment that says what it does.
+- M-309 Every target of a project is linked to `course_settings` of `tools/course_settings.cmake`, `PRIVATE`, or `INTERFACE`
+  for a target without files. It defines `_GLIBCXX_ASSERTIONS` in every build but the ones for release, and links programs
+  of MinGW with `-static`. A project writes neither of the two itself.
 
 ```cmake
+# settings of every target of the course
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
+
 # library with the code that the program and the tests share
 add_library(${PROJECT_NAME}_lib
     include/Counter.h src/Counter.cpp
+)
+target_link_libraries(${PROJECT_NAME}_lib PRIVATE
+    course_settings
 )
 
 # program of the example
 add_executable(${PROJECT_NAME} main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE
     ${PROJECT_NAME}_lib
+    course_settings
 )
 ```
 
@@ -69,6 +79,7 @@ add_executable(${PROJECT_NAME}_test
 target_link_libraries(${PROJECT_NAME}_test PRIVATE
     ${PROJECT_NAME}_lib
     Catch2::Catch2WithMain
+    course_settings
 )
 add_test(NAME ${PROJECT_NAME}_test COMMAND ${PROJECT_NAME}_test)
 ```

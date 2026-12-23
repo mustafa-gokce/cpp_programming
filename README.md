@@ -16,7 +16,7 @@ Learn C++17 from the first program to applications of several files, each one bu
 | `case-studies/` | larger programs that grow over several lectures, one folder each |
 | `dep/` | Catch2, the test library, fixed at one version |
 | `docs/` | the style of the C++ and the CMake files |
-| `tools/` | scripts that build and check everything |
+| `tools/` | scripts that build and check everything, and the settings of every project |
 
 ## Build one example
 
