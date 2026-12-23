@@ -40,3 +40,4 @@ GitHub builds every change with the oldest and the newest GCC, with Clang, with 
 ## License
 
 0BSD, see [LICENSE](LICENSE). You may use the code for everything, also in commercial programs, without naming the source.
+The files `catch_amalgamated.hpp` and `catch_amalgamated.cpp` in a folder are Catch2, under the licence in the `LICENSE.txt` next to them.

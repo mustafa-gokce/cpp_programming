@@ -148,6 +148,9 @@ private:
 - T-107 **(tool)** The body of a test uses the members of the fixture without `this->`.
 - T-108 **(tool)** A test never sleeps. It waits for a condition with a limit, or it moves its own clock.
 - T-109 Every change comes with a test that fails without it.
+- T-110 Before CMake is taught, a folder holds `catch_amalgamated.hpp`, `catch_amalgamated.cpp` and `LICENSE.txt` of
+  `dep/Catch2`, unchanged, and `catch2/catch_all.hpp` with the one line `#include "../catch_amalgamated.hpp"`. The check
+  leaves exactly these files alone, and T-101 holds from the first test on.
 
 ## 11. Commits
 

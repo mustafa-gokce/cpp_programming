@@ -47,6 +47,13 @@ elseif (CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
         )
     endif()
 
+    # Catch2 as one file of a project builds without the warnings of the course, on Windows it needs big object files
+    if (MINGW)
+        set_source_files_properties(catch_amalgamated.cpp PROPERTIES COMPILE_FLAGS "-w -Wa,-mbig-obj")
+    else()
+        set_source_files_properties(catch_amalgamated.cpp PROPERTIES COMPILE_FLAGS -w)
+    endif()
+
     # for the C++ files only
     foreach (warning ${COURSE_WARNINGS})
         add_compile_options($<$<COMPILE_LANGUAGE:CXX>:${warning}>)

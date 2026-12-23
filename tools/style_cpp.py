@@ -486,8 +486,10 @@ def check(root, path, formatter, fix):
     return findings
 
 
-def check_projects(root, folders):
-    """Check the folders of the projects, return the findings as (path, line, rule, message)."""
+def check_projects(root, folders, checked):
+    """Check the folders of the projects, return the findings as (path, line, rule, message).
+
+    A file with another ending that is among the checked ones has been checked in its own way."""
     findings = []
     for folder in folders:
         pattern = r'^[0-9]{2,3}_[a-z][a-z0-9_]*$' if folder == 'examples' else r'^[a-z][a-z0-9_]*$'
@@ -508,9 +510,9 @@ def check_projects(root, folders):
             # a file with another ending is not checked, so it is not allowed
             for parent, _, names in os.walk(os.path.join(base, name)):
                 for file in sorted(names):
-                    if file.endswith(FOREIGN_ENDINGS):
-                        findings.append((os.path.relpath(os.path.join(parent, file), root).replace(os.sep, '/'), 1, 'C-203',
-                                         'a C++ file ends in .h or .cpp'))
+                    relative = os.path.relpath(os.path.join(parent, file), root).replace(os.sep, '/')
+                    if file.endswith(FOREIGN_ENDINGS) and relative not in checked:
+                        findings.append((relative, 1, 'C-203', 'a C++ file ends in .h or .cpp'))
 
             # every header has its source, for a system of its own also below src/
             headers = os.path.join(base, name, 'include')
