@@ -7,9 +7,16 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# code for the program and the test
+add_library(${PROJECT_NAME}_lib
+    include/Limits.h
+    include/Square.h src/Square.cpp
+)
+
 # program of the example
 add_executable(${PROJECT_NAME}
     main.cpp
-    include/Limits.h
-    include/Square.h src/Square.cpp
+)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    ${PROJECT_NAME}_lib
 )
