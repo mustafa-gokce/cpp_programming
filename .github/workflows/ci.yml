@@ -1,0 +1,92 @@
+name: ci
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # the commit before this change; empty for the daily run and for a run by hand, which build everything
+  BASE: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+  DEBIAN_FRONTEND: noninteractive
+
+jobs:
+  gcc:
+    name: GCC ${{ matrix.version }} ${{ matrix.build-type }}
+    runs-on: ubuntu-24.04
+    container: ${{ matrix.system }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # the oldest compiler of the course, with CMake 3.16
+          - { version: 9, build-type: Debug, system: 'ubuntu:20.04' }
+          # the newest compiler of the course
+          - { version: 15, build-type: Debug, system: 'ubuntu:26.04' }
+          - { version: 15, build-type: Release, system: 'ubuntu:26.04' }
+    steps:
+      - name: Install the tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends gcc-${{ matrix.version }} g++-${{ matrix.version }} cmake ninja-build git ca-certificates python3
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          fetch-depth: 0
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: python3 tools/build.py --compiler gcc-${{ matrix.version }} --build-type ${{ matrix.build-type }} --changed-since "$BASE"
+
+  clang:
+    name: Clang ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Release, options: '--build-type Release' }
+          - { name: address and undefined behaviour sanitizer, options: '--sanitizer address' }
+          - { name: thread sanitizer, options: '--sanitizer thread' }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          fetch-depth: 0
+      - name: Install the tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-18 libclang-rt-18-dev ninja-build
+          # the sanitizers need the smaller address range of the older kernels
+          sudo sysctl vm.mmap_rnd_bits=28
+      - run: python3 tools/build.py --compiler clang-18 ${{ matrix.options }} --changed-since "$BASE"
+
+  mingw:
+    name: MinGW
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          fetch-depth: 0
+      - name: Install the tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++-mingw-w64-x86-64-posix ninja-build
+      - run: python3 tools/build.py --compiler mingw --build-type Release --changed-since "$BASE"
+
+  style:
+    name: Style
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang-format-18
+      - run: python3 tools/check_style.py
