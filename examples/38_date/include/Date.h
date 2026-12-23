@@ -1,6 +1,8 @@
 #ifndef DATE_DATE_H
 #define DATE_DATE_H
 
+#include <ostream>
+
 namespace date::Date {
 
 // a day in the calendar
@@ -16,6 +18,12 @@ struct Date
  * They are equal when year, month and day are equal.
  */
 [[nodiscard]] bool operator==(const Date &first, const Date &second);
+
+/*
+ * Write a date to a stream, for example 2027-01-05.
+ * The stream is returned, so that the next << can use it.
+ */
+std::ostream &operator<<(std::ostream &output, const Date &date);
 
 } // namespace date::Date
 
