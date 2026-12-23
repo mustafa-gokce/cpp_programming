@@ -1,7 +1,7 @@
 # Classes
 
 A first class: a tank keeps its values private, and only its functions change them. The program
-tells the user what the tank refuses.
+tells the user what the tank refuses. The constructor sets the capacity.
 
 ## Build
 
@@ -20,3 +20,4 @@ On Windows the program is `build\tank.exe`.
     cannot use 80
     cannot fill 70
     class: 30
+    cannot fill 10
