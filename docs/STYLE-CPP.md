@@ -26,7 +26,8 @@ A lecture sometimes has to show what a rule forbids. Then `style-exceptions.txt`
 - C-208 **(tool)** Write `#if defined(NAME)`. `#ifdef` is not used, `#ifndef` only for the guard.
 - C-209 **(tool)** No comment before the guard or the first include.
 - C-210 **(tool)** The code of `WordList.h` and `WordList.cpp` is in `namespace counter::WordList {`: the project, then the file.
-- C-211 **(tool)** No `using std::string;`. A function may start with `using namespace counter;`.
+- C-211 **(tool)** No `using std::string;` and no `using namespace std;` outside a function. A function may start with
+  `using namespace counter;`.
 - C-212 **(tool)** A source file outside `tests/` defines no class. A class has a header and a source.
 - C-213 **(tool)** A program writes `int main(int argc, char *argv[])`, or `int main()` when it takes no arguments.
 - C-214 **(tool)** Code that is only for one system is in `src/posix/` or `src/windows/`. CMake chooses the file.

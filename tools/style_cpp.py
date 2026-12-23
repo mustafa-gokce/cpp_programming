@@ -42,6 +42,7 @@ IDIOMS = (
     ('C-208', '#ifdef or #if !defined', r'^\s*#\s*(ifdef|if\s*!\s*defined)', 'all', 'line', None, None),
     ('C-208', '#ifndef outside the guard', r'^\s*#\s*ifndef ', 'all', 'line', r'_H$', None),
     ('C-211', 'using-declaration', r'^\s*using \w+(::\w+)+;', 'all', 'code', None, None),
+    ('C-211', 'using namespace std outside a function', r'^using\s+namespace\s+(::)?std\s*;', 'all', 'code', None, None),
     ('C-212', 'class or struct in a source file', r'^\s*(class|struct) \w+( final)?( :.*)?$', 'programs', 'code', None,
      None),
     ('C-213', 'char **argv', r'char \*\*argv', 'all', 'code', None, None),
