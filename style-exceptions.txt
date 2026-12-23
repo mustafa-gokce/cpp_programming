@@ -26,3 +26,6 @@ examples/26_square/CMakeLists.txt M-205 the lecture writes the warnings and chec
 examples/35_song/include/Song.h C-210 the namespace is the name of the project, a second Song for the file would only repeat it
 examples/35_song/src/Song.cpp C-210 the namespace is the name of the project, a second Song for the file would only repeat it
 examples/35_song/tests/test_Song.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
+examples/36_order_status/include/OrderStatus.h C-210 the short namespace order is enough, order_status::OrderStatus would make every line very long
+examples/36_order_status/src/OrderStatus.cpp C-210 the short namespace order is enough, order_status::OrderStatus would make every line very long
+examples/36_order_status/tests/test_OrderStatus.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
