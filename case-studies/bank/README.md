@@ -1,6 +1,7 @@
 # Bank case study
 
-A program for a small bank, written one step at a time: so far it prints its name.
+A program for a small bank, written one step at a time: so far it prints its name, and its
+library writes money that is kept in whole cents.
 
 ## Build
 
@@ -10,8 +11,10 @@ A program for a small bank, written one step at a time: so far it prints its nam
 ## Run
 
     ./build/bank
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\bank.exe`.
+On Windows the program is `build\bank.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
