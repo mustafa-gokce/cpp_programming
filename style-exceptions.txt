@@ -3,5 +3,3 @@
 # The path is a file, or a folder with / at the end. The rule is a number of docs/STYLE-CPP.md or docs/STYLE-CMAKE.md.
 lectures/029_sum_count_maximum/main.cpp C-613 functions come later, so everything stands in main
 lectures/044_header_files/Square.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
-lectures/044_header_files/Square.h C-204 the header gets its include guard in the next lecture
-lectures/044_header_files/Square.h C-209 without the include guard the comment of the function is the first line
