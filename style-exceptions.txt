@@ -1,7 +1,6 @@
 # Places where a lecture has to show what a rule of the style forbids, one on each line:
 #   path rule reason
 # The path is a file, or a folder with / at the end. The rule is a number of docs/STYLE-CPP.md or docs/STYLE-CMAKE.md.
-examples/26_square/CMakeLists.txt M-403 the test joins the project in L074, until then CMake builds no test
 examples/26_square/include/Square.h C-210 the namespace keeps its name square, so that the code of the earlier lectures stays as it is
 examples/26_square/src/Square.cpp C-210 the namespace keeps its name square, so that the code of the earlier lectures stays as it is
 examples/26_square/include/Limits.h C-202 the header holds only a constant, so it has no source file
