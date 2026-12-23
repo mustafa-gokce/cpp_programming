@@ -1,5 +1,7 @@
 #include <iostream>
 
+#include "TicketPrice.h"
+
 int main()
 {
     // start values, the person types the real ones
@@ -20,19 +22,8 @@ int main()
         return 1;
     }
 
-    // under 6 is free, from 6 to 17 costs 5 euros, from 18 costs 10
-    int price = 0;
-    if (age >= 18) {
-        price = 10;
-    } else if (age >= 6) {
-        price = 5;
-    }
-
-    // at the weekend a ticket costs 2 euros more, a free one stays free
-    const bool weekend = day >= 6;
-    if (weekend && price > 0) {
-        price += 2;
-    }
+    // the rule has its own file, here we only ask and print
+    const int price = ticket::getPrice(age, day);
 
     // the result
     std::cout << "Your ticket costs " << price << " euros\n";
