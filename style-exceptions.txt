@@ -2,3 +2,5 @@
 #   path rule reason
 # The path is a file, or a folder with / at the end. The rule is a number of docs/STYLE-CPP.md or docs/STYLE-CMAKE.md.
 lectures/006_cout/main.cpp C-506 the program is older than the rule, comments come in lecture 15
+lectures/008_int_variables/main.cpp C-506 the program is older than the rule, comments come in lecture 15
+lectures/008_int_variables/main.cpp C-607 the program is older than the rule, const comes in lecture 13
