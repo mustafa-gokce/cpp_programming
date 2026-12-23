@@ -20,4 +20,16 @@ std::string getLengthText(const Song &song)
     return std::to_string(minutes) + separator + std::to_string(rest);
 }
 
+int getTotalSeconds(const std::vector<Song> &songs)
+{
+    // start with 0 and add each song
+    int total = 0;
+    for (const Song &song : songs) {
+        total += song.seconds;
+    }
+
+    // expose the total
+    return total;
+}
+
 } // namespace song::Song
