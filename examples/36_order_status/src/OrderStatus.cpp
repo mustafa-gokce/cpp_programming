@@ -4,18 +4,56 @@ namespace order {
 
 StatusType getNext(const StatusType status)
 {
-    // a placed order gets paid
-    if (status == StatusType::PLACED) {
-        return StatusType::PAID;
+    // most orders keep their status
+    StatusType next = status;
+
+    // one case for each status
+    switch (status) {
+    case StatusType::UNKNOWN: {
+        break;
+    }
+    case StatusType::PLACED: {
+        next = StatusType::PAID;
+        break;
+    }
+    case StatusType::PAID: {
+        next = StatusType::SENT;
+        break;
+    }
+    case StatusType::SENT: {
+        break;
+    }
     }
 
-    // a paid order gets sent
-    if (status == StatusType::PAID) {
-        return StatusType::SENT;
+    return next;
+}
+
+std::string getText(const StatusType status)
+{
+    // the switch fills in the word
+    std::string text;
+
+    // one case for each status
+    switch (status) {
+    case StatusType::UNKNOWN: {
+        text = "unknown";
+        break;
+    }
+    case StatusType::PLACED: {
+        text = "placed";
+        break;
+    }
+    case StatusType::PAID: {
+        text = "paid";
+        break;
+    }
+    case StatusType::SENT: {
+        text = "sent";
+        break;
+    }
     }
 
-    // sent and unknown stay
-    return status;
+    return text;
 }
 
 } // namespace order

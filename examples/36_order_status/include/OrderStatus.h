@@ -2,6 +2,7 @@
 #define ORDER_STATUS_ORDER_STATUS_H
 
 #include <cstdint>
+#include <string>
 
 namespace order {
 
@@ -20,6 +21,11 @@ enum class StatusType : uint8_t {
  * A sent or unknown order keeps its status.
  */
 [[nodiscard]] StatusType getNext(StatusType status);
+
+/*
+ * Get the word for a status, to show it to a person.
+ */
+[[nodiscard]] std::string getText(StatusType status);
 
 } // namespace order
 
