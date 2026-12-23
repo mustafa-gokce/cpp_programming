@@ -125,11 +125,11 @@ private:
 
 ## 7. Loops and algorithms
 
-- C-701 **(tool)** No `for (const auto &item : items)`. Use an algorithm that says what happens: `std::for_each`, `std::find_if`,
-  `std::any_of`, `std::count_if`, `std::accumulate`.
+- C-701 `for (const std::string &name : names)` visits every element, with `const` and `&` unless the loop changes the element. When an algorithm
+  says what happens, use it: `std::find_if`, `std::any_of`, `std::sort`. Count with an index only when the index itself is needed.
 - C-702 **(tool)** A lambda names what it captures: `[this, &count]`, not `[&]`.
 - C-703 **(tool)** Use `std::min`, `std::max` and `std::clamp`, not a comparison of your own.
-- C-704 **(tool)** `auto` is only for lambdas. Every other type is written.
+- C-704 **(tool)** `auto` is for lambdas and for the names of a pair (`const auto &[name, account]`). Every other type is written.
 - C-705 **(tool)** A search result is checked with `if` before it is used, not with `?:`.
 - C-706 A `for` with an index is right where the index matters.
 
