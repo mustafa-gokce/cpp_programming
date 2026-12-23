@@ -13,7 +13,7 @@ add_library(${PROJECT_NAME}_lib
     include/Square.h src/Square.cpp
 )
 
-# warnings, also for who links it
+# warnings for all our targets
 target_compile_options(
     ${PROJECT_NAME}_lib PUBLIC
     -Wall -Wextra -Werror=return-type
