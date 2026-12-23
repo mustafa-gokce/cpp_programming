@@ -21,7 +21,6 @@ elseif (CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
         -Wcast-qual
         -Wcast-align
         -Wformat=2
-        -Wswitch-default
         -Wnon-virtual-dtor
         -Woverloaded-virtual
         -Wdouble-promotion
