@@ -21,6 +21,18 @@ void printRow(const int celsius)
     std::cout << celsius << " C = " << getFahrenheit(celsius) << " F\n";
 }
 
+/*
+ * Print how far body and room temperature are apart in Fahrenheit.
+ */
+void printDifference()
+{
+    // returned values can go into a calculation: body against room temperature
+    static constexpr int room = 20;
+    static constexpr int body = 37;
+    const double difference = getFahrenheit(body) - getFahrenheit(room);
+    std::cout << "Body and room differ by " << difference << " F\n";
+}
+
 int main()
 {
     // the table goes from freezing to boiling water
@@ -32,9 +44,6 @@ int main()
         printRow(celsius);
     }
 
-    // returned values can go into a calculation: body against room temperature
-    static constexpr int room = 20;
-    static constexpr int body = 37;
-    const double difference = getFahrenheit(body) - getFahrenheit(room);
-    std::cout << "Body and room differ by " << difference << " F\n";
+    // the comparison of body and room has its own function
+    printDifference();
 }
