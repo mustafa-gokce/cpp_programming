@@ -5,6 +5,24 @@ and prints file, line and rule. It finds the usual mistakes, not every one, so t
 
 A lecture sometimes has to show what a rule forbids. Then `style-exceptions.txt` names the file or folder, the rule and the reason.
 
+## When a rule starts
+
+The course teaches the rules one after the other, so the programs of the first sections do not follow all of them yet.
+
+| From | Rules |
+|---|---|
+| section 1 | layout, `int main()`, full names |
+| section 2 | `const`, comments |
+| section 3 | `std::cerr` for errors, checks first |
+| section 4 | `++index`, numbers with a name (`constexpr`) |
+| section 5 | `[[nodiscard]]`; declare first, define later, a comment above the declaration |
+| section 6 | headers and sources, namespaces, plain `TEST_CASE` |
+| section 7 | range-based `for` is allowed, everywhere in this course |
+| section 9 | the folders `include`, `src` and `tests` |
+| section 11 | `this->`, fixtures with tags for tests |
+
+Lectures about templates, exceptions, `std::move` and the code of others show what the style leaves out. `style-exceptions.txt` names those places.
+
 ## 1. Layout
 
 - C-101 **(tool)** A file is exactly what clang-format 18 makes of it with `.clang-format`: four spaces, 100 columns, one argument for each
