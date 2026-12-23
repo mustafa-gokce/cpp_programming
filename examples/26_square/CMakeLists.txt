@@ -19,3 +19,14 @@ add_executable(${PROJECT_NAME}
 target_link_libraries(${PROJECT_NAME} PRIVATE
     course_settings
 )
+
+# program that checks the function, run by ctest
+enable_testing()
+add_executable(${PROJECT_NAME}_check
+    check.cpp
+    Square.h Square.cpp
+)
+target_link_libraries(${PROJECT_NAME}_check PRIVATE
+    course_settings
+)
+add_test(NAME ${PROJECT_NAME}_check COMMAND ${PROJECT_NAME}_check)
