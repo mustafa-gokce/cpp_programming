@@ -21,7 +21,7 @@ Learn C++17 from the first program to applications of several files, each one bu
 ## Build one example
 
 You need CMake 3.16 or newer and a compiler for C++17: GCC 9 or newer, Clang, or MinGW-w64 on Windows.
-Every folder in `examples/` and `case-studies/` is a complete CMake project:
+Every folder in `case-studies/` and every numbered folder in `examples/` is a complete CMake project:
 
 1. `cmake -S examples/<name> -B build/<name>`
 2. `cmake --build build/<name>`
