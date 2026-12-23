@@ -11,7 +11,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 
 # program of the example
-add_executable(${PROJECT_NAME} main.cpp)
+add_executable(${PROJECT_NAME}
+    main.cpp
+    TicketPrice.h TicketPrice.cpp
+)
 target_link_libraries(${PROJECT_NAME} PRIVATE
     course_settings
 )
