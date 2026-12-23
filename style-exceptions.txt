@@ -22,3 +22,4 @@ lectures/062_vectors_exercise/test_TaskList.cpp C-203 the folder tests comes lat
 lectures/063_debugging_strategy/Score.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
 lectures/063_debugging_strategy/test_Score.cpp C-203 the folder tests comes later, so the test file lies flat beside Score.cpp
 lectures/066_crash_debugging T-114 the lecture hunts a crash, a test would end with it
+lectures/044_header_files/CMakeLists.txt M-205 the lecture writes the warnings and checks of the g++ command into the project itself
