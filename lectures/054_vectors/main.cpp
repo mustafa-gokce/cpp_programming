@@ -5,7 +5,7 @@
 int main()
 {
     // the points of a player, one value for each round
-    std::vector<int> points{7, 4, 9};
+    const std::vector<int> points{7, 4, 9};
 
     // how many values there are
     std::cout << "Rounds: " << points.size() << "\n";
