@@ -3,7 +3,7 @@
 /*
  * Get the temperature in Fahrenheit for one in Celsius.
  */
-double getFahrenheit(const double celsius)
+[[nodiscard]] double getFahrenheit(const double celsius)
 {
     // a step of 1 C is a step of 1.8 F, and water freezes at 32 F
     constexpr double FACTOR = 1.8;
