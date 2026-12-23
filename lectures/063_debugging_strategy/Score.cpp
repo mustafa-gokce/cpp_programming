@@ -4,11 +4,11 @@ namespace score_hunt {
 
 int getTotal(const std::vector<int> &points)
 {
-    // wrong on purpose: this loop has a mistake that we hunt
+    // add every round, and the bonus of each round that earns one
     int sum = 0;
     for (const int point : points) {
         sum += point;
-        if (point > MINIMUM_BONUS_ROUND) {
+        if (point >= MINIMUM_BONUS_ROUND) {
             sum += BONUS;
         }
     }
