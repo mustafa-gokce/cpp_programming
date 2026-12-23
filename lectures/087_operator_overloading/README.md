@@ -1,7 +1,7 @@
 # Operator overloading
 
-A date has its own `operator==`, so two dates are compared like numbers. The folder has no
-program of its own, only the tests.
+A date has its own `operator==` and `operator<<`, so two dates are compared and printed like
+numbers.
 
 ## Build
 
@@ -10,11 +10,12 @@ program of its own, only the tests.
 
 ## Run
 
-    ./build/date_test -r compact --rng-seed 1
+    ./build/date
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\date_test.exe`.
+On Windows the program is `build\date.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
-    RNG seed: 1
-    All tests passed (4 assertions in 2 test cases)
+    Next meeting: 2027-01-05
