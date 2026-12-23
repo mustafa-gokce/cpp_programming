@@ -1,7 +1,7 @@
 # std::vector
 
-The program keeps the points of a player in a `std::vector`, reads single values and adds and
-removes one at the end.
+The program keeps the points of a player in a `std::vector`, prints each value with its index
+and adds them up.
 
 ## Build
 
@@ -16,9 +16,7 @@ On Windows add `-static` at the end of the `g++` command.
 ## Output
 
     Rounds: 3
-    First: 7
-    Last: 9
-    Index 0: 7
-    Index 1: 4
-    Rounds: 4, last: 6
-    Rounds: 3, last: 9
+    round 1: 7
+    round 2: 4
+    round 3: 9
+    Total: 20
