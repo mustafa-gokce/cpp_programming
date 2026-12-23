@@ -12,6 +12,12 @@ namespace words {
  */
 [[nodiscard]] std::size_t getWordCount(const std::string &text);
 
+/*
+ * Get the user name of an address, the part before the first @.
+ * An address without @ gives an empty text.
+ */
+[[nodiscard]] std::string getUserName(const std::string &address);
+
 } // namespace words
 
 #endif // WORDS_TEXT_TOOLS_H

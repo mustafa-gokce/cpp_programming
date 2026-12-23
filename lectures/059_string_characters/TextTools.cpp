@@ -18,4 +18,16 @@ std::size_t getWordCount(const std::string &text)
     return wordCount;
 }
 
+std::string getUserName(const std::string &address)
+{
+    // address must have an @, npos means that find has found none
+    const std::size_t atPosition = address.find('@');
+    if (atPosition == std::string::npos) {
+        return {};
+    }
+
+    // cut from index 0, as many characters as stand before the @
+    return address.substr(0, atPosition);
+}
+
 } // namespace words
