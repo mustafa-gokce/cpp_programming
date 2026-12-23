@@ -2,6 +2,7 @@
 #define SONG_SONG_H
 
 #include <string>
+#include <vector>
 
 namespace song {
 
@@ -19,6 +20,12 @@ struct Song
  * The seconds of the song must be 0 or more.
  */
 [[nodiscard]] std::string getLengthText(const Song &song);
+
+/*
+ * Get the length of all songs together, in seconds.
+ * The seconds of each song must be 0 or more.
+ */
+[[nodiscard]] int getTotalSeconds(const std::vector<Song> &songs);
 
 } // namespace song
 
