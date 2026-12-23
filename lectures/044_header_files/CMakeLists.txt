@@ -20,13 +20,15 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     course_settings
 )
 
-# program that checks the function, run by ctest
+# tests of the function, run by ctest
 enable_testing()
-add_executable(${PROJECT_NAME}_check
-    check.cpp
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
+add_executable(${PROJECT_NAME}_test
+    test_Square.cpp
     Square.h Square.cpp
 )
-target_link_libraries(${PROJECT_NAME}_check PRIVATE
+target_link_libraries(${PROJECT_NAME}_test PRIVATE
+    Catch2::Catch2WithMain
     course_settings
 )
-add_test(NAME ${PROJECT_NAME}_check COMMAND ${PROJECT_NAME}_check)
+add_test(NAME ${PROJECT_NAME}_test COMMAND ${PROJECT_NAME}_test)
