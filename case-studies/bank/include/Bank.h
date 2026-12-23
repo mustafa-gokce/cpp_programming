@@ -1,0 +1,52 @@
+#ifndef BANK_BANK_H
+#define BANK_BANK_H
+
+#include <cstdint>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "../include/Account.h"
+
+namespace bank::Bank {
+
+class Bank
+{
+public:
+    /*
+     * All accounts of one bank.
+     * A new bank has no account.
+     */
+    Bank();
+
+public:
+    /*
+     * Open an account for an owner.
+     * Return the number of the account.
+     */
+    [[nodiscard]] int openAccount(const std::string &owner);
+
+    /*
+     * Add money to the account with this number.
+     */
+    [[nodiscard]] Account::ResultType deposit(int number, int64_t cents);
+
+    /*
+     * Take money from the account with this number.
+     */
+    [[nodiscard]] Account::ResultType withdraw(int number, int64_t cents);
+
+    /*
+     * Get a copy of the account with this number.
+     * Return nothing when there is no such account.
+     */
+    [[nodiscard]] std::optional<Account::Account> getAccountWithNumber(int number) const;
+
+private:
+    std::vector<Account::Account> accounts; // all accounts in the order of their opening
+    int nextNumber;                         // number of the next account
+};
+
+} // namespace bank::Bank
+
+#endif // BANK_BANK_H

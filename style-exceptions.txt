@@ -27,3 +27,4 @@ lectures/080_enumerations/CMakeLists.txt M-205 the lecture needs the warning for
 lectures/082_classes/include/Tank.h C-407 final comes in lecture 132
 case-studies/bank/CMakeLists.txt M-403 argc and argv come in lecture 113, so the tests use the main of Catch2
 case-studies/bank/include/Account.h C-407,C-411 final comes in lecture 132, and accounts are sorted later, a const member cannot be assigned
+case-studies/bank/include/Bank.h C-407 final comes in lecture 132
