@@ -19,5 +19,5 @@ On Windows the program is `build\tank.exe`.
     struct: -30
     cannot use 80
     cannot fill 70
-    class: 30
+    class: 30 of 100
     cannot fill 10
