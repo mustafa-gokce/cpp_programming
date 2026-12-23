@@ -5,3 +5,6 @@ examples/26_square/Square.cpp C-203 the folders include, src and tests come late
 examples/catch C-201 Catch2 in two files for the tests before CMake, a folder that every program uses and no project
 examples/26_square/test_Square.cpp C-203 the folder tests comes later, so the test file lies flat beside Square.cpp
 examples/26_square/test_Square.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
+examples/27_leap_year/LeapYear.cpp C-203 the folders include, src and tests come later, so source files lie flat in the folder
+examples/27_leap_year/test_LeapYear.cpp C-203 the folder tests comes later, so the test file lies flat beside LeapYear.cpp
+examples/27_leap_year/test_LeapYear.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
