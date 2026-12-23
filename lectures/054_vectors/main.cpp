@@ -1,3 +1,4 @@
+#include <cstddef>
 #include <iostream>
 #include <vector>
 
@@ -6,20 +7,18 @@ int main()
     // the points of a player, one value for each round
     std::vector<int> points{7, 4, 9};
 
-    // how many values there are, and the first and the last one
+    // how many values there are
     std::cout << "Rounds: " << points.size() << "\n";
-    std::cout << "First: " << points.front() << "\n";
-    std::cout << "Last: " << points.back() << "\n";
 
-    // an index counts from zero, so index 1 is the second value
-    std::cout << "Index 0: " << points[0] << "\n";
-    std::cout << "Index 1: " << points[1] << "\n";
+    // the index starts at 0 and stays below the size, people count the rounds from 1
+    for (std::size_t index = 0; index < points.size(); ++index) {
+        std::cout << "round " << index + 1 << ": " << points[index] << "\n";
+    }
 
-    // one more round is played
-    points.push_back(6);
-    std::cout << "Rounds: " << points.size() << ", last: " << points.back() << "\n";
-
-    // take the last round away again
-    points.pop_back();
-    std::cout << "Rounds: " << points.size() << ", last: " << points.back() << "\n";
+    // add the points of all rounds
+    int total = 0;
+    for (std::size_t index = 0; index < points.size(); ++index) {
+        total += points[index];
+    }
+    std::cout << "Total: " << total << "\n";
 }
