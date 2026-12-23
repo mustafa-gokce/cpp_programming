@@ -1,7 +1,7 @@
 # Bank case study
 
 A program for a small bank, written one step at a time: so far it prints its name, and its
-library writes money that is kept in whole cents.
+library has money in whole cents and accounts.
 
 ## Build
 
