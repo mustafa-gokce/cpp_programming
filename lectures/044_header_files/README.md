@@ -5,13 +5,16 @@ from `main.cpp`. A second header holds the largest number allowed.
 
 ## Build
 
-    g++ -std=c++17 -Wall -Wextra -g -Werror=return-type main.cpp Square.cpp -o main
-
-On Windows add `-static` at the end of the `g++` command.
+    cmake -S . -B build
+    cmake --build build
 
 ## Run
 
-    ./main
+    ./build/square
+    cd build && ctest --output-on-failure
+
+On Windows the program is `build\square.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
