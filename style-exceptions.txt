@@ -5,3 +5,4 @@ lectures/029_sum_count_maximum/main.cpp C-613 functions come later, so everythin
 lectures/044_header_files/Square.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
 lectures/049_catch C-201,C-216 the folder holds Catch2 and no program
 lectures/044_header_files/test_Square.cpp C-203 the folder tests comes later, so the test file lies flat beside Square.cpp
+lectures/052_test_first/LeapYear.cpp C-203 the folders include, src and tests come later, so source files lie flat in the folder
