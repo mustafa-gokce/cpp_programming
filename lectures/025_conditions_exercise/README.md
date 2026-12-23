@@ -1,16 +1,20 @@
 # Conditions exercise
 
-A ticket machine: the program reads an age and a day, checks both and prints the price.
+A ticket machine: the program reads an age and a day, checks both and prints the price. The
+price comes from a function with tests.
 
 ## Build
 
-    g++ -std=c++17 -Wall -Wextra main.cpp -o main
-
-On Windows add `-static` at the end of the `g++` command.
+    cmake -S . -B build
+    cmake --build build
 
 ## Run
 
-    ./main
+    ./build/ticket
+    cd build && ctest --output-on-failure
+
+On Windows the program is `build\ticket.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
