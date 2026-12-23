@@ -27,7 +27,7 @@ Every folder in `examples/` and `case-studies/` is a complete CMake project:
 2. `cmake --build build/<name>`
 3. Run its tests: `cd build/<name>` and `ctest --output-on-failure`
 
-On Windows with MinGW-w64, add `-G "MinGW Makefiles"` to the first command.
+On Windows the commands are the same with WinLibs, a MinGW-w64 package that has GCC, CMake and Ninja inside. In PowerShell type `cd` and `ctest` as two lines.
 
 ## Build and check everything
 
