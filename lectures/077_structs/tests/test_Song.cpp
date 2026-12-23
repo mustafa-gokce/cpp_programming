@@ -25,3 +25,18 @@ TEST_CASE("The total of an empty list is 0")
     const std::vector<song::Song::Song> noSongs;
     REQUIRE(song::Song::getTotalSeconds(noSongs) == 0);
 }
+
+TEST_CASE("A title in the list gives its song")
+{
+    const std::vector<song::Song::Song> songs{{"First", 65}, {"Second", 200}};
+    const std::optional<song::Song::Song> found = song::Song::getSongWithTitle(songs, "Second");
+    REQUIRE(found.has_value());
+    REQUIRE(found.value().seconds == 200);
+}
+
+TEST_CASE("A title that is not in the list gives no value")
+{
+    const std::vector<song::Song::Song> songs{{"First", 65}, {"Second", 200}};
+    const std::optional<song::Song::Song> found = song::Song::getSongWithTitle(songs, "Third");
+    REQUIRE_FALSE(found.has_value());
+}
