@@ -246,6 +246,12 @@ Invoke-Part 'L074 CMake and ctest' {
         Write-Host $message
     }
     Add-Check 'cd build and ctest are two lines, && is an error' ($message -match '&&')
+    # the test joins the project in L074, before that ctest has nothing to run
+    if (-not (Select-String -Path CMakeLists.txt -Pattern 'add_test' -Quiet)) {
+        Add-Info 'ctest' 'not tried, the project has no test yet'
+        return
+    }
+
     Invoke-Typed 'cd build'
     Add-Check 'ctest --output-on-failure passes' ((Invoke-Typed 'ctest --output-on-failure') -match '^100% tests passed')
 }
