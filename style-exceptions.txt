@@ -17,3 +17,5 @@ lectures/059_string_characters/test_TextTools.cpp C-203 the folder tests comes l
 lectures/061_istringstream T-114 the code stands only in main
 lectures/062_vectors_exercise/TaskList.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
 lectures/062_vectors_exercise/test_TaskList.cpp C-203 the folder tests comes later, so the test file lies flat beside TaskList.cpp
+lectures/063_debugging_strategy/Score.cpp C-203 the folders include, src and tests come later, so source files lie flat beside main.cpp
+lectures/063_debugging_strategy T-114 the test comes in lecture 068
