@@ -4,28 +4,12 @@
 /*
  * Print one line of stars with the given length.
  */
-void printLine(const int length)
-{
-    // one star in each round, then the line ends
-    for (int star = 1; star <= length; ++star) {
-        std::cout << "*";
-    }
-    std::cout << "\n";
-}
+void printLine(int length);
 
 /*
  * Print a title between two lines of stars.
  */
-void printTitle(const std::string text)
-{
-    // the lines above and below a title have the same length
-    static constexpr int titleLength = 20;
-
-    // the text stands between the two lines
-    printLine(titleLength);
-    std::cout << text << "\n";
-    printLine(titleLength);
-}
+void printTitle(const std::string &text);
 
 int main()
 {
@@ -41,4 +25,24 @@ int main()
 
     // a shorter line closes the menu
     printLine(endLength);
+}
+
+void printLine(const int length)
+{
+    // one star in each round, then the line ends
+    for (int star = 1; star <= length; ++star) {
+        std::cout << "*";
+    }
+    std::cout << "\n";
+}
+
+void printTitle(const std::string &text)
+{
+    // the lines above and below a title have the same length
+    static constexpr int titleLength = 20;
+
+    // the text stands between the two lines
+    printLine(titleLength);
+    std::cout << text << "\n";
+    printLine(titleLength);
 }
