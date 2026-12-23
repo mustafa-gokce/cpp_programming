@@ -22,3 +22,22 @@ TEST_CASE("SENT stays SENT")
         order_status::OrderStatus::StatusType::SENT);
     REQUIRE(next == order_status::OrderStatus::StatusType::SENT);
 }
+
+TEST_CASE("UNKNOWN stays UNKNOWN")
+{
+    const order_status::OrderStatus::StatusType next = order_status::OrderStatus::getNext(
+        order_status::OrderStatus::StatusType::UNKNOWN);
+    REQUIRE(next == order_status::OrderStatus::StatusType::UNKNOWN);
+}
+
+TEST_CASE("Each status has its word")
+{
+    REQUIRE(order_status::OrderStatus::getText(order_status::OrderStatus::StatusType::UNKNOWN)
+            == "unknown");
+    REQUIRE(order_status::OrderStatus::getText(order_status::OrderStatus::StatusType::PLACED)
+            == "placed");
+    REQUIRE(order_status::OrderStatus::getText(order_status::OrderStatus::StatusType::PAID)
+            == "paid");
+    REQUIRE(order_status::OrderStatus::getText(order_status::OrderStatus::StatusType::SENT)
+            == "sent");
+}
