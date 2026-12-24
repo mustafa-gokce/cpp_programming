@@ -8,6 +8,9 @@ TEST_CASE("A word gives its command type", "[Command][testType]")
 {
     REQUIRE(Command::toCommandType("look") == Command::CommandType::LOOK);
     REQUIRE(Command::toCommandType("go") == Command::CommandType::GO);
+    REQUIRE(Command::toCommandType("take") == Command::CommandType::TAKE);
+    REQUIRE(Command::toCommandType("drop") == Command::CommandType::DROP);
+    REQUIRE(Command::toCommandType("inventory") == Command::CommandType::INVENTORY);
     REQUIRE(Command::toCommandType("quit") == Command::CommandType::QUIT);
 }
 
