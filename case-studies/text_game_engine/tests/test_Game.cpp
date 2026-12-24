@@ -1,4 +1,5 @@
 #include <sstream>
+#include <string>
 
 #include <catch2/catch_all.hpp>
 
@@ -6,29 +7,41 @@
 
 using namespace text_game;
 
-class TestGame
+class GenericTestGame
 {
 public:
     /*
      * Game test fixture.
-     * The game has a small world of two rooms, read from a text.
+     * The game has a world that is read from a text.
      */
-    TestGame()
+    explicit GenericTestGame(const std::string &worldAsString)
         : game()
     {
-        std::istringstream input("room hall\ntext A dry hall.\nexit north cellar\n"
-                                 "room cellar\ntext A cold cellar.\nexit south hall\nitem key\n");
+        std::istringstream input(worldAsString);
         REQUIRE(this->game.load(input));
     }
 
     // delete copy and move operators
-    TestGame(const TestGame &) = delete;
-    TestGame &operator=(const TestGame &) = delete;
-    TestGame(TestGame &&) = delete;
-    TestGame &operator=(TestGame &&) = delete;
+    GenericTestGame(const GenericTestGame &) = delete;
+    GenericTestGame &operator=(const GenericTestGame &) = delete;
+    GenericTestGame(GenericTestGame &&) = delete;
+    GenericTestGame &operator=(GenericTestGame &&) = delete;
 
 protected:
     Game::Game game; // game with its world
+};
+
+class TestGame : public GenericTestGame
+{
+public:
+    /*
+     * Game test fixture.
+     * The small world has two rooms.
+     */
+    TestGame()
+        : GenericTestGame("room hall\ntext A dry hall.\nexit north cellar\n"
+                          "room cellar\ntext A cold cellar.\nexit south hall\nitem key\n")
+    {}
 };
 
 TEST_CASE_METHOD(TestGame, "Look describes the first room", "[Game][testLook]")
