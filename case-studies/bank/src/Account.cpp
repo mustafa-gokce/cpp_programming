@@ -15,7 +15,7 @@ bool Account::deposit(const int64_t cents)
         return false;
     }
 
-    this->balance += cents;
+    this->changeBalance(cents);
     return true;
 }
 
@@ -26,7 +26,7 @@ ResultType Account::withdraw(const int64_t cents)
         return ResultType::NOT_ENOUGH_MONEY;
     }
 
-    this->balance -= cents;
+    this->changeBalance(-cents);
     return ResultType::DONE;
 }
 
@@ -43,6 +43,18 @@ std::string Account::getOwner() const
 int64_t Account::getBalance() const
 {
     return this->balance;
+}
+
+const std::vector<int64_t> &Account::getHistory() const
+{
+    return this->history;
+}
+
+void Account::changeBalance(const int64_t cents)
+{
+    // the only place that changes money
+    this->balance += cents;
+    this->history.push_back(cents);
 }
 
 } // namespace bank::Account
