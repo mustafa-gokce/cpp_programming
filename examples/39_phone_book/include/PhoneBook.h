@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <map>
+#include <optional>
 #include <string>
 
 namespace phone_book::PhoneBook {
@@ -22,6 +23,12 @@ public:
      * An unknown name gives an empty text.
      */
     [[nodiscard]] std::string getNumberOrEmpty(const std::string &name) const;
+
+    /*
+     * Get the number of a name with one search.
+     * An unknown name gives an empty optional.
+     */
+    [[nodiscard]] std::optional<std::string> getNumber(const std::string &name) const;
 
     /*
      * Get all names with their numbers, sorted by name.
