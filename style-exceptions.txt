@@ -40,3 +40,4 @@ lectures/113_argc_and_argv T-114 the code stands only in main.cpp
 case-studies/inventory/include/Inventory.h C-407 final comes in lecture 132
 lectures/122_object_lifetime/main.cpp C-405 the lecture creates the object of a std::unique_ptr with std::make_unique
 lectures/122_object_lifetime/main.cpp C-304 the lecture hands an owner to a std::vector with std::move
+lectures/129_copy_control/include/CounterFile.h C-407 final comes in lecture 132
