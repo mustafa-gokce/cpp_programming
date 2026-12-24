@@ -1,7 +1,7 @@
 # Inventory
 
-A library that keeps the items of a workshop, lists what is below its minimum and writes and
-reads one line of text for each item. So far there is no program, only the tests.
+A command-line tool that keeps the items of a workshop in a text file: it adds and takes pieces
+and lists what is below its minimum.
 
 ## Build
 
@@ -10,12 +10,13 @@ reads one line of text for each item. So far there is no program, only the tests
 
 ## Run
 
-    ./build/inventory_test -r compact --rng-seed 1
+    ./build/inventory stock.txt low
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\inventory_test.exe`.
+On Windows the program is `build\inventory.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
-The program shows every test, its last line is:
-
-    All tests passed (59 assertions in 17 test cases)
+    screws: 40 of 50
+    wood glue: 2 of 4
