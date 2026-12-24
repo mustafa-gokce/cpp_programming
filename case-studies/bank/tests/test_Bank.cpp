@@ -51,3 +51,62 @@ TEST_CASE_METHOD(TestBank, "A copy does not change the bank", "[Bank][testCopy]"
     REQUIRE(copy.value().deposit(500));
     REQUIRE(bank.getAccountWithNumber(number).value().getBalance() == 0);
 }
+
+// two accounts, only Ada has money
+class TestTransfer
+{
+public:
+    /*
+     * Open both accounts and give Ada 1000 cents.
+     */
+    TestTransfer()
+        : bank()
+        , ada(bank.openAccount("Ada"))
+        , bob(bank.openAccount("Bob"))
+    {
+        REQUIRE(bank.deposit(ada, 1000) == bank::Account::ResultType::DONE);
+    }
+
+public:
+    /*
+     * Get the balance of one account.
+     */
+    [[nodiscard]] int64_t getBalance(const int number) const
+    {
+        return this->bank.getAccountWithNumber(number).value().getBalance();
+    }
+
+    /*
+     * Get the sum of both balances.
+     */
+    [[nodiscard]] int64_t getSum() const
+    {
+        return this->getBalance(this->ada) + this->getBalance(this->bob);
+    }
+
+public:
+    bank::Bank::Bank bank; // new for each test
+    int ada;               // number of her account
+    int bob;               // number of his account
+};
+
+TEST_CASE_METHOD(TestTransfer, "A transfer moves the money", "[Bank][testTransfer]")
+{
+    REQUIRE(bank.transfer(ada, bob, 400) == bank::Account::ResultType::DONE);
+    REQUIRE(getBalance(ada) == 600);
+    REQUIRE(getBalance(bob) == 400);
+}
+
+TEST_CASE_METHOD(TestTransfer, "The sum stays the same", "[Bank][testTransfer]")
+{
+    REQUIRE(bank.transfer(ada, bob, 1400) == bank::Account::ResultType::NOT_ENOUGH_MONEY);
+    REQUIRE(getSum() == 1000);
+}
+
+TEST_CASE_METHOD(TestTransfer, "A wrong transfer changes nothing", "[Bank][testTransfer]")
+{
+    REQUIRE(bank.transfer(ada, 9, 400) == bank::Account::ResultType::UNKNOWN_ACCOUNT);
+    REQUIRE(getSum() == 1000);
+    REQUIRE(bank.transfer(ada, bob, -400) == bank::Account::ResultType::WRONG_AMOUNT);
+    REQUIRE(getSum() == 1000);
+}
