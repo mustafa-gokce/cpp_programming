@@ -1,6 +1,9 @@
 #include "../include/Storage.h"
 
+#include <filesystem>
+#include <fstream>
 #include <sstream>
+#include <system_error>
 
 #include "../include/Settings.h"
 
@@ -85,6 +88,35 @@ std::optional<int> read(std::istream &input, Inventory::Inventory &inventory)
 
     // no line was wrong
     return std::nullopt;
+}
+
+bool save(const std::string &path, const Inventory::Inventory &inventory)
+{
+    // new file must be open, the old one is not touched while we write
+    const std::string newPath = path + ".new";
+    std::ofstream output(newPath);
+    if (!output) {
+        return false;
+    }
+    write(output, inventory);
+
+    // every item must be in the file, closing writes the rest
+    output.close();
+    std::error_code error;
+    if (!output) {
+        std::filesystem::remove(newPath, error);
+        return false;
+    }
+
+    // new file must take the place of the old one
+    std::filesystem::rename(newPath, path, error);
+    if (error) {
+        std::filesystem::remove(newPath, error);
+        return false;
+    }
+
+    // the file has the new state
+    return true;
 }
 
 } // namespace inventory::Storage
