@@ -11,6 +11,9 @@ Command parseCommand(const std::string &line)
     const std::map<std::string, CommandType> types = {
         {"look", CommandType::LOOK},
         {"go", CommandType::GO},
+        {"take", CommandType::TAKE},
+        {"drop", CommandType::DROP},
+        {"inventory", CommandType::INVENTORY},
         {"quit", CommandType::QUIT},
     };
 

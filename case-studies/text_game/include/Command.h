@@ -13,6 +13,9 @@ enum class CommandType : uint8_t {
     UNKNOWN = 0, // not understood
     LOOK,        // describe the room
     GO,          // walk in a direction
+    TAKE,        // pick up an item
+    DROP,        // put an item down
+    INVENTORY,   // list the items of the player
     QUIT         // end the game
 };
 
