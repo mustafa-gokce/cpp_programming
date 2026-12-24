@@ -1,7 +1,6 @@
 # std::map
 
-A phone book that finds a number by its name in a `std::map`. The folder has no program of its
-own, only the tests.
+The program finds a number by its name in a `std::map` and prints all names in two ways.
 
 ## Build
 
@@ -10,11 +9,19 @@ own, only the tests.
 
 ## Run
 
-    ./build/phone_book_test -r compact --rng-seed 1
+    ./build/phone_book
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\phone_book_test.exe`.
+On Windows the program is `build\phone_book.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
-    RNG seed: 1
-    All tests passed (7 assertions in 4 test cases)
+    Full type:
+    Anna: 555-0101
+    Ben: 555-0142
+    Carl: 555-0177
+    With auto:
+    Anna: 555-0101
+    Ben: 555-0142
+    Carl: 555-0177
