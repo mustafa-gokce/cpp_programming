@@ -1,6 +1,7 @@
 #include <catch2/catch_all.hpp>
 
 #include <sstream>
+#include <string>
 
 #include "../include/Game.h"
 
