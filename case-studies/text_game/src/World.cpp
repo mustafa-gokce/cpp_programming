@@ -1,5 +1,6 @@
 #include "../include/World.h"
 
+#include <algorithm>
 #include <sstream>
 
 namespace text_game::World {
@@ -36,6 +37,25 @@ const Room::Room *World::getRoom(const std::string &name) const
 
     // the address of the room in the map
     return &found->second;
+}
+
+std::size_t World::getRoomCount() const
+{
+    return this->rooms.size();
+}
+
+std::string World::getMissingRoomName() const
+{
+    // the rooms are all known only after the whole file
+    const std::vector<std::string>::const_iterator found
+        = std::find_if(this->targets.begin(), this->targets.end(), [this](const std::string &name) {
+              return this->getRoom(name) == nullptr;
+          });
+    if (found == this->targets.end()) {
+        return std::string();
+    }
+
+    return *found;
 }
 
 bool World::readLine(const std::string &line, std::string &roomName)
@@ -82,7 +102,13 @@ bool World::readLine(const std::string &line, std::string &roomName)
         std::string target;
         std::string extra;
         words >> direction >> target >> extra;
-        return extra.empty() && room.addExit(direction, target);
+        if (!extra.empty() || !room.addExit(direction, target)) {
+            return false;
+        }
+
+        // the target is checked after loading
+        this->targets.push_back(target);
+        return true;
     }
 
     // an unknown keyword
