@@ -14,6 +14,9 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 add_library(${PROJECT_NAME}_lib
     include/Command.h src/Command.cpp
     include/Room.h src/Room.cpp
+    include/GenericCharacter.h src/GenericCharacter.cpp
+    include/Guard.h src/Guard.cpp
+    include/Merchant.h src/Merchant.cpp
     include/World.h src/World.cpp
     include/Game.h src/Game.cpp
 )
@@ -35,6 +38,7 @@ add_executable(${PROJECT_NAME}_test
     tests/test_main.cpp
     tests/test_Command.cpp
     tests/test_Room.cpp
+    tests/test_GenericCharacter.cpp
     tests/test_World.cpp
     tests/test_Game.cpp
 )
