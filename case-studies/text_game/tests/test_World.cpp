@@ -1,0 +1,72 @@
+#include <catch2/catch_all.hpp>
+
+#include <algorithm>
+#include <sstream>
+#include <string>
+#include <vector>
+
+#include "../include/World.h"
+
+// what every test of a world needs
+class TestWorld
+{
+public:
+    /*
+     * Start with an empty world.
+     */
+    TestWorld()
+        : world()
+    {}
+
+    /*
+     * Load the world from a text, as from a file.
+     */
+    [[nodiscard]] bool load(const std::string &text)
+    {
+        std::istringstream input(text);
+        return world.load(input);
+    }
+
+public:
+    text_game::World::World world; // new for each test
+};
+
+TEST_CASE_METHOD(TestWorld, "A world text gives its rooms", "[World][testLoad]")
+{
+    REQUIRE(load("room hall\ntext A dry hall.\nexit north cellar\n\n"
+                 "room cellar\ntext A cold cellar.\n"));
+
+    const text_game::Room::Room *hall = world.getRoom("hall");
+    REQUIRE_FALSE(hall == nullptr);
+    REQUIRE(hall->getText() == "A dry hall.");
+    REQUIRE(hall->getNextRoomName("north") == "cellar");
+}
+
+TEST_CASE_METHOD(TestWorld, "An unknown room gives nullptr", "[World][testRoom]")
+{
+    REQUIRE(load("room hall\ntext A dry hall.\n"));
+    REQUIRE(world.getRoom("attic") == nullptr);
+}
+
+TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
+{
+    // each text has one mistake
+    const std::vector<std::string> mistakes = {
+        "",                                            // no room
+        "room hall\n",                                 // no text
+        "room\ntext A.\n",                             // no name
+        "room dry hall\ntext A.\n",                    // two words
+        "text A.\n",                                   // no room above
+        "room hall\ntext A.\nroom hall\ntext B.\n",    // room twice
+        "room hall\ntext A.\ntext B.\n",               // text twice
+        "room hall\ntext A.\nexit north\n",            // no target
+        "room hall\ntext A.\nexit north old cellar\n", // two words
+        "room hall\ntext A.\ndoor north cellar\n",     // unknown
+    };
+
+    // a new world for each of them
+    std::for_each(mistakes.begin(), mistakes.end(), [](const std::string &mistake) {
+        TestWorld fresh;
+        REQUIRE_FALSE(fresh.load(mistake));
+    });
+}
