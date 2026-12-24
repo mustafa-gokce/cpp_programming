@@ -1,7 +1,7 @@
 # Base classes and virtual functions
 
-A rectangle and a circle share the base class `GenericShape`. One function prints the area of
-both through a reference to it, because `getArea` is virtual.
+A rectangle and a circle share the base class `GenericShape`, which is abstract. One function
+prints the area of both through a reference to it.
 
 ## Build
 
@@ -25,6 +25,4 @@ On Windows the program is `build\shapes.exe`. In PowerShell type `cd build` and
     rectangle: 12
     circle: 12.5664
     end Circle
-    end Shape
     end Rectangle
-    end Shape
