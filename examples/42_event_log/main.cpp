@@ -4,9 +4,9 @@
 
 int main()
 {
-    // app adds to the end of the file
+    // ifstream reads from a file
     const std::string fileName = "events.txt";
-    std::ofstream file(fileName, std::ios::app);
+    std::ifstream file(fileName);
 
     // stop if the file is not open
     if (!file) {
@@ -14,8 +14,16 @@ int main()
         return 1;
     }
 
-    // one event in each line
-    file << "server started\n";
-    file << "user maria logged in\n";
-    file << "backup finished\n";
+    // getline is false when no line is left
+    std::string line;
+    int lineNumber = 0;
+    while (std::getline(file, line)) {
+        ++lineNumber;
+        std::cout << lineNumber << ": " << line << '\n';
+    }
+
+    // the file is there, but it has no line
+    if (lineNumber == 0) {
+        std::cout << fileName << " is empty\n";
+    }
 }
