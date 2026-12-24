@@ -1,7 +1,7 @@
 # Text game engine
 
-An engine for games that are played by typing commands such as `go north`. So far it turns such
-a line into a command, and a room keeps its description and its exits.
+An engine for games that are played by typing commands such as `go north`. The rooms come from
+a file such as `data/cellar.txt`; `include/World.h` says which lines it may have.
 
 ## Build
 
@@ -18,4 +18,4 @@ On Windows the program is `build\text_game_test.exe`.
 
 The program shows every test, its last line is:
 
-    All tests passed (43 assertions in 13 test cases)
+    All tests passed (66 assertions in 18 test cases)
