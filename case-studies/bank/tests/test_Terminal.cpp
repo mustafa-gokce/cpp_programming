@@ -18,6 +18,8 @@ TEST_CASE_METHOD(TestTerminal, "A command type has its word", "[Terminal][testTy
     REQUIRE(bank::Terminal::fromCommandType(bank::Terminal::CommandType::OPEN) == "open");
     REQUIRE(bank::Terminal::fromCommandType(bank::Terminal::CommandType::DEPOSIT) == "deposit");
     REQUIRE(bank::Terminal::fromCommandType(bank::Terminal::CommandType::WITHDRAW) == "withdraw");
+    REQUIRE(bank::Terminal::fromCommandType(bank::Terminal::CommandType::TRANSFER) == "transfer");
+    REQUIRE(bank::Terminal::fromCommandType(bank::Terminal::CommandType::SHOW) == "show");
 }
 
 TEST_CASE_METHOD(TestTerminal, "A word gives its command type", "[Terminal][testType]")
@@ -25,6 +27,8 @@ TEST_CASE_METHOD(TestTerminal, "A word gives its command type", "[Terminal][test
     REQUIRE(bank::Terminal::toCommandType("open") == bank::Terminal::CommandType::OPEN);
     REQUIRE(bank::Terminal::toCommandType("deposit") == bank::Terminal::CommandType::DEPOSIT);
     REQUIRE(bank::Terminal::toCommandType("withdraw") == bank::Terminal::CommandType::WITHDRAW);
+    REQUIRE(bank::Terminal::toCommandType("transfer") == bank::Terminal::CommandType::TRANSFER);
+    REQUIRE(bank::Terminal::toCommandType("show") == bank::Terminal::CommandType::SHOW);
 }
 
 TEST_CASE_METHOD(TestTerminal, "Any other text gives UNKNOWN", "[Terminal][testType]")
@@ -44,10 +48,13 @@ TEST_CASE_METHOD(TestTerminal, "A command is answered with a sentence", "[Termin
 
 TEST_CASE_METHOD(TestTerminal, "A wrong command gets a usage line", "[Terminal][testUsage]")
 {
-    REQUIRE(terminal.execute("close 1").substr(0, 9) == "Commands:");
+    REQUIRE(terminal.execute("close 1")
+            == "Commands: open, deposit, withdraw, transfer, show, quit");
     REQUIRE(terminal.execute("open") == "Usage: open NAME");
     REQUIRE(terminal.execute("deposit 1") == "Usage: deposit NUMBER CENTS");
     REQUIRE(terminal.execute("withdraw 1 5.50") == "Usage: withdraw NUMBER CENTS");
+    REQUIRE(terminal.execute("show Ada") == "Usage: show NUMBER");
+    REQUIRE(terminal.execute("transfer 1 500") == "Usage: transfer SENDER RECEIVER CENTS");
 }
 
 TEST_CASE_METHOD(TestTerminal, "An amount of zero or less is refused", "[Terminal][testAmount]")
@@ -62,4 +69,17 @@ TEST_CASE_METHOD(TestTerminal, "An amount above the limit is refused", "[Termina
     REQUIRE(terminal.execute("open Ada") == "Account 1 belongs to Ada");
     REQUIRE(terminal.execute("deposit 1 100000001") == "The limit is 1000000.00");
     REQUIRE(terminal.execute("deposit 1 100000000") == "Done");
+}
+
+TEST_CASE_METHOD(TestTerminal,
+                 "A session keeps the balances of two accounts",
+                 "[Terminal][testSession]")
+{
+    REQUIRE(terminal.execute("open Ada") == "Account 1 belongs to Ada");
+    REQUIRE(terminal.execute("open Bob") == "Account 2 belongs to Bob");
+    REQUIRE(terminal.execute("deposit 1 5000") == "Done");
+    REQUIRE(terminal.execute("transfer 1 2 1500") == "Done");
+    REQUIRE(terminal.execute("show 1") == "Account 1 of Ada: 35.00");
+    REQUIRE(terminal.execute("show 2") == "Account 2 of Bob: 15.00");
+    REQUIRE(terminal.execute("show 3") == "Unknown account");
 }
