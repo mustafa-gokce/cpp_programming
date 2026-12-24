@@ -25,7 +25,7 @@ int main(int argc, char *argv[])
     if (!game.load(input)) {
         const std::string missingName = game.getMissingRoomName();
         if (!missingName.empty()) {
-            std::cerr << "Exit to a missing room: " << missingName << '\n';
+            std::cerr << "Missing room: " << missingName << '\n';
             return 1;
         }
         std::cerr << "Wrong world file: " << path << '\n';
