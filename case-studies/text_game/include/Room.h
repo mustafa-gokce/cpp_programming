@@ -31,6 +31,13 @@ public:
     [[nodiscard]] bool addExit(const std::string &direction, const std::string &roomName);
 
     /*
+     * Lock an exit, so that only an item opens it.
+     * An empty word or a direction without an exit is refused.
+     * An exit can be locked only once.
+     */
+    [[nodiscard]] bool addLock(const std::string &direction, const std::string &item);
+
+    /*
      * Get the description of the room.
      */
     [[nodiscard]] std::string getText() const;
@@ -40,6 +47,12 @@ public:
      * Without an exit the text is empty.
      */
     [[nodiscard]] std::string getNextRoomName(const std::string &direction) const;
+
+    /*
+     * Get the item that opens the exit in a direction.
+     * Without a lock the text is empty.
+     */
+    [[nodiscard]] std::string getKeyName(const std::string &direction) const;
 
     /*
      * Get the directions of all exits.
@@ -69,6 +82,8 @@ private:
     std::string text; // description
 
     std::map<std::string, std::string> exits; // direction, room
+
+    std::map<std::string, std::string> locks; // direction, key
 
     std::set<std::string> items; // things that lie here
 };
