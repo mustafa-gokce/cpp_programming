@@ -16,6 +16,9 @@ add_library(${PROJECT_NAME}_lib
     include/Room.h src/Room.cpp
     include/World.h src/World.cpp
     include/Game.h src/Game.cpp
+    include/Character.h src/Character.cpp
+    include/Guard.h src/Guard.cpp
+    include/Merchant.h src/Merchant.cpp
 )
 target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
@@ -36,6 +39,7 @@ add_executable(${PROJECT_NAME}_test
     tests/test_Room.cpp
     tests/test_World.cpp
     tests/test_Game.cpp
+    tests/test_Character.cpp
 )
 target_link_libraries(${PROJECT_NAME}_test PRIVATE
     ${PROJECT_NAME}_lib
