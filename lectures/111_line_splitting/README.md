@@ -1,7 +1,7 @@
 # Splitting lines
 
-A function that splits a line at a separator. The folder has no program of its own, only the
-tests.
+Functions that split a line at a separator and turn a text into a number. The folder has no
+program of its own, only the tests.
 
 ## Build
 
@@ -17,4 +17,4 @@ On Windows the program is `build\fields_test.exe`.
 ## Output
 
     RNG seed: 1
-    All tests passed (5 assertions in 4 test cases)
+    All tests passed (10 assertions in 6 test cases)
