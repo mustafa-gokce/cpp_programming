@@ -4,9 +4,9 @@
 
 int main()
 {
-    // file must be open, a missing one is made
+    // file must be open, app adds to its end
     const std::string fileName = "events.txt";
-    std::ofstream file(fileName);
+    std::ofstream file(fileName, std::ios::app);
     if (!file) {
         std::cerr << "Cannot open " << fileName << '\n';
         return 1;
