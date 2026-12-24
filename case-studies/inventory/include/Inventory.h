@@ -4,6 +4,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <vector>
 
 namespace inventory::Inventory {
 
@@ -14,6 +15,7 @@ constexpr int MAXIMUM_QUANTITY = 1000000;
 struct Item
 {
     int quantity; // pieces in stock
+    int minimum;  // pieces we want to have
 };
 
 // items that are found by name
@@ -33,10 +35,34 @@ public:
     [[nodiscard]] bool take(const std::string &name, const int count);
 
     /*
+     * Set both numbers of an item, a new name becomes a new item.
+     * Refuse an empty name and a number below 0 or above the limit.
+     */
+    [[nodiscard]] bool setItem(const std::string &name, const int quantity, const int minimum);
+
+    /*
      * Get a copy of the item with this name.
      * An unknown name gives an empty optional.
      */
     [[nodiscard]] std::optional<Item> getItem(const std::string &name) const;
+
+    /*
+     * Get all items, sorted by name.
+     */
+    [[nodiscard]] const std::map<std::string, Item> &getItems() const;
+
+    /*
+     * Get the names of the items below their minimum.
+     * The largest gap comes first, equal gaps are sorted by name.
+     */
+    [[nodiscard]] std::vector<std::string> getLowNames() const;
+
+private:
+    /*
+     * Get the pieces that are missing up to the minimum.
+     * The name must be one of the items.
+     */
+    [[nodiscard]] int getGap(const std::string &name) const;
 
 private:
     std::map<std::string, Item> items; // name, item

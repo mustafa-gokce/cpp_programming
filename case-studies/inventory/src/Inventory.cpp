@@ -1,5 +1,7 @@
 #include "../include/Inventory.h"
 
+#include <algorithm>
+
 namespace inventory::Inventory {
 
 bool Inventory::add(const std::string &name, const int count)
@@ -44,6 +46,21 @@ bool Inventory::take(const std::string &name, const int count)
     return true;
 }
 
+bool Inventory::setItem(const std::string &name, const int quantity, const int minimum)
+{
+    // check all three before the map changes
+    if (name.empty() || quantity < 0 || quantity > MAXIMUM_QUANTITY) {
+        return false;
+    }
+    if (minimum < 0 || minimum > MAXIMUM_QUANTITY) {
+        return false;
+    }
+
+    // a known item is replaced
+    this->items[name] = Item{quantity, minimum};
+    return true;
+}
+
 std::optional<Item> Inventory::getItem(const std::string &name) const
 {
     // find never adds a name
@@ -54,6 +71,42 @@ std::optional<Item> Inventory::getItem(const std::string &name) const
 
     // the caller gets a copy of the item
     return found->second;
+}
+
+const std::map<std::string, Item> &Inventory::getItems() const
+{
+    return this->items;
+}
+
+std::vector<std::string> Inventory::getLowNames() const
+{
+    // collect the names below their minimum
+    std::vector<std::string> names;
+    for (const auto &[name, item] : this->items) {
+        if (item.quantity < item.minimum) {
+            names.push_back(name);
+        }
+    }
+
+    // [this] lets the lambda call getGap
+    const auto isBefore = [this](const std::string &first, const std::string &second) {
+        const int firstGap = this->getGap(first);
+        const int secondGap = this->getGap(second);
+        if (firstGap == secondGap) {
+            return first < second;
+        }
+        return firstGap > secondGap;
+    };
+
+    std::sort(names.begin(), names.end(), isBefore);
+    return names;
+}
+
+int Inventory::getGap(const std::string &name) const
+{
+    // at reads and never adds a name
+    const Item &item = this->items.at(name);
+    return item.minimum - item.quantity;
 }
 
 } // namespace inventory::Inventory
