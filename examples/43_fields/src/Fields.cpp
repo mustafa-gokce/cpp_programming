@@ -28,7 +28,7 @@ std::optional<int> getNumber(const std::string &text)
 {
     std::istringstream input(text);
 
-    // fails without digits and for a number too large
+    // fails without a number at the start, or if it is too large
     int number = 0;
     if (!(input >> number)) {
         return std::nullopt;
