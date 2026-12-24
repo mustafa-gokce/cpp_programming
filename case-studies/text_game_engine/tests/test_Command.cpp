@@ -4,6 +4,18 @@
 
 using namespace text_game;
 
+TEST_CASE("A command type has its word", "[Command][testType]")
+{
+    REQUIRE(Command::fromCommandType(Command::CommandType::UNKNOWN) == "unknown");
+    REQUIRE(Command::fromCommandType(Command::CommandType::LOOK) == "look");
+    REQUIRE(Command::fromCommandType(Command::CommandType::GO) == "go");
+    REQUIRE(Command::fromCommandType(Command::CommandType::TAKE) == "take");
+    REQUIRE(Command::fromCommandType(Command::CommandType::DROP) == "drop");
+    REQUIRE(Command::fromCommandType(Command::CommandType::INVENTORY) == "inventory");
+    REQUIRE(Command::fromCommandType(Command::CommandType::HELP) == "help");
+    REQUIRE(Command::fromCommandType(Command::CommandType::QUIT) == "quit");
+}
+
 TEST_CASE("A word gives its command type", "[Command][testType]")
 {
     REQUIRE(Command::toCommandType("look") == Command::CommandType::LOOK);
@@ -11,6 +23,7 @@ TEST_CASE("A word gives its command type", "[Command][testType]")
     REQUIRE(Command::toCommandType("take") == Command::CommandType::TAKE);
     REQUIRE(Command::toCommandType("drop") == Command::CommandType::DROP);
     REQUIRE(Command::toCommandType("inventory") == Command::CommandType::INVENTORY);
+    REQUIRE(Command::toCommandType("help") == Command::CommandType::HELP);
     REQUIRE(Command::toCommandType("quit") == Command::CommandType::QUIT);
 }
 
