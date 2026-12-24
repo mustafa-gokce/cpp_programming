@@ -49,6 +49,7 @@ public:
     /*
      * Read the rooms from a file or from a text in memory.
      * A line starts with room, text or exit.
+     * The first room of the file is the start.
      * A wrong line, a room without text or no room at all gives false.
      */
     [[nodiscard]] bool load(std::istream &input);
@@ -57,6 +58,11 @@ public:
      * Get the room with a name, or nullptr when there is none.
      */
     [[nodiscard]] const Room::Room *getRoomWithName(const std::string &name) const;
+
+    /*
+     * Get the name of the first room of the file.
+     */
+    [[nodiscard]] std::string getStartName() const;
 
     /*
      * Get the number of rooms.
@@ -95,6 +101,7 @@ private:
 
 private:
     std::map<std::string, Room::Room> rooms; // rooms by their name
+    std::string startName;                   // name of the first room of the file
     std::vector<std::string> targets;        // names of the rooms that exits lead to
 };
 

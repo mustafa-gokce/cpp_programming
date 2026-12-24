@@ -34,6 +34,7 @@ KeywordType toKeywordType(const std::string &keywordType)
 
 World::World()
     : rooms()
+    , startName()
     , targets()
 {}
 
@@ -71,6 +72,12 @@ const Room::Room *World::getRoomWithName(const std::string &name) const
 
     // the address of the room in the map
     return &iterator->second;
+}
+
+std::string World::getStartName() const
+{
+    // expose the name of the first room
+    return this->startName;
 }
 
 std::size_t World::getRoomCount() const
@@ -138,6 +145,11 @@ bool World::readRoom(std::istream &words, std::string &roomName)
     words >> name;
     if (name.empty() || !isAtEnd(words) || this->rooms.count(name) != 0) {
         return false;
+    }
+
+    // the map sorts its names, so the first one is kept here
+    if (this->rooms.empty()) {
+        this->startName = name;
     }
 
     // the next lines belong to the new room
