@@ -1,8 +1,7 @@
 # Text game engine
 
-An engine for games that are played by typing commands such as `go north`. The rooms, items and
-locks come from a file. A guard and a merchant are written and tested, but no room has them
-yet.
+An engine for games that are played by typing commands such as `go north`. The file of a world
+puts a guard or a merchant into a room, and `talk` asks them.
 
 ## Build
 
@@ -19,7 +18,11 @@ In PowerShell type `cd build` and `ctest --output-on-failure` on two lines.
 
 ## Output
 
-    > help
-    Commands: drop, go, help, inventory, look, quit, take
+    > talk
+    Guard: I am looking for the lamp.
+    > take lamp
+    You take the lamp.
+    > talk
+    Guard: Good, you have the lamp.
     > quit
     Goodbye.
