@@ -10,11 +10,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # settings of every target of the course
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 
-# the items and their text format
+# the items, their text format and the commands
 add_library(${PROJECT_NAME}_lib
     include/Settings.h
     include/Inventory.h src/Inventory.cpp
     include/Storage.h src/Storage.cpp
+    include/Command.h src/Command.cpp
 )
 target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
@@ -27,6 +28,7 @@ add_executable(${PROJECT_NAME}_test
     tests/test_main.cpp
     tests/test_Inventory.cpp
     tests/test_Storage.cpp
+    tests/test_Command.cpp
 )
 target_link_libraries(${PROJECT_NAME}_test PRIVATE
     ${PROJECT_NAME}_lib
