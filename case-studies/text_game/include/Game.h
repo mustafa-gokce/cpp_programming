@@ -72,6 +72,11 @@ private:
     [[nodiscard]] std::string listInventory() const;
 
     /*
+     * Let the character in the room answer the player.
+     */
+    [[nodiscard]] std::string talk();
+
+    /*
      * Name the commands of the game.
      */
     [[nodiscard]] std::string listCommands() const;

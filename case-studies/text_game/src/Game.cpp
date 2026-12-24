@@ -58,6 +58,11 @@ std::string Game::execute(const std::string &line)
         return this->listInventory();
     }
 
+    // talk takes no second word
+    if (command.type == Command::CommandType::TALK && command.word.empty()) {
+        return this->talk();
+    }
+
     // help takes no second word
     if (command.type == Command::CommandType::HELP && command.word.empty()) {
         return this->listCommands();
@@ -192,6 +197,18 @@ std::string Game::listInventory() const
     }
 
     return "You have: " + Room::joinItems(this->inventory);
+}
+
+std::string Game::talk()
+{
+    // the game only borrows the character from the world
+    Character::Character *character = this->world.getCharacter(this->roomName);
+    if (character == nullptr) {
+        return "There is nobody here.";
+    }
+
+    // guard or merchant, each answers in its own way
+    return character->talk(this->inventory);
 }
 
 std::string Game::listCommands() const
