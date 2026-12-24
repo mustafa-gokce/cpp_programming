@@ -13,6 +13,7 @@ std::map<std::string, CommandType> getCommandTypes()
         {"take", CommandType::TAKE},
         {"drop", CommandType::DROP},
         {"inventory", CommandType::INVENTORY},
+        {"talk", CommandType::TALK},
         {"help", CommandType::HELP},
         {"quit", CommandType::QUIT},
     };

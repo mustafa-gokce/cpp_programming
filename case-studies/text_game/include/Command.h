@@ -17,6 +17,7 @@ enum class CommandType : uint8_t {
     TAKE,        // pick up an item
     DROP,        // put an item down
     INVENTORY,   // list the items of the player
+    TALK,        // talk to someone in the room
     HELP,        // name the commands
     QUIT         // end the game
 };
