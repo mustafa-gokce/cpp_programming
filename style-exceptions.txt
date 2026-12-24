@@ -38,3 +38,7 @@ examples/48_shapes/ C-404 the lecture teaches override, so that the compiler che
 examples/48_shapes/main.cpp C-405 the lecture puts new objects into a std::vector with std::make_unique
 examples/48_shapes/tests/test_Shape.cpp C-405 the test fills a list in the same way as main
 case-studies/text_game/tests/test_Command.cpp T-102 the function needs no data, a fixture would stay empty
+examples/49_larger/include/Larger.h C-202 a template stands complete in its header, so it has no source file
+examples/49_larger/include/Larger.h C-210 the namespace is the name of the project, larger::Larger would only repeat it
+examples/49_larger/include/Larger.h C-302 the lecture teaches a function template
+examples/49_larger/tests/test_Larger.cpp T-102 the function needs no data, a fixture would stay empty
