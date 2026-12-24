@@ -1,7 +1,7 @@
 # Pointers
 
-The program reads two employees through one pointer, which first points to one of them and then
-to the other.
+Employees point to their manager, and the program follows the pointers until it meets
+`nullptr`.
 
 ## Build
 
@@ -11,12 +11,12 @@ to the other.
 ## Run
 
     ./build/pointer
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\pointer.exe`.
+On Windows the program is `build\pointer.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
-    Anna
-    555-0101
-    Ben
-    555-0102
+    Anna 555-0101
+    Clara 555-0100
