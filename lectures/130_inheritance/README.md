@@ -1,7 +1,6 @@
 # Base classes and virtual functions
 
-A rectangle and a circle share the base class `GenericShape`, which is abstract. One function
-prints the area of both through a reference to it.
+The program keeps two shapes in a `std::vector` of their base class and adds up their areas.
 
 ## Build
 
@@ -24,5 +23,6 @@ On Windows the program is `build\shapes.exe`. In PowerShell type `cd build` and
     start Circle
     rectangle: 12
     circle: 12.5664
-    end Circle
+    total area: 24.5664
     end Rectangle
+    end Circle
