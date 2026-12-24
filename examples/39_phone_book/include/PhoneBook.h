@@ -24,6 +24,11 @@ public:
     [[nodiscard]] std::string getNumberOrEmpty(const std::string &name) const;
 
     /*
+     * Get all names with their numbers, sorted by name.
+     */
+    [[nodiscard]] const std::map<std::string, std::string> &getNumbers() const;
+
+    /*
      * Get how many names are in the book.
      */
     [[nodiscard]] std::size_t getCount() const;
