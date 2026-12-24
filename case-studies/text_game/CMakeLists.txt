@@ -15,12 +15,13 @@ add_library(${PROJECT_NAME}_lib
     include/Command.h src/Command.cpp
     include/Room.h src/Room.cpp
     include/World.h src/World.cpp
+    include/Game.h src/Game.cpp
 )
 target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
 )
 
-# the program that loads a world file
+# the program that plays a world file
 add_executable(${PROJECT_NAME} main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE
     ${PROJECT_NAME}_lib
@@ -34,6 +35,7 @@ add_executable(${PROJECT_NAME}_test
     tests/test_Command.cpp
     tests/test_Room.cpp
     tests/test_World.cpp
+    tests/test_Game.cpp
 )
 target_link_libraries(${PROJECT_NAME}_test PRIVATE
     ${PROJECT_NAME}_lib
