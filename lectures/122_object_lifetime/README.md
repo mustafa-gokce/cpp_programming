@@ -1,7 +1,7 @@
 # Object lifetime
 
-Objects print a line when they start and when they end, also when a `std::unique_ptr` owns
-them.
+Objects print a line when they start and when they end, also when a `std::unique_ptr` owns them
+and hands them over.
 
 ## Build
 
@@ -23,6 +23,9 @@ On Windows the program is `build\lifetime.exe`.
     after the block
     start owned
     the owner lives
+    the old owner is empty
+    start second
     end owned
+    end second
     the owner is gone
     end outer
