@@ -37,6 +37,14 @@ public:
     [[nodiscard]] Account::ResultType withdraw(const int number, const int64_t cents);
 
     /*
+     * Move money from the sender to the receiver.
+     * A refused transfer changes nothing.
+     */
+    [[nodiscard]] Account::ResultType transfer(const int sender,
+                                               const int receiver,
+                                               const int64_t cents);
+
+    /*
      * Get a copy of the account with this number.
      * Return nothing when there is no such account.
      */
