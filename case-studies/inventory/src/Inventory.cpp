@@ -4,10 +4,17 @@
 
 namespace inventory::Inventory {
 
+bool isValidName(const std::string &name)
+{
+    // a ; splits a line, a line break ends it
+    return !name.empty() && name.find(';') == std::string::npos
+           && name.find('\n') == std::string::npos;
+}
+
 bool Inventory::add(const std::string &name, const int count)
 {
     // check the input before the map changes
-    if (name.empty() || count <= 0 || count > MAXIMUM_QUANTITY) {
+    if (!isValidName(name) || count <= 0 || count > MAXIMUM_QUANTITY) {
         return false;
     }
 
@@ -49,7 +56,7 @@ bool Inventory::take(const std::string &name, const int count)
 bool Inventory::setItem(const std::string &name, const int quantity, const int minimum)
 {
     // check all three before the map changes
-    if (name.empty() || quantity < 0 || quantity > MAXIMUM_QUANTITY) {
+    if (!isValidName(name) || quantity < 0 || quantity > MAXIMUM_QUANTITY) {
         return false;
     }
     if (minimum < 0 || minimum > MAXIMUM_QUANTITY) {

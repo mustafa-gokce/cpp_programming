@@ -18,13 +18,19 @@ struct Item
     int minimum;  // pieces we want to have
 };
 
+/*
+ * Test whether a name can be stored.
+ * It is not empty and has no ; and no line break.
+ */
+[[nodiscard]] bool isValidName(const std::string &name);
+
 // items that are found by name
 class Inventory
 {
 public:
     /*
      * Add pieces to an item, a new name becomes a new item.
-     * Refuse an empty name, less than one piece and more than the limit.
+     * Refuse a wrong name, less than one piece and more than the limit.
      */
     [[nodiscard]] bool add(const std::string &name, const int count);
 
@@ -36,7 +42,7 @@ public:
 
     /*
      * Set both numbers of an item, a new name becomes a new item.
-     * Refuse an empty name and a number below 0 or above the limit.
+     * Refuse a wrong name and a number below 0 or above the limit.
      */
     [[nodiscard]] bool setItem(const std::string &name, const int quantity, const int minimum);
 
