@@ -23,7 +23,6 @@ lectures/063_debugging_strategy/Score.cpp C-203 the folders include, src and tes
 lectures/063_debugging_strategy/test_Score.cpp C-203 the folder tests comes later, so the test file lies flat beside Score.cpp
 lectures/066_crash_debugging T-114 the lecture hunts a crash, a test would end with it
 lectures/044_header_files/CMakeLists.txt M-205 the lecture writes the warnings and checks of the g++ command into the project itself
-lectures/080_enumerations/CMakeLists.txt M-205 the lecture needs the warning for a missing case in the plain cmake build of the learner
 lectures/082_classes/include/Tank.h C-407 final comes in lecture 132
 case-studies/bank/CMakeLists.txt M-403 argc and argv come in lecture 113, so the tests use the main of Catch2
 case-studies/bank/include/Account.h C-407,C-411 final comes in lecture 132, and accounts are sorted later, a const member cannot be assigned

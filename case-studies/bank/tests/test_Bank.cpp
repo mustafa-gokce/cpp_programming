@@ -52,3 +52,68 @@ TEST_CASE_METHOD(TestBank, "A copy does not change the bank", "[Bank][testCopy]"
     REQUIRE(copy.value().deposit(500));
     REQUIRE(bank.getAccountWithNumber(number).value().getBalance() == 0);
 }
+
+class TestTransfer
+{
+public:
+    /*
+     * Transfer test fixture.
+     * Ada has 1000 cents, and Bob has none.
+     */
+    TestTransfer()
+        : bank()
+        , ada(this->bank.openAccount("Ada"))
+        , bob(this->bank.openAccount("Bob"))
+    {
+        REQUIRE(this->bank.deposit(this->ada, 1000) == bank::Account::ResultType::DONE);
+    }
+
+public:
+    /*
+     * Get the balance of one account.
+     */
+    [[nodiscard]] int64_t getBalanceWithNumber(const int number) const
+    {
+        // expose the balance of one account
+        return this->bank.getAccountWithNumber(number).value().getBalance();
+    }
+
+    /*
+     * Get the sum of both balances.
+     */
+    [[nodiscard]] int64_t getSum() const
+    {
+        // expose the money of both accounts
+        return this->getBalanceWithNumber(this->ada) + this->getBalanceWithNumber(this->bob);
+    }
+
+public:
+    bank::Bank::Bank bank; // bank with two accounts
+    const int ada;         // number of the account of Ada
+    const int bob;         // number of the account of Bob
+};
+
+TEST_CASE_METHOD(TestTransfer, "A transfer moves the money", "[Bank][testTransfer]")
+{
+    REQUIRE(bank.transfer(ada, bob, 400) == bank::Account::ResultType::DONE);
+    REQUIRE(getBalanceWithNumber(ada) == 600);
+    REQUIRE(getBalanceWithNumber(bob) == 400);
+}
+
+TEST_CASE_METHOD(TestTransfer, "The sum stays the same", "[Bank][testTransfer]")
+{
+    // 1400 cents are more than Ada has
+    REQUIRE(bank.transfer(ada, bob, 1400) == bank::Account::ResultType::NOT_ENOUGH_MONEY);
+    REQUIRE(getSum() == 1000);
+}
+
+TEST_CASE_METHOD(TestTransfer, "A wrong transfer changes nothing", "[Bank][testTransfer]")
+{
+    static constexpr int unknownNumber = 9;
+    REQUIRE(bank.transfer(ada, unknownNumber, 400) == bank::Account::ResultType::UNKNOWN_ACCOUNT);
+    REQUIRE(getSum() == 1000);
+    REQUIRE(bank.transfer(unknownNumber, ada, 400) == bank::Account::ResultType::UNKNOWN_ACCOUNT);
+    REQUIRE(getSum() == 1000);
+    REQUIRE(bank.transfer(ada, bob, -400) == bank::Account::ResultType::WRONG_AMOUNT);
+    REQUIRE(getSum() == 1000);
+}
