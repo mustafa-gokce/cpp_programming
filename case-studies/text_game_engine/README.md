@@ -1,8 +1,7 @@
 # Text game engine
 
 An engine for games that are played by typing commands such as `go north`. The rooms come from
-a file, and the player starts in its first room. `look` describes the room and `quit` ends the
-game.
+a file, and the player starts in its first room. `go` with a direction walks through an exit.
 
 ## Build
 
@@ -19,8 +18,8 @@ In PowerShell type `cd build` and `ctest --output-on-failure` on two lines.
 
 ## Output
 
-    > look
-    A dry hall.
-    Exits: north
+    > go north
+    A cold cellar.
+    Exits: south
     > quit
     Goodbye.
