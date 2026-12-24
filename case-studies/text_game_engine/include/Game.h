@@ -80,6 +80,11 @@ private:
      */
     [[nodiscard]] std::string getInventoryText() const;
 
+    /*
+     * Let the character in the room answer the player.
+     */
+    [[nodiscard]] std::string talk();
+
 private:
     World::World world;              // world with all rooms
     std::string roomName;            // name of the room of the player

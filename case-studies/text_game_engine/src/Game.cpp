@@ -22,6 +22,7 @@ static std::string getCommandList()
         Command::CommandType::TAKE,
         Command::CommandType::DROP,
         Command::CommandType::INVENTORY,
+        Command::CommandType::TALK,
         Command::CommandType::HELP,
         Command::CommandType::QUIT,
     };
@@ -91,6 +92,9 @@ std::string Game::execute(const std::string &line)
     }
     if (command.type == Command::CommandType::INVENTORY && command.word.empty()) {
         return this->getInventoryText();
+    }
+    if (command.type == Command::CommandType::TALK && command.word.empty()) {
+        return this->talk();
     }
     if (command.type == Command::CommandType::HELP && command.word.empty()) {
         return getCommandList();
@@ -237,6 +241,19 @@ std::string Game::getInventoryText() const
 
     // expose the names of the items
     return "You have: " + Room::joinNames(this->inventory);
+}
+
+std::string Game::talk()
+{
+    // character must exist, the game only borrows it from the world
+    GenericCharacter::GenericCharacter *character = this->world.getCharacterWithRoomName(
+        this->roomName);
+    if (character == nullptr) {
+        return "There is nobody here.";
+    }
+
+    // guard or merchant, each answers in its own way
+    return character->talk(this->inventory);
 }
 
 } // namespace text_game::Game
