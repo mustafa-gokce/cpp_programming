@@ -40,4 +40,19 @@ int main()
 
     // the block has ended, and all that it owned with it
     std::cout << "the owner is gone\n";
+
+    // two owners share one object
+    {
+        const std::shared_ptr<lifetime::Trace::Trace> firstOwner
+            = std::make_shared<lifetime::Trace::Trace>("shared");
+
+        // a copy is one more owner
+        {
+            const std::shared_ptr<lifetime::Trace::Trace> secondOwner = firstOwner;
+            std::cout << "owners: " << firstOwner.use_count() << '\n';
+        }
+
+        // the second owner has ended with its block
+        std::cout << "owners: " << firstOwner.use_count() << '\n';
+    }
 }

@@ -27,6 +27,7 @@ lectures/082_classes/include/Tank.h C-407 final comes in lecture 132
 lectures/122_object_lifetime T-114 the program only prints when its objects start and end
 lectures/122_object_lifetime/include/Trace.h C-407 final comes in lecture 132
 lectures/122_object_lifetime/src/Trace.cpp C-905 the lecture prints when an object starts and ends
+lectures/122_object_lifetime/main.cpp C-613 its blocks show how long each object lives
 lectures/123_pointers/include/Employee.h C-407 final comes in lecture 132
 case-studies/bank/CMakeLists.txt M-403 argc and argv come in lecture 113, so the tests use the main of Catch2
 case-studies/bank/include/Account.h C-407,C-411 final comes in lecture 132, and accounts are sorted later, a const member cannot be assigned
