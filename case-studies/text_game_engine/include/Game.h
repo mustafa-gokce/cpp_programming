@@ -61,6 +61,7 @@ private:
     /*
      * Walk through the exit in a direction.
      * The player moves only when the room has that exit.
+     * A locked exit also needs its key in the inventory.
      */
     [[nodiscard]] std::string go(const std::string &direction);
 

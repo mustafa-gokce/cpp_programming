@@ -1,10 +1,41 @@
 #include "../include/Game.h"
 
+#include <algorithm>
+#include <vector>
+
 #include "../include/Command.h"
 
 namespace text_game::Game {
 
 static const std::string NowhereText = "You are nowhere."; // answer without a loaded world
+
+/*
+ * Get the names of all commands of the game.
+ * They are sorted from A to Z.
+ */
+static std::string getCommandList()
+{
+    // every command that the player can type
+    static const std::vector<Command::CommandType> commandTypes = {
+        Command::CommandType::LOOK,
+        Command::CommandType::GO,
+        Command::CommandType::TAKE,
+        Command::CommandType::DROP,
+        Command::CommandType::INVENTORY,
+        Command::CommandType::HELP,
+        Command::CommandType::QUIT,
+    };
+
+    // a set sorts the names
+    std::set<std::string> names;
+    const auto addName = [&names](const Command::CommandType commandType) {
+        names.insert(Command::fromCommandType(commandType));
+    };
+    std::for_each(commandTypes.cbegin(), commandTypes.cend(), addName);
+
+    // expose the sorted names
+    return "Commands: " + Room::joinNames(names);
+}
 
 Game::Game()
     : world()
@@ -60,6 +91,9 @@ std::string Game::execute(const std::string &line)
     }
     if (command.type == Command::CommandType::INVENTORY && command.word.empty()) {
         return this->getInventoryText();
+    }
+    if (command.type == Command::CommandType::HELP && command.word.empty()) {
+        return getCommandList();
     }
     if (command.type == Command::CommandType::QUIT && command.word.empty()) {
         this->finished = true;
@@ -124,6 +158,12 @@ std::string Game::go(const std::string &direction)
     const std::string nextName = room->getRoomNameWithDirection(direction);
     if (nextName.empty()) {
         return "You cannot go " + direction + ".";
+    }
+
+    // key of a locked exit must be in the inventory
+    const std::string keyName = room->getKeyNameWithDirection(direction);
+    if (!keyName.empty() && this->inventory.count(keyName) == 0) {
+        return "The way " + direction + " is locked.";
     }
 
     // move to the new room
