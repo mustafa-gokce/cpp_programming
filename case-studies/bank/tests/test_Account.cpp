@@ -53,6 +53,13 @@ TEST_CASE_METHOD(TestAccount, "At most the balance is paid out", "[Account][test
     REQUIRE(account.getBalance() == 0);
 }
 
+TEST_CASE_METHOD(TestAccount, "Zero and less are not paid out", "[Account][testWithdraw]")
+{
+    REQUIRE(account.withdraw(-5000) == bank::Account::ResultType::WRONG_AMOUNT);
+    REQUIRE(account.withdraw(0) == bank::Account::ResultType::WRONG_AMOUNT);
+    REQUIRE(account.getBalance() == 0);
+}
+
 TEST_CASE_METHOD(TestAccount, "The changes add up to the balance", "[Account][testHistory]")
 {
     REQUIRE(account.deposit(500));
