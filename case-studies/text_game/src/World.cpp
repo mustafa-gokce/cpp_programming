@@ -23,6 +23,13 @@ bool World::load(std::istream &input)
         }
     }
 
+    // a lock without its key could never be opened
+    for (const std::string &keyName : this->keyNames) {
+        if (this->itemNames.count(keyName) == 0) {
+            return false;
+        }
+    }
+
     // an empty or missing file has no room
     return !this->rooms.empty();
 }
@@ -144,6 +151,21 @@ bool World::readLine(const std::string &line, std::string &roomName)
         // the room refuses an empty name
         this->itemNames.insert(item);
         return room.addItem(item);
+    }
+
+    // a lock has the direction of an exit and an item
+    if (keyword == "lock") {
+        std::string direction;
+        std::string item;
+        std::string extra;
+        words >> direction >> item >> extra;
+        if (!extra.empty() || !room.addLock(direction, item)) {
+            return false;
+        }
+
+        // the key is checked after loading
+        this->keyNames.insert(item);
+        return true;
     }
 
     // an unknown keyword

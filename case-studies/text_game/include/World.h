@@ -18,9 +18,10 @@ class World
 public:
     /*
      * Read the rooms from a file or from a text in memory.
-     * A line starts with room, text, exit or item.
+     * A line starts with room, text, exit, item or lock.
      * The first room of the file is the start.
      * An item can stand only once in the file.
+     * A lock stands below its exit, and its key is an item of the file.
      * A wrong line, a room without text or no room at all gives false.
      */
     [[nodiscard]] bool load(std::istream &input);
@@ -67,6 +68,8 @@ private:
     std::vector<std::string> targets; // rooms that exits name
 
     std::set<std::string> itemNames; // every item of the file
+
+    std::set<std::string> keyNames; // items that locks name
 };
 
 } // namespace text_game::World
