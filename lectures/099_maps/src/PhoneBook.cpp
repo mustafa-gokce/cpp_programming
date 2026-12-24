@@ -19,6 +19,12 @@ std::string PhoneBook::getNumberWithNameOrEmpty(const std::string &name) const
     return this->numbers.at(name);
 }
 
+const std::map<std::string, std::string> &PhoneBook::getNumbers() const
+{
+    // expose the names with their numbers
+    return this->numbers;
+}
+
 std::size_t PhoneBook::getCount() const
 {
     // expose the number of entries
