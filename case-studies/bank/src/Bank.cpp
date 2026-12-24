@@ -80,6 +80,23 @@ std::optional<Account::Account> Bank::getAccountWithNumber(const int number) con
     return *found;
 }
 
+std::vector<Account::Account> Bank::getRanking() const
+{
+    // sort a copy, the bank keeps its own order
+    std::vector<Account::Account> ranking = this->accounts;
+
+    // true means that first comes before second
+    const auto isBefore = [](const Account::Account &first, const Account::Account &second) {
+        if (first.getBalance() == second.getBalance()) {
+            return first.getNumber() < second.getNumber();
+        }
+        return first.getBalance() > second.getBalance();
+    };
+
+    std::sort(ranking.begin(), ranking.end(), isBefore);
+    return ranking;
+}
+
 std::vector<Account::Account>::iterator Bank::getPositionWithNumber(const int number)
 {
     // find_if stops at the first account with this number

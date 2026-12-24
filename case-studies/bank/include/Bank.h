@@ -50,6 +50,12 @@ public:
      */
     [[nodiscard]] std::optional<Account::Account> getAccountWithNumber(const int number) const;
 
+    /*
+     * Get copies of all accounts, the highest balance first.
+     * For equal balances the smaller number comes first.
+     */
+    [[nodiscard]] std::vector<Account::Account> getRanking() const;
+
 private:
     /*
      * Find the account with this number.
