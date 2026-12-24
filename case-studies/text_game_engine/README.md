@@ -1,7 +1,7 @@
 # Text game engine
 
 An engine for games that are played by typing commands such as `go north`. The rooms come from
-a file such as `data/cellar.txt`; `include/World.h` says which lines it may have.
+a file. The program refuses a wrong line and an exit that leads to no room.
 
 ## Build
 
@@ -10,12 +10,12 @@ a file such as `data/cellar.txt`; `include/World.h` says which lines it may have
 
 ## Run
 
-    ./build/text_game_test -r compact --rng-seed 1
+    ./build/text_game data/cellar.txt
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\text_game_test.exe`.
+On Windows the program is `build\text_game.exe`.
+In PowerShell type `cd build` and `ctest --output-on-failure` on two lines.
 
 ## Output
 
-The program shows every test, its last line is:
-
-    All tests passed (66 assertions in 18 test cases)
+    Rooms: 2
