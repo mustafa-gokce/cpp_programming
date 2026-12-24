@@ -5,7 +5,7 @@
 
 namespace shapes::Rectangle {
 
-class Rectangle : public GenericShape::GenericShape
+class Rectangle final : public GenericShape::GenericShape
 {
 public:
     /*
@@ -16,7 +16,7 @@ public:
     /*
      * Print that the rectangle ends.
      */
-    ~Rectangle() override;
+    ~Rectangle() final;
 
     // delete copy constructor and copy assignment operator
     Rectangle(const Rectangle &) = delete;
@@ -30,7 +30,7 @@ public:
     /*
      * Get the area.
      */
-    [[nodiscard]] double getArea() const override;
+    [[nodiscard]] double getArea() const final;
 
 private:
     const double width;  // length of one side
