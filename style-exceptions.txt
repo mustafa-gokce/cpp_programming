@@ -24,6 +24,9 @@ lectures/063_debugging_strategy/test_Score.cpp C-203 the folder tests comes late
 lectures/066_crash_debugging T-114 the lecture hunts a crash, a test would end with it
 lectures/044_header_files/CMakeLists.txt M-205 the lecture writes the warnings and checks of the g++ command into the project itself
 lectures/082_classes/include/Tank.h C-407 final comes in lecture 132
+lectures/122_object_lifetime T-114 the program only prints when its objects start and end
+lectures/122_object_lifetime/include/Trace.h C-407 final comes in lecture 132
+lectures/122_object_lifetime/src/Trace.cpp C-905 the lecture prints when an object starts and ends
 case-studies/bank/CMakeLists.txt M-403 argc and argv come in lecture 113, so the tests use the main of Catch2
 case-studies/bank/include/Account.h C-407,C-411 final comes in lecture 132, and accounts are sorted later, a const member cannot be assigned
 case-studies/bank/include/Bank.h C-407 final comes in lecture 132
