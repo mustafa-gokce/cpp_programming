@@ -1,3 +1,6 @@
+#include <memory>
+#include <vector>
+
 #include <catch2/catch_all.hpp>
 
 #include "../include/Circle.h"
@@ -35,4 +38,13 @@ TEST_CASE_METHOD(TestShape, "A base reference gets the circle area", "[Shape][te
     // pi has many digits, so the test only gives two limits
     REQUIRE(shape.getArea() > 12.56);
     REQUIRE(shape.getArea() < 12.57);
+}
+
+TEST_CASE_METHOD(TestShape, "The total area adds up the list", "[Shape][testTotalArea]")
+{
+    std::vector<std::unique_ptr<shapes::Shape>> allShapes;
+    allShapes.push_back(std::make_unique<shapes::Rectangle>(3.0, 4.0));
+    allShapes.push_back(std::make_unique<shapes::Rectangle>(5.0, 5.0));
+
+    REQUIRE(shapes::getTotalArea(allShapes) == Catch::Approx(37.0));
 }
