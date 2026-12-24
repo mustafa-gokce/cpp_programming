@@ -39,6 +39,17 @@ const Room::Room *World::getRoom(const std::string &name) const
     return &found->second;
 }
 
+Room::Room *World::getRoomToChange(const std::string &name)
+{
+    // the player can change this room
+    const std::map<std::string, Room::Room>::iterator found = this->rooms.find(name);
+    if (found == this->rooms.end()) {
+        return nullptr;
+    }
+
+    return &found->second;
+}
+
 std::string World::getStartName() const
 {
     return this->startName;
@@ -119,6 +130,20 @@ bool World::readLine(const std::string &line, std::string &roomName)
         // the target is checked after loading
         this->targets.push_back(target);
         return true;
+    }
+
+    // an item is one word and exists only once
+    if (keyword == "item") {
+        std::string item;
+        std::string extra;
+        words >> item >> extra;
+        if (!extra.empty() || this->itemNames.count(item) != 0) {
+            return false;
+        }
+
+        // the room refuses an empty name
+        this->itemNames.insert(item);
+        return room.addItem(item);
     }
 
     // an unknown keyword
