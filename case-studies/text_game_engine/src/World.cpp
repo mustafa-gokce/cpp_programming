@@ -1,0 +1,153 @@
+#include "../include/World.h"
+
+#include <sstream>
+
+namespace text_game::World {
+
+/*
+ * Get whether the line has no more words.
+ */
+static bool isAtEnd(std::istream &words)
+{
+    // read one more word, if there is one
+    std::string extra;
+    words >> extra;
+
+    // the line ends when there was none
+    return extra.empty();
+}
+
+KeywordType toKeywordType(const std::string &keywordType)
+{
+    if (keywordType == "room") {
+        return KeywordType::ROOM;
+    }
+    if (keywordType == "text") {
+        return KeywordType::TEXT;
+    }
+    if (keywordType == "exit") {
+        return KeywordType::EXIT;
+    }
+    return KeywordType::UNKNOWN;
+}
+
+World::World()
+    : rooms()
+{}
+
+World::~World() = default;
+
+bool World::load(std::istream &input)
+{
+    // remember the room named last, the next lines belong to it
+    std::string roomName;
+    std::string line;
+    while (std::getline(input, line)) {
+        if (!this->readLine(line, roomName)) {
+            return false;
+        }
+    }
+
+    // every room must have a text
+    for (const auto &[name, room] : this->rooms) {
+        if (room.getText().empty()) {
+            return false;
+        }
+    }
+
+    // an empty or missing file has no room
+    return !this->rooms.empty();
+}
+
+const Room::Room *World::getRoomWithName(const std::string &name) const
+{
+    // room must exist, find never adds one
+    const std::map<std::string, Room::Room>::const_iterator iterator = this->rooms.find(name);
+    if (iterator == this->rooms.cend()) {
+        return nullptr;
+    }
+
+    // the address of the room in the map
+    return &iterator->second;
+}
+
+bool World::readLine(const std::string &line, std::string &roomName)
+{
+    // the first word says what the line is
+    std::istringstream words(line);
+    std::string keyword;
+    words >> keyword;
+
+    // an empty line is allowed
+    if (keyword.empty()) {
+        return true;
+    }
+
+    // a new room needs no room above it
+    const KeywordType keywordType = toKeywordType(keyword);
+    if (keywordType == KeywordType::ROOM) {
+        return this->readRoom(words, roomName);
+    }
+
+    // a room must stand above the other lines
+    if (roomName.empty()) {
+        return false;
+    }
+
+    // each keyword has a function of its own
+    if (keywordType == KeywordType::TEXT) {
+        return this->readText(words, roomName);
+    }
+    if (keywordType == KeywordType::EXIT) {
+        return this->readExit(words, roomName);
+    }
+
+    // an unknown keyword
+    return false;
+}
+
+bool World::readRoom(std::istream &words, std::string &roomName)
+{
+    // the name must be one word that no other room has
+    std::string name;
+    words >> name;
+    if (name.empty() || !isAtEnd(words) || this->rooms.count(name) != 0) {
+        return false;
+    }
+
+    // the next lines belong to the new room
+    this->rooms[name] = Room::Room();
+    roomName = name;
+
+    // the room waits for its text
+    return true;
+}
+
+bool World::readText(std::istream &words, const std::string &roomName)
+{
+    // the text is the rest of the line
+    std::string text;
+    std::getline(words >> std::ws, text);
+
+    // a room must have only one text
+    Room::Room &room = this->rooms[roomName];
+    if (!room.getText().empty()) {
+        return false;
+    }
+
+    // the room refuses an empty text
+    return room.setText(text);
+}
+
+bool World::readExit(std::istream &words, const std::string &roomName)
+{
+    // exit must have a direction and the name of a room
+    std::string direction;
+    std::string target;
+    words >> direction >> target;
+
+    // the room refuses an empty word and a second exit in this direction
+    return isAtEnd(words) && this->rooms[roomName].addExit(direction, target);
+}
+
+} // namespace text_game::World
