@@ -1,7 +1,6 @@
 # Object lifetime
 
-Objects print a line when they start and when they end, also when a `std::unique_ptr` owns them
-and hands them over.
+Objects print a line when they start and when they end, also when smart pointers own them.
 
 ## Build
 
@@ -28,4 +27,8 @@ On Windows the program is `build\lifetime.exe`.
     end owned
     end second
     the owner is gone
+    start shared
+    owners: 2
+    owners: 1
+    end shared
     end outer
