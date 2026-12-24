@@ -22,4 +22,10 @@ std::string Shape::getName() const
     return this->name;
 }
 
+double Shape::getArea() const
+{
+    // without a form there is no area
+    return 0.0;
+}
+
 } // namespace shapes

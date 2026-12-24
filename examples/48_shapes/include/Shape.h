@@ -17,13 +17,18 @@ public:
     /*
      * Print that the base part ends.
      */
-    ~Shape();
+    virtual ~Shape();
 
 public:
     /*
      * Get the name.
      */
     [[nodiscard]] std::string getName() const;
+
+    /*
+     * Get the area, a derived class can replace this function.
+     */
+    [[nodiscard]] virtual double getArea() const;
 
 private:
     std::string name; // kind of shape
