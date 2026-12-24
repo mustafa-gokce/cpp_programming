@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cstddef>
 #include <string>
 #include <vector>
@@ -49,4 +50,20 @@ TEST_CASE_METHOD(TestFields, "A separator too many adds a field", "[Fields][test
 
     // the empty part at the end counts too
     REQUIRE(count == static_cast<std::size_t>(4));
+}
+
+TEST_CASE_METHOD(TestFields, "A whole number is read", "[Fields][testNumber]")
+{
+    REQUIRE(fields::Fields::getNumber("120") == 120);
+}
+
+TEST_CASE_METHOD(TestFields, "Other texts give no number", "[Fields][testRefused]")
+{
+    // the table of cases, each one is refused
+    const std::vector<std::string> texts{"abc", "12abc", "", "99999999999"};
+
+    // no text gives a number
+    std::for_each(texts.cbegin(), texts.cend(), [](const std::string &text) {
+        REQUIRE(fields::Fields::getNumber(text) == std::nullopt);
+    });
 }
