@@ -51,6 +51,7 @@ TEST_CASE_METHOD(TestWorld, "A keyword gives its type", "[World][testType]")
     REQUIRE(World::toKeywordType("text") == World::KeywordType::TEXT);
     REQUIRE(World::toKeywordType("exit") == World::KeywordType::EXIT);
     REQUIRE(World::toKeywordType("item") == World::KeywordType::ITEM);
+    REQUIRE(World::toKeywordType("lock") == World::KeywordType::LOCK);
 }
 
 TEST_CASE_METHOD(TestWorld, "Any other text gives UNKNOWN", "[World][testType]")
@@ -106,6 +107,18 @@ TEST_CASE_METHOD(TestWorld, "An item lies in the room above it", "[World][testIt
     REQUIRE(hall->getItemList() == "key");
 }
 
+TEST_CASE_METHOD(TestWorld, "A lock names its key", "[World][testLock]")
+{
+    // the key may lie in a later room
+    REQUIRE(load("room hall\ntext A.\nexit north cellar\nlock north key\n"
+                 "room cellar\ntext B.\nitem key\n"));
+
+    // the hall has what its lines say
+    const Room::Room *hall = world.getRoomWithName("hall");
+    REQUIRE_FALSE(hall == nullptr);
+    REQUIRE(hall->getKeyNameWithDirection("north") == "key");
+}
+
 TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
 {
     // each text has one mistake
@@ -123,7 +136,12 @@ TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
         "room hall\ntext A.\nitem\n",                    // no item
         "room hall\ntext A.\nitem old key\n",            // two words
         "room a\ntext A.\nitem key\n"
-        "room b\ntext B.\nitem key\n", // item twice
+        "room b\ntext B.\nitem key\n",                     // item twice
+        "room hall\ntext A.\nitem key\nlock north key\n",  // no exit
+        "room hall\ntext A.\nexit up hall\nlock up key\n", // no such item
+        "room hall\ntext A.\nexit up hall\nlock up\n",     // no key
+        "room hall\ntext A.\nitem key\nexit up hall\n"
+        "lock up key now\n", // three words
     };
 
     // a new world for each of them
