@@ -57,6 +57,12 @@ private:
      */
     [[nodiscard]] std::string getRoomDescription() const;
 
+    /*
+     * Walk through the exit in a direction.
+     * The player moves only when the room has that exit.
+     */
+    [[nodiscard]] std::string go(const std::string &direction);
+
 private:
     World::World world;      // world with all rooms
     std::string roomName;    // name of the room of the player

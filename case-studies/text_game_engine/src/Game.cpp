@@ -4,6 +4,8 @@
 
 namespace text_game::Game {
 
+static const std::string NowhereText = "You are nowhere."; // answer without a loaded world
+
 Game::Game()
     : world()
     , roomName()
@@ -38,6 +40,11 @@ std::string Game::execute(const std::string &line)
     // understand the line first
     const Command::Command command = Command::parseCommand(line);
 
+    // the second word of go is the direction
+    if (command.type == Command::CommandType::GO) {
+        return this->go(command.word);
+    }
+
     // these commands take no second word
     if (command.type == Command::CommandType::LOOK && command.word.empty()) {
         return this->getRoomDescription();
@@ -68,7 +75,7 @@ std::string Game::getRoomDescription() const
     // room must exist, without a loaded world there is none
     const Room::Room *room = this->world.getRoomWithName(this->roomName);
     if (room == nullptr) {
-        return "You are nowhere.";
+        return NowhereText;
     }
 
     // a room can be without a way out
@@ -77,6 +84,32 @@ std::string Game::getRoomDescription() const
 
     // expose the description
     return room->getText() + "\nExits: " + exits;
+}
+
+std::string Game::go(const std::string &direction)
+{
+    // direction must not be empty, go alone names none
+    if (direction.empty()) {
+        return "Go where?";
+    }
+
+    // room must exist, without a loaded world there is none
+    const Room::Room *room = this->world.getRoomWithName(this->roomName);
+    if (room == nullptr) {
+        return NowhereText;
+    }
+
+    // exit must exist, without it the player stays
+    const std::string nextName = room->getRoomNameWithDirection(direction);
+    if (nextName.empty()) {
+        return "You cannot go " + direction + ".";
+    }
+
+    // move to the new room
+    this->roomName = nextName;
+
+    // expose the description of the new room
+    return this->getRoomDescription();
 }
 
 } // namespace text_game::Game
