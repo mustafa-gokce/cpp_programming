@@ -1,10 +1,12 @@
 #ifndef TEXT_GAME_WORLD_H
 #define TEXT_GAME_WORLD_H
 
+#include <cstddef>
 #include <cstdint>
 #include <istream>
 #include <map>
 #include <string>
+#include <vector>
 
 #include "../include/Room.h"
 
@@ -56,6 +58,18 @@ public:
      */
     [[nodiscard]] const Room::Room *getRoomWithName(const std::string &name) const;
 
+    /*
+     * Get the number of rooms.
+     */
+    [[nodiscard]] std::size_t getRoomCount() const;
+
+    /*
+     * Get the first room name that an exit needs and the file does not have.
+     * The text is empty when every exit leads to a room.
+     * Call it after a successful load.
+     */
+    [[nodiscard]] std::string getMissingRoomName() const;
+
 private:
     /*
      * Put one line into the world.
@@ -81,6 +95,7 @@ private:
 
 private:
     std::map<std::string, Room::Room> rooms; // rooms by their name
+    std::vector<std::string> targets;        // names of the rooms that exits lead to
 };
 
 } // namespace text_game::World

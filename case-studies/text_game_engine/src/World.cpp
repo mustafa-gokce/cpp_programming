@@ -1,5 +1,6 @@
 #include "../include/World.h"
 
+#include <algorithm>
 #include <sstream>
 
 namespace text_game::World {
@@ -33,6 +34,7 @@ KeywordType toKeywordType(const std::string &keywordType)
 
 World::World()
     : rooms()
+    , targets()
 {}
 
 World::~World() = default;
@@ -69,6 +71,29 @@ const Room::Room *World::getRoomWithName(const std::string &name) const
 
     // the address of the room in the map
     return &iterator->second;
+}
+
+std::size_t World::getRoomCount() const
+{
+    // expose the number of rooms
+    return this->rooms.size();
+}
+
+std::string World::getMissingRoomName() const
+{
+    // check every name, the rooms are all known only after the whole file
+    const std::vector<std::string>::const_iterator iterator
+        = std::find_if(this->targets.cbegin(),
+                       this->targets.cend(),
+                       [this](const std::string &name) {
+                           return this->getRoomWithName(name) == nullptr;
+                       });
+    if (iterator == this->targets.cend()) {
+        return {};
+    }
+
+    // expose the first name without a room
+    return *iterator;
 }
 
 bool World::readLine(const std::string &line, std::string &roomName)
@@ -145,9 +170,15 @@ bool World::readExit(std::istream &words, const std::string &roomName)
     std::string direction;
     std::string target;
     words >> direction >> target;
+    if (!isAtEnd(words) || !this->rooms[roomName].addExit(direction, target)) {
+        return false;
+    }
 
-    // the room refuses an empty word and a second exit in this direction
-    return isAtEnd(words) && this->rooms[roomName].addExit(direction, target);
+    // the target is checked after loading
+    this->targets.push_back(target);
+
+    // the room has its exit
+    return true;
 }
 
 } // namespace text_game::World
