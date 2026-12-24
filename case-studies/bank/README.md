@@ -22,6 +22,6 @@ On Windows the program is `build\bank.exe`. In PowerShell type `cd build` and
     Account 1 belongs to Ada
     deposit 1 5000
     Done
-    show 1
+    ranking
     Account 1 of Ada: 50.00
     quit
