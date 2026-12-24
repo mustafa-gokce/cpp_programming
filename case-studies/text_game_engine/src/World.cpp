@@ -32,6 +32,9 @@ KeywordType toKeywordType(const std::string &keywordType)
     if (keywordType == "item") {
         return KeywordType::ITEM;
     }
+    if (keywordType == "lock") {
+        return KeywordType::LOCK;
+    }
     return KeywordType::UNKNOWN;
 }
 
@@ -40,6 +43,7 @@ World::World()
     , startName()
     , targets()
     , itemNames()
+    , keyNames()
 {}
 
 World::~World() = default;
@@ -60,6 +64,14 @@ bool World::load(std::istream &input)
         if (room.getText().empty()) {
             return false;
         }
+    }
+
+    // every key must be an item of the file, or its lock could never be opened
+    const auto isMissing = [this](const std::string &keyName) {
+        return this->itemNames.count(keyName) == 0;
+    };
+    if (std::any_of(this->keyNames.cbegin(), this->keyNames.cend(), isMissing)) {
+        return false;
     }
 
     // an empty or missing file has no room
@@ -152,6 +164,9 @@ bool World::readLine(const std::string &line, std::string &roomName)
     if (keywordType == KeywordType::ITEM) {
         return this->readItem(words, roomName);
     }
+    if (keywordType == KeywordType::LOCK) {
+        return this->readLock(words, roomName);
+    }
 
     // an unknown keyword
     return false;
@@ -226,6 +241,23 @@ bool World::readItem(std::istream &words, const std::string &roomName)
 
     // the room refuses an empty name
     return this->rooms[roomName].addItem(item);
+}
+
+bool World::readLock(std::istream &words, const std::string &roomName)
+{
+    // lock must have the direction of an exit and an item
+    std::string direction;
+    std::string item;
+    words >> direction >> item;
+    if (!isAtEnd(words) || !this->rooms[roomName].addLock(direction, item)) {
+        return false;
+    }
+
+    // the key is checked after loading
+    this->keyNames.insert(item);
+
+    // the exit has its lock
+    return true;
 }
 
 } // namespace text_game::World

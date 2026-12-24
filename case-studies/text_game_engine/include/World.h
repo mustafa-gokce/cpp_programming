@@ -22,6 +22,7 @@ enum class KeywordType : uint8_t {
     TEXT = 2,    // description of the room
     EXIT = 3,    // way to another room
     ITEM = 4,    // item in the room
+    LOCK = 5,    // lock of an exit with its key
 };
 
 /*
@@ -50,9 +51,10 @@ public:
 public:
     /*
      * Read the rooms from a file or from a text in memory.
-     * A line starts with room, text, exit or item.
+     * A line starts with room, text, exit, item or lock.
      * The first room of the file is the start.
      * An item can stand only once in the file.
+     * A lock stands below its exit, and its key is an item of the file.
      * A wrong line, a room without text or no room at all gives false.
      */
     [[nodiscard]] bool load(std::istream &input);
@@ -112,11 +114,17 @@ private:
      */
     [[nodiscard]] bool readItem(std::istream &words, const std::string &roomName);
 
+    /*
+     * Read a lock of the present room, the direction of an exit and its key.
+     */
+    [[nodiscard]] bool readLock(std::istream &words, const std::string &roomName);
+
 private:
     std::map<std::string, Room::Room> rooms; // rooms by their name
     std::string startName;                   // name of the first room of the file
     std::vector<std::string> targets;        // names of the rooms that exits lead to
     std::set<std::string> itemNames;         // names of all items of the file
+    std::set<std::string> keyNames;          // names of the items that locks need
 };
 
 } // namespace text_game::World
