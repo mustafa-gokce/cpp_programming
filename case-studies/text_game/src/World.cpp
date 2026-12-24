@@ -3,6 +3,9 @@
 #include <algorithm>
 #include <sstream>
 
+#include "../include/Guard.h"
+#include "../include/Merchant.h"
+
 namespace text_game::World {
 
 bool World::load(std::istream &input)
@@ -23,7 +26,7 @@ bool World::load(std::istream &input)
         }
     }
 
-    // a lock without its key could never be opened
+    // a lock or a guard must not wait for a missing item
     for (const std::string &keyName : this->keyNames) {
         if (this->itemNames.count(keyName) == 0) {
             return false;
@@ -55,6 +58,19 @@ Room::Room *World::getRoomToChange(const std::string &name)
     }
 
     return &found->second;
+}
+
+Character::Character *World::getCharacter(const std::string &roomName)
+{
+    // find never adds an empty owner
+    const std::map<std::string, std::unique_ptr<Character::Character>>::iterator found
+        = this->characters.find(roomName);
+    if (found == this->characters.end()) {
+        return nullptr;
+    }
+
+    // get lends the address, the map stays the owner
+    return found->second.get();
 }
 
 std::string World::getStartName() const
@@ -165,6 +181,33 @@ bool World::readLine(const std::string &line, std::string &roomName)
 
         // the key is checked after loading
         this->keyNames.insert(item);
+        return true;
+    }
+
+    // a guard line names the item, one guard or merchant in a room
+    if (keyword == "guard") {
+        std::string item;
+        std::string extra;
+        words >> item >> extra;
+        if (item.empty() || !extra.empty() || this->characters.count(roomName) != 0) {
+            return false;
+        }
+
+        // the item is checked after loading, like a key
+        this->keyNames.insert(item);
+        this->characters[roomName].reset(new Guard::Guard(item));
+        return true;
+    }
+
+    // a merchant line has no other word
+    if (keyword == "merchant") {
+        std::string extra;
+        words >> extra;
+        if (!extra.empty() || this->characters.count(roomName) != 0) {
+            return false;
+        }
+
+        this->characters[roomName].reset(new Merchant::Merchant());
         return true;
     }
 
