@@ -1,0 +1,19 @@
+goal roof
+
+room gate
+text An old stone gate.
+exit north yard
+item lamp
+merchant
+
+room yard
+text A small yard.
+exit south gate
+exit up roof
+item rope
+lock up rope
+guard lamp
+
+room roof
+text A windy roof.
+exit down yard
