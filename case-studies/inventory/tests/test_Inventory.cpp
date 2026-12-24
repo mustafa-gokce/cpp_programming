@@ -1,3 +1,6 @@
+#include <string>
+#include <vector>
+
 #include <catch2/catch_all.hpp>
 
 #include "../include/Inventory.h"
@@ -72,4 +75,36 @@ TEST_CASE_METHOD(TestInventory, "The limit itself is allowed", "[Inventory][test
 {
     static constexpr int limit = inventory::Settings::MAXIMUM_QUANTITY;
     REQUIRE(inventory.add("nails", limit));
+    REQUIRE(inventory.setItem("glue", limit, limit));
+}
+
+TEST_CASE_METHOD(TestInventory, "The largest gap comes first", "[Inventory][testLow]")
+{
+    REQUIRE(inventory.setItem("glue", 90, 95));
+    REQUIRE(inventory.setItem("nails", 50, 50));
+    REQUIRE(inventory.setItem("tape", 0, 10));
+    const std::vector<std::string> names = {"tape", "glue"};
+    REQUIRE(inventory.getLowNames() == names);
+}
+
+TEST_CASE_METHOD(TestInventory, "For equal gaps the name decides", "[Inventory][testLow]")
+{
+    REQUIRE(inventory.setItem("tape", 0, 5));
+    REQUIRE(inventory.setItem("glue", 90, 95));
+    const std::vector<std::string> names = {"glue", "tape"};
+    REQUIRE(inventory.getLowNames() == names);
+}
+
+TEST_CASE_METHOD(TestInventory, "A wrong item is not stored", "[Inventory][testSet]")
+{
+    // the largest number that is allowed
+    static constexpr int limit = inventory::Settings::MAXIMUM_QUANTITY;
+
+    // each call has one wrong value
+    REQUIRE_FALSE(inventory.setItem("", 1, 1));
+    REQUIRE_FALSE(inventory.setItem("glue", -1, 0));
+    REQUIRE_FALSE(inventory.setItem("glue", limit + 1, 0));
+    REQUIRE_FALSE(inventory.setItem("glue", 0, -1));
+    REQUIRE_FALSE(inventory.setItem("glue", 0, limit + 1));
+    REQUIRE(inventory.getItems().size() == static_cast<std::size_t>(1));
 }
