@@ -1,0 +1,62 @@
+#ifndef TEXT_GAME_GAME_H
+#define TEXT_GAME_GAME_H
+
+#include <istream>
+#include <string>
+
+#include "../include/World.h"
+
+namespace text_game::Game {
+
+// the world and the player in it
+class Game
+{
+public:
+    /*
+     * Start without a world.
+     */
+    Game();
+
+public:
+    /*
+     * Read the world and put the player into its first room.
+     * A wrong file or an exit to a missing room gives false.
+     * Call it once.
+     */
+    [[nodiscard]] bool load(std::istream &input);
+
+    /*
+     * Do what a line of the player says.
+     * The result is the answer of the game.
+     */
+    [[nodiscard]] std::string execute(const std::string &line);
+
+    /*
+     * Get true after the command quit.
+     */
+    [[nodiscard]] bool getFinished() const;
+
+    /*
+     * Get the name of an exit that has no room.
+     * The text is empty when load found none.
+     */
+    [[nodiscard]] std::string getMissingRoomName() const;
+
+private:
+    /*
+     * Describe the room of the player.
+     */
+    [[nodiscard]] std::string look() const;
+
+private:
+    World::World world; // all rooms
+
+    std::string roomName;    // where the player is
+    std::string missingName; // exit without a room
+
+    bool finished; // the player typed quit
+};
+
+} // namespace text_game::Game
+
+#endif // TEXT_GAME_GAME_H
