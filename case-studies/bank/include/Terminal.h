@@ -27,10 +27,21 @@ private:
     [[nodiscard]] std::string showAccount(std::istringstream &words);
 
     /*
+     * Show all accounts, the richest first.
+     * The command takes no more words.
+     */
+    [[nodiscard]] std::string showRanking(std::istringstream &words) const;
+
+    /*
      * Run deposit, withdraw or transfer.
      * The words give numbers and cents.
      */
     [[nodiscard]] std::string changeMoney(const std::string &command, std::istringstream &words);
+
+    /*
+     * Get the line that shows one account.
+     */
+    [[nodiscard]] std::string getAccountText(const Account::Account &account) const;
 
     /*
      * Get the sentence for a result.

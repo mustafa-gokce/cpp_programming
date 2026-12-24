@@ -29,12 +29,17 @@ std::string Terminal::execute(const std::string &line)
         return this->showAccount(words);
     }
 
+    // ranking only reads too
+    if (command == "ranking") {
+        return this->showRanking(words);
+    }
+
     // these commands move money
     if (command == "deposit" || command == "withdraw" || command == "transfer") {
         return this->changeMoney(command, words);
     }
 
-    return "Commands: open, deposit, withdraw, transfer, show, quit";
+    return "Commands: open, deposit, withdraw, transfer, show, ranking, quit";
 }
 
 std::string Terminal::showAccount(std::istringstream &words)
@@ -52,8 +57,32 @@ std::string Terminal::showAccount(std::istringstream &words)
         return this->getResultText(Account::ResultType::UNKNOWN_ACCOUNT);
     }
 
-    return "Account " + std::to_string(number) + " of " + account.value().getOwner() + ": "
-           + Money::getMoneyText(account.value().getBalance());
+    return this->getAccountText(account.value());
+}
+
+std::string Terminal::showRanking(std::istringstream &words) const
+{
+    // no word may follow the command
+    std::string extra;
+    if (words >> extra) {
+        return "Usage: ranking";
+    }
+
+    // a bank without accounts has no lines
+    const std::vector<Account::Account> ranking = this->bank.getRanking();
+    if (ranking.empty()) {
+        return "No accounts";
+    }
+
+    // a new line between two accounts, none at the end
+    std::string text;
+    for (const Account::Account &account : ranking) {
+        if (!text.empty()) {
+            text += "\n";
+        }
+        text += this->getAccountText(account);
+    }
+    return text;
 }
 
 std::string Terminal::changeMoney(const std::string &command, std::istringstream &words)
@@ -93,6 +122,13 @@ std::string Terminal::changeMoney(const std::string &command, std::istringstream
     }
 
     return this->getResultText(result);
+}
+
+std::string Terminal::getAccountText(const Account::Account &account) const
+{
+    // show and ranking write the same line
+    return "Account " + std::to_string(account.getNumber()) + " of " + account.getOwner() + ": "
+           + Money::getMoneyText(account.getBalance());
 }
 
 std::string Terminal::getResultText(const Account::ResultType result) const
