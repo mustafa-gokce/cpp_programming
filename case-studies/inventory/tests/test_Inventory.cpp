@@ -87,3 +87,10 @@ TEST_CASE_METHOD(TestInventory, "A wrong item is not stored", "[Inventory][testS
     REQUIRE_FALSE(inventory.setItem("glue", 0, LIMIT + 1));
     REQUIRE(inventory.getItems().size() == static_cast<std::size_t>(1));
 }
+
+TEST_CASE_METHOD(TestInventory, "A name that breaks a line is refused", "[Inventory][testName]")
+{
+    REQUIRE_FALSE(inventory.add("nuts;bolts", 1));
+    REQUIRE_FALSE(inventory.setItem("nuts\nbolts", 1, 1));
+    REQUIRE(inventory.getItems().size() == static_cast<std::size_t>(1));
+}
