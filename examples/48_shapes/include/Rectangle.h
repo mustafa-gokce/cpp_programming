@@ -23,7 +23,7 @@ public:
     /*
      * Get the area.
      */
-    [[nodiscard]] double getArea() const;
+    [[nodiscard]] double getArea() const override;
 
 private:
     double width;  // one side
