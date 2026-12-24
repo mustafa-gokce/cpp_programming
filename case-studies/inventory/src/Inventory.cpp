@@ -6,10 +6,17 @@
 
 namespace inventory::Inventory {
 
+bool isValidName(const std::string &name)
+{
+    // a separator splits a line, a line break ends it
+    return !name.empty() && name.find(Settings::SEPARATOR) == std::string::npos
+           && name.find('\n') == std::string::npos;
+}
+
 bool Inventory::add(const std::string &name, const int count)
 {
-    // name must not be empty
-    if (name.empty()) {
+    // name must be valid
+    if (!isValidName(name)) {
         return false;
     }
 
@@ -72,8 +79,8 @@ std::optional<Item> Inventory::getItemWithName(const std::string &name) const
 
 bool Inventory::setItem(const std::string &name, const int quantity, const int minimum)
 {
-    // name must not be empty
-    if (name.empty()) {
+    // name must be valid
+    if (!isValidName(name)) {
         return false;
     }
 
