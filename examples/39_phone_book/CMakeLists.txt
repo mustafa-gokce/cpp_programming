@@ -18,6 +18,13 @@ target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
 )
 
+# program that prints the phone book
+add_executable(${PROJECT_NAME} main.cpp)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    ${PROJECT_NAME}_lib
+    course_settings
+)
+
 # tests, run by ctest
 enable_testing()
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
