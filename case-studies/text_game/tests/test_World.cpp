@@ -101,6 +101,13 @@ TEST_CASE_METHOD(TestWorld, "A line creates its character", "[World][testCharact
     REQUIRE(world.getCharacter("attic") == nullptr);
 }
 
+TEST_CASE_METHOD(TestWorld, "A goal without a room is named", "[World][testGoal]")
+{
+    REQUIRE(load("goal attic\nroom hall\ntext A.\n"));
+    REQUIRE(world.getGoalName() == "attic");
+    REQUIRE(world.getMissingRoomName() == "attic");
+}
+
 TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
 {
     // each text has one mistake
@@ -131,7 +138,10 @@ TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
         "room hall\ntext A.\nmerchant\nmerchant\n", // two
         "guard lamp\n",                             // no room above
         "room hall\ntext A.\nitem a\nmerchant\n"
-        "guard a\n", // two characters
+        "guard a\n",                         // two characters
+        "goal\nroom hall\ntext A.\n",        // no name
+        "goal a b\nroom a\ntext A.\n",       // two words
+        "goal a\ngoal a\nroom a\ntext A.\n", // goal twice
     };
 
     // a new world for each of them
