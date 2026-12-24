@@ -3,6 +3,9 @@
 #include <algorithm>
 #include <sstream>
 
+#include "../include/Guard.h"
+#include "../include/Merchant.h"
+
 namespace text_game::World {
 
 /*
@@ -35,6 +38,12 @@ KeywordType toKeywordType(const std::string &keywordType)
     if (keywordType == "lock") {
         return KeywordType::LOCK;
     }
+    if (keywordType == "guard") {
+        return KeywordType::GUARD;
+    }
+    if (keywordType == "merchant") {
+        return KeywordType::MERCHANT;
+    }
     return KeywordType::UNKNOWN;
 }
 
@@ -44,6 +53,7 @@ World::World()
     , targets()
     , itemNames()
     , keyNames()
+    , characters()
 {}
 
 World::~World() = default;
@@ -66,7 +76,7 @@ bool World::load(std::istream &input)
         }
     }
 
-    // every key must be an item of the file, or its lock could never be opened
+    // every item that a lock or a guard names must be in the file
     const auto isMissing = [this](const std::string &keyName) {
         return this->itemNames.count(keyName) == 0;
     };
@@ -100,6 +110,17 @@ Room::Room *World::getRoomToChangeWithName(const std::string &name)
 
     // expose the room itself, not a copy
     return &iterator->second;
+}
+
+GenericCharacter::GenericCharacter *World::getCharacterWithRoomName(const std::string &roomName)
+{
+    // room must have a character, count never adds an empty owner
+    if (this->characters.count(roomName) == 0) {
+        return nullptr;
+    }
+
+    // get lends the address, the map stays the owner
+    return this->characters.at(roomName).get();
 }
 
 std::string World::getStartName() const
@@ -154,6 +175,14 @@ bool World::readLine(const std::string &line, std::string &roomName)
         return false;
     }
 
+    // they belong to this room
+    return this->readRoomLine(keywordType, words, roomName);
+}
+
+bool World::readRoomLine(const KeywordType keywordType,
+                         std::istream &words,
+                         const std::string &roomName)
+{
     // each keyword has a function of its own
     if (keywordType == KeywordType::TEXT) {
         return this->readText(words, roomName);
@@ -166,6 +195,12 @@ bool World::readLine(const std::string &line, std::string &roomName)
     }
     if (keywordType == KeywordType::LOCK) {
         return this->readLock(words, roomName);
+    }
+    if (keywordType == KeywordType::GUARD) {
+        return this->readGuard(words, roomName);
+    }
+    if (keywordType == KeywordType::MERCHANT) {
+        return this->readMerchant(words, roomName);
     }
 
     // an unknown keyword
@@ -257,6 +292,39 @@ bool World::readLock(std::istream &words, const std::string &roomName)
     this->keyNames.insert(item);
 
     // the exit has its lock
+    return true;
+}
+
+bool World::readGuard(std::istream &words, const std::string &roomName)
+{
+    // a guard must name one item, and the room must have no character
+    std::string item;
+    words >> item;
+    if (item.empty() || !isAtEnd(words) || this->characters.count(roomName) != 0) {
+        return false;
+    }
+
+    // the item is checked after loading, like a key
+    this->keyNames.insert(item);
+
+    // create the guard
+    this->characters[roomName].reset(new Guard::Guard(item));
+
+    // the room has its guard
+    return true;
+}
+
+bool World::readMerchant(std::istream &words, const std::string &roomName)
+{
+    // the line must have no other word, and the room no character
+    if (!isAtEnd(words) || this->characters.count(roomName) != 0) {
+        return false;
+    }
+
+    // create the merchant
+    this->characters[roomName].reset(new Merchant::Merchant());
+
+    // the room has its merchant
     return true;
 }
 
