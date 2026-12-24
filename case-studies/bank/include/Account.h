@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 
 namespace bank::Account {
 
@@ -55,10 +56,23 @@ public:
      */
     [[nodiscard]] int64_t getBalance() const;
 
+    /*
+     * Get all changes, oldest first.
+     * The list can only be read.
+     */
+    [[nodiscard]] const std::vector<int64_t> &getHistory() const;
+
 private:
-    int number;        // number of the account
-    std::string owner; // name of the owner
-    int64_t balance;   // balance in cents
+    /*
+     * Change the balance and note it.
+     */
+    void changeBalance(int64_t cents);
+
+private:
+    int number;                   // number of the account
+    std::string owner;            // name of the owner
+    int64_t balance;              // balance in cents
+    std::vector<int64_t> history; // all changes in cents, oldest first
 };
 
 } // namespace bank::Account
