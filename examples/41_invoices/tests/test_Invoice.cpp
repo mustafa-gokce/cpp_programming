@@ -1,5 +1,7 @@
+#include <algorithm>
 #include <cstdint>
 #include <optional>
+#include <string>
 #include <vector>
 
 #include <catch2/catch_all.hpp>
@@ -53,4 +55,40 @@ TEST_CASE_METHOD(TestInvoice, "A total too large for int stays right", "[Invoice
     };
 
     REQUIRE(invoices::Invoice::getTotalCents(largeInvoices) == 4000000000);
+}
+
+TEST_CASE_METHOD(TestInvoice, "Numbers and texts are sorted with std::sort", "[Invoice][testSort]")
+{
+    std::vector<int64_t> amounts{12000, 4550, 3000};
+    std::vector<std::string> names{"Maria", "Ben", "Anna"};
+
+    std::sort(amounts.begin(), amounts.end());
+    std::sort(names.begin(), names.end());
+
+    REQUIRE(amounts == std::vector<int64_t>{3000, 4550, 12000});
+    REQUIRE(names == std::vector<std::string>{"Anna", "Ben", "Maria"});
+}
+
+TEST_CASE_METHOD(TestInvoice, "The smallest amount comes first", "[Invoice][testSort]")
+{
+    const std::vector<invoices::Invoice::Invoice> sorted = invoices::Invoice::getSortedInvoices(
+        openInvoices);
+
+    REQUIRE(sorted.at(0).getCents() == 3000);
+    REQUIRE(sorted.at(1).getCents() == 4550);
+    REQUIRE(sorted.at(2).getCents() == 12000);
+}
+
+TEST_CASE_METHOD(TestInvoice, "For equal amounts the name decides", "[Invoice][testSort]")
+{
+    const std::vector<invoices::Invoice::Invoice> equalInvoices{
+        invoices::Invoice::Invoice{"Maria", 5000},
+        invoices::Invoice::Invoice{"Ben", 5000},
+    };
+
+    const std::vector<invoices::Invoice::Invoice> sorted = invoices::Invoice::getSortedInvoices(
+        equalInvoices);
+
+    REQUIRE(sorted.at(0).getCustomer() == "Ben");
+    REQUIRE(sorted.at(1).getCustomer() == "Maria");
 }
