@@ -2,7 +2,9 @@
 #define INVOICES_INVOICE_H
 
 #include <cstdint>
+#include <optional>
 #include <string>
+#include <vector>
 
 namespace invoices::Invoice {
 
@@ -30,6 +32,23 @@ private:
     std::string customer; // name
     int64_t cents;        // amount
 };
+
+/*
+ * Get the first invoice of a customer.
+ * An unknown customer gives an empty optional.
+ */
+[[nodiscard]] std::optional<Invoice> getFirstInvoiceOf(const std::vector<Invoice> &invoices,
+                                                       const std::string &customer);
+
+/*
+ * Test if one invoice or more is above an amount in whole cents.
+ */
+[[nodiscard]] bool hasInvoiceAbove(const std::vector<Invoice> &invoices, const int64_t cents);
+
+/*
+ * Get the sum of all amounts in whole cents.
+ */
+[[nodiscard]] int64_t getTotalCents(const std::vector<Invoice> &invoices);
 
 } // namespace invoices::Invoice
 
