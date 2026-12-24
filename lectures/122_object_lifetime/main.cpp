@@ -1,4 +1,5 @@
 #include <iostream>
+#include <memory>
 
 #include "include/Trace.h"
 
@@ -15,4 +16,14 @@ int main()
 
     // inner is gone, outer still lives
     std::cout << "after the block\n";
+
+    // the object ends with its owner
+    {
+        const std::unique_ptr<lifetime::Trace::Trace> owner
+            = std::make_unique<lifetime::Trace::Trace>("owned");
+        std::cout << "the owner lives\n";
+    }
+
+    // the block has ended, and all that it owned with it
+    std::cout << "the owner is gone\n";
 }
