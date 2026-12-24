@@ -1,8 +1,6 @@
 # Text game engine
 
-An engine for games that are played by typing commands such as `go north`. The rooms and their
-items come from a file. `take key` and `drop key` move an item between the room and the player,
-and `inventory` lists what the player has.
+An engine for text games: a line such as `lock north key` in the file of a world locks an exit.
 
 ## Build
 
@@ -19,9 +17,12 @@ In PowerShell type `cd build` and `ctest --output-on-failure` on two lines.
 
 ## Output
 
+    > go north
+    The way north is locked.
     > take key
     You take the key.
-    > inventory
-    You have: key
+    > go north
+    A cold cellar.
+    Exits: south
     > quit
     Goodbye.
