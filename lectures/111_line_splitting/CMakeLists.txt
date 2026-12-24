@@ -10,7 +10,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # settings of every target of the course
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 
-# splitting a line into its fields
+# the fields of a line, and numbers from text
 add_library(${PROJECT_NAME}_lib
     include/Fields.h src/Fields.cpp
 )
