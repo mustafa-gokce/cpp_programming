@@ -31,3 +31,4 @@ examples/36_order_status/src/OrderStatus.cpp C-210 the short namespace order is 
 examples/36_order_status/tests/test_OrderStatus.cpp T-102 fixtures come later, the first tests are plain TEST_CASE
 examples/36_order_status/CMakeLists.txt M-205 the lecture needs the warning for a missing case in the plain cmake build of the learner
 case-studies/bank/tests/test_Money.cpp T-102 the function needs no data, a fixture would stay empty
+examples/45_lifetime/main.cpp C-405 the lecture creates the object of a std::unique_ptr with std::make_unique
