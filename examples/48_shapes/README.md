@@ -3,6 +3,8 @@
 A rectangle and a circle share the base class `Shape`. One function prints the area of both through a reference to `Shape`, and the virtual
 function `getArea` of the object runs.
 
+`Shape` is abstract: `getArea` is pure virtual, so each object is a rectangle or a circle.
+
 ```
 cmake -S . -B build
 cmake --build build
