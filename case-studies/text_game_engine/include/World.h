@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <istream>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -20,6 +21,7 @@ enum class KeywordType : uint8_t {
     ROOM = 1,    // name of a new room
     TEXT = 2,    // description of the room
     EXIT = 3,    // way to another room
+    ITEM = 4,    // item in the room
 };
 
 /*
@@ -48,8 +50,9 @@ public:
 public:
     /*
      * Read the rooms from a file or from a text in memory.
-     * A line starts with room, text or exit.
+     * A line starts with room, text, exit or item.
      * The first room of the file is the start.
+     * An item can stand only once in the file.
      * A wrong line, a room without text or no room at all gives false.
      */
     [[nodiscard]] bool load(std::istream &input);
@@ -58,6 +61,11 @@ public:
      * Get the room with a name, or nullptr when there is none.
      */
     [[nodiscard]] const Room::Room *getRoomWithName(const std::string &name) const;
+
+    /*
+     * Get the same room, to take or drop an item in it.
+     */
+    [[nodiscard]] Room::Room *getRoomToChangeWithName(const std::string &name);
 
     /*
      * Get the name of the first room of the file.
@@ -99,10 +107,16 @@ private:
      */
     [[nodiscard]] bool readExit(std::istream &words, const std::string &roomName);
 
+    /*
+     * Read an item that lies in the present room.
+     */
+    [[nodiscard]] bool readItem(std::istream &words, const std::string &roomName);
+
 private:
     std::map<std::string, Room::Room> rooms; // rooms by their name
     std::string startName;                   // name of the first room of the file
     std::vector<std::string> targets;        // names of the rooms that exits lead to
+    std::set<std::string> itemNames;         // names of all items of the file
 };
 
 } // namespace text_game::World

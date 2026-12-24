@@ -29,6 +29,9 @@ KeywordType toKeywordType(const std::string &keywordType)
     if (keywordType == "exit") {
         return KeywordType::EXIT;
     }
+    if (keywordType == "item") {
+        return KeywordType::ITEM;
+    }
     return KeywordType::UNKNOWN;
 }
 
@@ -36,6 +39,7 @@ World::World()
     : rooms()
     , startName()
     , targets()
+    , itemNames()
 {}
 
 World::~World() = default;
@@ -71,6 +75,18 @@ const Room::Room *World::getRoomWithName(const std::string &name) const
     }
 
     // the address of the room in the map
+    return &iterator->second;
+}
+
+Room::Room *World::getRoomToChangeWithName(const std::string &name)
+{
+    // room must exist, the player can change it
+    const std::map<std::string, Room::Room>::iterator iterator = this->rooms.find(name);
+    if (iterator == this->rooms.end()) {
+        return nullptr;
+    }
+
+    // expose the room itself, not a copy
     return &iterator->second;
 }
 
@@ -133,6 +149,9 @@ bool World::readLine(const std::string &line, std::string &roomName)
     if (keywordType == KeywordType::EXIT) {
         return this->readExit(words, roomName);
     }
+    if (keywordType == KeywordType::ITEM) {
+        return this->readItem(words, roomName);
+    }
 
     // an unknown keyword
     return false;
@@ -191,6 +210,22 @@ bool World::readExit(std::istream &words, const std::string &roomName)
 
     // the room has its exit
     return true;
+}
+
+bool World::readItem(std::istream &words, const std::string &roomName)
+{
+    // an item must be one word, and only once in the file
+    std::string item;
+    words >> item;
+    if (!isAtEnd(words) || this->itemNames.count(item) != 0) {
+        return false;
+    }
+
+    // remember the item, so that a second line with it is refused
+    this->itemNames.insert(item);
+
+    // the room refuses an empty name
+    return this->rooms[roomName].addItem(item);
 }
 
 } // namespace text_game::World
