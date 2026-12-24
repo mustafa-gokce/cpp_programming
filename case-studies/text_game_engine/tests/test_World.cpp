@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cstddef>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -64,6 +65,7 @@ TEST_CASE_METHOD(TestWorld, "A world text gives its rooms", "[World][testLoad]")
     // two rooms with one exit
     REQUIRE(load("room hall\ntext A dry hall.\nexit north cellar\n\n"
                  "room cellar\ntext A cold cellar.\n"));
+    REQUIRE(world.getRoomCount() == static_cast<std::size_t>(2));
 
     // the hall has what its lines say
     const Room::Room *hall = world.getRoomWithName("hall");
@@ -76,6 +78,19 @@ TEST_CASE_METHOD(TestWorld, "An unknown room gives nullptr", "[World][testRoom]"
 {
     REQUIRE(load("room hall\ntext A dry hall.\n"));
     REQUIRE(world.getRoomWithName("attic") == nullptr);
+}
+
+TEST_CASE_METHOD(TestWorld, "An exit to a later room is found", "[World][testExit]")
+{
+    REQUIRE(load("room hall\ntext A.\nexit north cellar\n"
+                 "room cellar\ntext B.\n"));
+    REQUIRE(world.getMissingRoomName().empty());
+}
+
+TEST_CASE_METHOD(TestWorld, "An exit without a room is named", "[World][testMissing]")
+{
+    REQUIRE(load("room hall\ntext A.\nexit up attic\n"));
+    REQUIRE(world.getMissingRoomName() == "attic");
 }
 
 TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
