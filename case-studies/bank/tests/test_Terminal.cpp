@@ -19,7 +19,7 @@ TEST_CASE_METHOD(TestTerminal, "A command is answered with a sentence", "[Termin
 TEST_CASE_METHOD(TestTerminal, "A wrong command gets a usage line", "[Terminal][testUsage]")
 {
     REQUIRE(terminal.execute("close 1")
-            == "Commands: open, deposit, withdraw, transfer, show, quit");
+            == "Commands: open, deposit, withdraw, transfer, show, ranking, quit");
     REQUIRE(terminal.execute("open") == "Usage: open NAME");
     REQUIRE(terminal.execute("deposit 1") == "Usage: deposit NUMBER CENTS");
     REQUIRE(terminal.execute("withdraw 1 5.50") == "Usage: withdraw NUMBER CENTS");
@@ -41,4 +41,16 @@ TEST_CASE_METHOD(TestTerminal, "A session with two accounts", "[Terminal][testSe
     REQUIRE(terminal.execute("show 1") == "Account 1 of Ada: 35.00");
     REQUIRE(terminal.execute("show 2") == "Account 2 of Bob: 15.00");
     REQUIRE(terminal.execute("show 3") == "Unknown account");
+}
+
+TEST_CASE_METHOD(TestTerminal,
+                 "The ranking has one line for each account",
+                 "[Terminal][testRanking]")
+{
+    REQUIRE(terminal.execute("ranking") == "No accounts");
+    REQUIRE(terminal.execute("open Ada") == "Account 1 belongs to Ada");
+    REQUIRE(terminal.execute("open Bob") == "Account 2 belongs to Bob");
+    REQUIRE(terminal.execute("deposit 2 500") == "Done");
+    REQUIRE(terminal.execute("ranking") == "Account 2 of Bob: 5.00\nAccount 1 of Ada: 0.00");
+    REQUIRE(terminal.execute("ranking 1") == "Usage: ranking");
 }
