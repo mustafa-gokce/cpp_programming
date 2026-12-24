@@ -1,7 +1,6 @@
 # Lambda functions and algorithms
 
-The program works with a list of invoices and passes a lambda function to an algorithm. The
-lambda captures the limit that you type.
+The program works with a list of invoices and passes lambda functions to algorithms.
 
 ## Build
 
@@ -11,8 +10,10 @@ lambda captures the limit that you type.
 ## Run
 
     ./build/invoices
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\invoices.exe`.
+On Windows the program is `build\invoices.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
