@@ -14,6 +14,7 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 add_library(${PROJECT_NAME}_lib
     include/Command.h src/Command.cpp
     include/Room.h src/Room.cpp
+    include/World.h src/World.cpp
 )
 target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
@@ -25,6 +26,7 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
 add_executable(${PROJECT_NAME}_test
     tests/test_Command.cpp
     tests/test_Room.cpp
+    tests/test_World.cpp
 )
 target_link_libraries(${PROJECT_NAME}_test PRIVATE
     ${PROJECT_NAME}_lib
