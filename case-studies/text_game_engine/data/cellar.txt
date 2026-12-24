@@ -3,6 +3,7 @@ text A dry hall.
 exit north cellar
 exit east garden
 item key
+lock north key
 
 room cellar
 text A cold cellar.
