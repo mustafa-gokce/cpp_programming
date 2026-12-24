@@ -1,7 +1,7 @@
 # Inventory
 
-A library that keeps the items of a workshop and adds and takes pieces. So far there is no
-program, only the tests.
+A library that keeps the items of a workshop, adds and takes pieces and lists what is below its
+minimum. So far there is no program, only the tests.
 
 ## Build
 
@@ -18,4 +18,4 @@ On Windows the program is `build\inventory_test.exe`.
 
 The program shows every test, its last line is:
 
-    All tests passed (26 assertions in 7 test cases)
+    All tests passed (43 assertions in 10 test cases)
