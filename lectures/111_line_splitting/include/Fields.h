@@ -1,6 +1,7 @@
 #ifndef FIELDS_FIELDS_H
 #define FIELDS_FIELDS_H
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -11,6 +12,12 @@ namespace fields::Fields {
  * A missing part is an empty text, and an empty line has no parts.
  */
 [[nodiscard]] std::vector<std::string> getFields(const std::string &line, char separator);
+
+/*
+ * Get the whole number that a text holds.
+ * A text with anything else, and a number too large for int, give no value.
+ */
+[[nodiscard]] std::optional<int> getNumber(const std::string &text);
 
 } // namespace fields::Fields
 
