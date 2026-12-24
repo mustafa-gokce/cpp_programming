@@ -59,7 +59,7 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    // save can only replace a file that is closed
+    // close the file before save replaces it
     input.close();
     if (wrongLine.has_value()) {
         std::cerr << path << ": line " << wrongLine.value() << " is wrong\n";
