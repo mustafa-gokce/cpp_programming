@@ -1,7 +1,9 @@
 #include "../include/Terminal.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 #include "../include/Money.h"
 #include "../include/Settings.h"
@@ -26,6 +28,9 @@ std::string fromCommandType(const CommandType commandType)
     case CommandType::SHOW: {
         return "show";
     }
+    case CommandType::RANKING: {
+        return "ranking";
+    }
     case CommandType::UNKNOWN:
     default: {
         return "unknown";
@@ -49,6 +54,9 @@ CommandType toCommandType(const std::string &commandType)
     }
     if (commandType == "show") {
         return CommandType::SHOW;
+    }
+    if (commandType == "ranking") {
+        return CommandType::RANKING;
     }
     return CommandType::UNKNOWN;
 }
@@ -79,6 +87,11 @@ std::string Terminal::execute(const std::string &line)
         return this->showAccount(words);
     }
 
+    // ranking only reads too
+    if (commandType == CommandType::RANKING) {
+        return this->showRanking(words);
+    }
+
     // these commands move money
     if (commandType == CommandType::DEPOSIT || commandType == CommandType::WITHDRAW
         || commandType == CommandType::TRANSFER) {
@@ -86,7 +99,7 @@ std::string Terminal::execute(const std::string &line)
     }
 
     // no command fits, so show them all
-    return "Commands: open, deposit, withdraw, transfer, show, quit";
+    return "Commands: open, deposit, withdraw, transfer, show, ranking, quit";
 }
 
 std::string Terminal::showAccount(std::istringstream &words) const
@@ -105,8 +118,34 @@ std::string Terminal::showAccount(std::istringstream &words) const
     }
 
     // expose the account as text
-    return "Account " + std::to_string(number) + " of " + account.value().getOwner() + ": "
-           + Money::getMoneyText(account.value().getBalance());
+    return Terminal::getAccountText(account.value());
+}
+
+std::string Terminal::showRanking(std::istringstream &words) const
+{
+    // nothing must follow the command
+    std::string extra;
+    if (words >> extra) {
+        return "Usage: ranking";
+    }
+
+    // ranking must not be empty, a bank without accounts has no lines
+    const std::vector<Account::Account> ranking = this->bank.getRanking();
+    if (ranking.empty()) {
+        return "No accounts";
+    }
+
+    // a new line between two accounts, none at the end
+    std::string text;
+    std::for_each(ranking.cbegin(), ranking.cend(), [&text](const Account::Account &account) {
+        if (!text.empty()) {
+            text += "\n";
+        }
+        text += Terminal::getAccountText(account);
+    });
+
+    // expose all lines as one text
+    return text;
 }
 
 std::string Terminal::changeMoney(const CommandType commandType, std::istringstream &words)
@@ -146,6 +185,13 @@ std::string Terminal::changeMoney(const CommandType commandType, std::istringstr
 
     // expose the answer to the result
     return Terminal::getResultText(result);
+}
+
+std::string Terminal::getAccountText(const Account::Account &account)
+{
+    // show and ranking write the same line
+    return "Account " + std::to_string(account.getNumber()) + " of " + account.getOwner() + ": "
+           + Money::getMoneyText(account.getBalance());
 }
 
 std::string Terminal::getResultText(const Account::ResultType resultType)
