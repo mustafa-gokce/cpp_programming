@@ -11,22 +11,12 @@ GenericShape::GenericShape(const std::string &name)
     std::cout << "start Shape\n";
 }
 
-GenericShape::~GenericShape()
-{
-    // the base part ends last
-    std::cout << "end Shape\n";
-}
+GenericShape::~GenericShape() = default;
 
 std::string GenericShape::getName() const
 {
     // expose the name
     return this->name;
-}
-
-double GenericShape::getArea() const
-{
-    // without a form there is no area
-    return 0.0;
 }
 
 } // namespace shapes::GenericShape

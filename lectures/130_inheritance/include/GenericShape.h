@@ -12,10 +12,6 @@ public:
      * Shape with a name, the base of all shapes.
      */
     explicit GenericShape(const std::string &name);
-
-    /*
-     * Print that the base part ends.
-     */
     virtual ~GenericShape();
 
     // delete copy constructor and copy assignment operator
@@ -33,9 +29,10 @@ public:
     [[nodiscard]] std::string getName() const;
 
     /*
-     * Get the area, a derived class can replace this function.
+     * Get the area.
+     * Each derived shape defines it.
      */
-    [[nodiscard]] virtual double getArea() const;
+    [[nodiscard]] virtual double getArea() const = 0;
 
 private:
     const std::string name; // kind of shape
