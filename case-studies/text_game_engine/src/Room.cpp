@@ -59,6 +59,25 @@ bool Room::addExit(const std::string &direction, const std::string &roomName)
     return true;
 }
 
+bool Room::addLock(const std::string &direction, const std::string &item)
+{
+    // item must have a name, and the exit must exist
+    if (item.empty() || this->exits.count(direction) == 0) {
+        return false;
+    }
+
+    // exit must have no lock yet, the first one stays
+    if (this->locks.count(direction) != 0) {
+        return false;
+    }
+
+    // the exit has no lock yet
+    this->locks[direction] = item;
+
+    // the exit is locked
+    return true;
+}
+
 std::string Room::getRoomNameWithDirection(const std::string &direction) const
 {
     // exit must exist, find never adds one
@@ -68,6 +87,18 @@ std::string Room::getRoomNameWithDirection(const std::string &direction) const
     }
 
     // expose the room behind the exit
+    return iterator->second;
+}
+
+std::string Room::getKeyNameWithDirection(const std::string &direction) const
+{
+    // lock must exist, find never adds one
+    const std::map<std::string, std::string>::const_iterator iterator = this->locks.find(direction);
+    if (iterator == this->locks.cend()) {
+        return {};
+    }
+
+    // expose the name of the key
     return iterator->second;
 }
 
