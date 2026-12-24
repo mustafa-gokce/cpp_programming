@@ -50,6 +50,12 @@ private:
  */
 [[nodiscard]] int64_t getTotalCents(const std::vector<Invoice> &invoices);
 
+/*
+ * Get the invoices sorted by amount, the smallest first.
+ * Equal amounts are sorted by the name of the customer.
+ */
+[[nodiscard]] std::vector<Invoice> getSortedInvoices(const std::vector<Invoice> &invoices);
+
 } // namespace invoices::Invoice
 
 #endif // INVOICES_INVOICE_H

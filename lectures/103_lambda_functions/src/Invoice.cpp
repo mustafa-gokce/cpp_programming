@@ -63,4 +63,24 @@ int64_t getTotalCents(const std::vector<Invoice> &invoices)
     return std::accumulate(invoices.cbegin(), invoices.cend(), start, addCents);
 }
 
+std::vector<Invoice> getSortedInvoices(const std::vector<Invoice> &invoices)
+{
+    // sort a copy, the given vector stays as it is
+    std::vector<Invoice> sortedInvoices = invoices;
+
+    // true means that first comes before second
+    const auto isBefore = [](const Invoice &first, const Invoice &second) {
+        if (first.getCents() == second.getCents()) {
+            return first.getCustomer() < second.getCustomer();
+        }
+        return first.getCents() < second.getCents();
+    };
+
+    // std::sort asks isBefore which of two comes first
+    std::sort(sortedInvoices.begin(), sortedInvoices.end(), isBefore);
+
+    // expose the sorted copy
+    return sortedInvoices;
+}
+
 } // namespace invoices::Invoice
