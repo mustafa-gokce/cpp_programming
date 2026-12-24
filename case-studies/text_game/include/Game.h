@@ -52,6 +52,7 @@ private:
     /*
      * Walk through the exit in a direction.
      * The player moves only when the room has that exit.
+     * A locked exit also needs its key in the inventory.
      */
     [[nodiscard]] std::string go(const std::string &direction);
 
@@ -69,6 +70,11 @@ private:
      * Name the items of the player.
      */
     [[nodiscard]] std::string listInventory() const;
+
+    /*
+     * Name the commands of the game.
+     */
+    [[nodiscard]] std::string listCommands() const;
 
 private:
     World::World world; // all rooms

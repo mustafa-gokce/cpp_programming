@@ -1,5 +1,7 @@
 #include "../include/Game.h"
 
+#include <map>
+
 #include "../include/Command.h"
 
 namespace text_game::Game {
@@ -54,6 +56,11 @@ std::string Game::execute(const std::string &line)
     // inventory takes no second word
     if (command.type == Command::CommandType::INVENTORY && command.word.empty()) {
         return this->listInventory();
+    }
+
+    // help takes no second word
+    if (command.type == Command::CommandType::HELP && command.word.empty()) {
+        return this->listCommands();
     }
 
     // quit takes no second word
@@ -115,6 +122,12 @@ std::string Game::go(const std::string &direction)
     const std::string nextName = room->getNextRoomName(direction);
     if (nextName.empty()) {
         return "You cannot go " + direction + ".";
+    }
+
+    // a locked exit needs its key in the inventory
+    const std::string keyName = room->getKeyName(direction);
+    if (!keyName.empty() && this->inventory.count(keyName) == 0) {
+        return "The way " + direction + " is locked.";
     }
 
     // move and describe the new room
@@ -179,6 +192,18 @@ std::string Game::listInventory() const
     }
 
     return "You have: " + Room::joinItems(this->inventory);
+}
+
+std::string Game::listCommands() const
+{
+    // the names come from the same map that reads the commands
+    const std::map<std::string, Command::CommandType> types = Command::getCommandTypes();
+    std::set<std::string> names;
+    for (const auto &[name, type] : types) {
+        names.insert(name);
+    }
+
+    return "Commands: " + Room::joinItems(names);
 }
 
 } // namespace text_game::Game
