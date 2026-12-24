@@ -18,6 +18,8 @@ enum class CommandType : uint8_t {
     OPEN = 1,     // open an account
     DEPOSIT = 2,  // add money to an account
     WITHDRAW = 3, // take money from an account
+    TRANSFER = 4, // move money from one account to another
+    SHOW = 5,     // show one account
 };
 
 /*
@@ -44,8 +46,14 @@ public:
 
 private:
     /*
-     * Run deposit or withdraw.
-     * The words give number and cents.
+     * Show one account.
+     * The words give its number.
+     */
+    [[nodiscard]] std::string showAccount(std::istringstream &words) const;
+
+    /*
+     * Run deposit, withdraw or transfer.
+     * The words give numbers and cents.
      */
     [[nodiscard]] std::string changeMoney(CommandType commandType, std::istringstream &words);
 

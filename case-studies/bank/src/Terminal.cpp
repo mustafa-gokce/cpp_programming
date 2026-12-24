@@ -1,6 +1,7 @@
 #include "../include/Terminal.h"
 
 #include <cstdint>
+#include <optional>
 
 #include "../include/Money.h"
 #include "../include/Settings.h"
@@ -19,6 +20,12 @@ std::string fromCommandType(const CommandType commandType)
     case CommandType::WITHDRAW: {
         return "withdraw";
     }
+    case CommandType::TRANSFER: {
+        return "transfer";
+    }
+    case CommandType::SHOW: {
+        return "show";
+    }
     case CommandType::UNKNOWN:
     default: {
         return "unknown";
@@ -36,6 +43,12 @@ CommandType toCommandType(const std::string &commandType)
     }
     if (commandType == "withdraw") {
         return CommandType::WITHDRAW;
+    }
+    if (commandType == "transfer") {
+        return CommandType::TRANSFER;
+    }
+    if (commandType == "show") {
+        return CommandType::SHOW;
     }
     return CommandType::UNKNOWN;
 }
@@ -61,22 +74,58 @@ std::string Terminal::execute(const std::string &line)
         return "Account " + std::to_string(number) + " belongs to " + owner;
     }
 
-    // both commands need two numbers
-    if (commandType == CommandType::DEPOSIT || commandType == CommandType::WITHDRAW) {
+    // show only reads
+    if (commandType == CommandType::SHOW) {
+        return this->showAccount(words);
+    }
+
+    // these commands move money
+    if (commandType == CommandType::DEPOSIT || commandType == CommandType::WITHDRAW
+        || commandType == CommandType::TRANSFER) {
         return this->changeMoney(commandType, words);
     }
 
     // no command fits, so show them all
-    return "Commands: open, deposit, withdraw";
+    return "Commands: open, deposit, withdraw, transfer, show, quit";
+}
+
+std::string Terminal::showAccount(std::istringstream &words) const
+{
+    // one number must follow, and nothing after it
+    int number = 0;
+    std::string extra;
+    if (!(words >> number) || words >> extra) {
+        return "Usage: show NUMBER";
+    }
+
+    // account must exist
+    const std::optional<Account::Account> account = this->bank.getAccountWithNumber(number);
+    if (!account.has_value()) {
+        return Terminal::getResultText(Account::ResultType::UNKNOWN_ACCOUNT);
+    }
+
+    // expose the account as text
+    return "Account " + std::to_string(number) + " of " + account.value().getOwner() + ": "
+           + Money::getMoneyText(account.value().getBalance());
 }
 
 std::string Terminal::changeMoney(const CommandType commandType, std::istringstream &words)
 {
-    // two numbers must follow, and nothing after them
+    // a transfer has a second account
     int number = 0;
+    int receiver = 0;
+    words >> number;
+    if (commandType == CommandType::TRANSFER) {
+        words >> receiver;
+    }
+
+    // every number must be readable, after a failed read the next one fails too
     int64_t cents = 0;
     std::string extra;
-    if (!(words >> number >> cents) || words >> extra) {
+    if (!(words >> cents) || words >> extra) {
+        if (commandType == CommandType::TRANSFER) {
+            return "Usage: transfer SENDER RECEIVER CENTS";
+        }
         return "Usage: " + fromCommandType(commandType) + " NUMBER CENTS";
     }
 
@@ -89,8 +138,10 @@ std::string Terminal::changeMoney(const CommandType commandType, std::istringstr
     Account::ResultType result = Account::ResultType::UNKNOWN;
     if (commandType == CommandType::DEPOSIT) {
         result = this->bank.deposit(number, cents);
-    } else {
+    } else if (commandType == CommandType::WITHDRAW) {
         result = this->bank.withdraw(number, cents);
+    } else {
+        result = this->bank.transfer(number, receiver, cents);
     }
 
     // expose the answer to the result
