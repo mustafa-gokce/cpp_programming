@@ -1,0 +1,7 @@
+room hall
+text A dry hall.
+exit north cellar
+
+room cellar
+text A cold cellar.
+exit south hall
