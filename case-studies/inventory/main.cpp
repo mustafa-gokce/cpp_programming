@@ -1,8 +1,10 @@
 #include <algorithm>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <optional>
 #include <string>
+#include <system_error>
 #include <vector>
 
 #include "include/Command.h"
@@ -65,11 +67,8 @@ int main(int argc, char *argv[])
 
     // low changes nothing, so only a change is saved
     if (commandType != inventory::Command::CommandType::LOW) {
-        // every item must be in the file, close writes the last ones
-        std::ofstream output(path);
-        inventory::Storage::write(output, stock);
-        output.close();
-        if (!output) {
+        // file must be saved, a failed save keeps the old one
+        if (!inventory::Storage::save(path, stock)) {
             std::cerr << "Cannot write " << path << '\n';
             return 1;
         }
@@ -84,9 +83,12 @@ bool loadStock(const std::string &path,
                const inventory::Command::CommandType commandType,
                inventory::Inventory::Inventory &stock)
 {
-    // file must be open, only add may start a new one
+    // file must be open, only add may start a new one, never over an old one
     std::ifstream input(path);
-    if (!input && commandType != inventory::Command::CommandType::ADD) {
+    std::error_code error;
+    if (!input
+        && (commandType != inventory::Command::CommandType::ADD
+            || std::filesystem::exists(path, error))) {
         std::cerr << "Cannot open " << path << '\n';
         return false;
     }
