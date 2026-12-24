@@ -58,6 +58,33 @@ public:
     {}
 };
 
+class TestTalk : public GenericTestGame
+{
+public:
+    /*
+     * Talk test fixture.
+     * The guard and the lamp are in the hall.
+     */
+    TestTalk()
+        : GenericTestGame("room hall\ntext A dry hall.\nitem lamp\nguard lamp\n"
+                          "exit north cellar\n"
+                          "room cellar\ntext A cold cellar.\n")
+    {}
+};
+
+TEST_CASE_METHOD(TestTalk, "The guard answers by the inventory", "[Game][testTalk]")
+{
+    REQUIRE(game.execute("talk") == "Guard: I am looking for the lamp.");
+    REQUIRE(game.execute("take lamp") == "You take the lamp.");
+    REQUIRE(game.execute("talk") == "Guard: Good, you have the lamp.");
+}
+
+TEST_CASE_METHOD(TestTalk, "In an empty room nobody answers", "[Game][testTalk]")
+{
+    REQUIRE(game.execute("go north") == "A cold cellar.\nExits: none");
+    REQUIRE(game.execute("talk") == "There is nobody here.");
+}
+
 TEST_CASE_METHOD(TestLock, "Without the key the exit stays locked", "[Game][testLock]")
 {
     REQUIRE(game.execute("go north") == "The way north is locked.");
@@ -74,7 +101,7 @@ TEST_CASE_METHOD(TestGame, "Help names every command", "[Game][testHelp]")
 {
     // the commands are sorted from A to Z
     const std::string answer = game.execute("help");
-    const std::string commands = "Commands: drop, go, help, inventory, look, quit, take";
+    const std::string commands = "Commands: drop, go, help, inventory, look, quit, take, talk";
     REQUIRE(answer.substr(0, commands.length()) == commands);
 
     // the type of a wrong line is no command
@@ -93,6 +120,7 @@ TEST_CASE_METHOD(TestGame, "A wrong command is not understood", "[Game][testUnkn
     REQUIRE(game.execute("look north") == "I do not understand that.");
     REQUIRE(game.execute("inventory now") == "I do not understand that.");
     REQUIRE(game.execute("help me") == "I do not understand that.");
+    REQUIRE(game.execute("talk guard") == "I do not understand that.");
 }
 
 TEST_CASE_METHOD(TestGame, "Go leads to another room and back", "[Game][testGo]")
