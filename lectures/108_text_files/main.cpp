@@ -1,6 +1,9 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <vector>
+
+#include "include/EventLog.h"
 
 int main()
 {
@@ -12,16 +15,30 @@ int main()
         return 1;
     }
 
-    // getline is false when no line is left
-    std::string line;
-    int lineNumber = 0;
-    while (std::getline(file, line)) {
-        ++lineNumber;
-        std::cout << lineNumber << ": " << line << '\n';
-    }
+    // read all events of the file
+    const std::vector<std::string> events = event_log::EventLog::read(file);
 
     // the file is there, but it has no line
-    if (lineNumber == 0) {
+    if (events.empty()) {
         std::cout << fileName << " is empty\n";
+    }
+
+    // write the events to the screen
+    event_log::EventLog::write(std::cout, events);
+
+    // copy must be open, ofstream writes to it
+    const std::string copyName = "events_copy.txt";
+    std::ofstream copy(copyName);
+    if (!copy) {
+        std::cerr << "Cannot open " << copyName << '\n';
+        return 1;
+    }
+
+    // every event must be in the copy, close writes the rest
+    event_log::EventLog::write(copy, events);
+    copy.close();
+    if (!copy) {
+        std::cerr << "Cannot write " << copyName << '\n';
+        return 1;
     }
 }
