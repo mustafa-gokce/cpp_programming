@@ -1,6 +1,6 @@
-# Command-line arguments: argc and argv
+# Files and folders: std::filesystem
 
-The program takes a path from the command line and prints each argument with its index.
+The program takes a path from the command line and prints the size of each file in this folder.
 
 ## Build
 
@@ -9,12 +9,13 @@ The program takes a path from the command line and prints each argument with its
 
 ## Run
 
-    ./build/folder_size .
+    ./build/folder_size data
 
 On Windows the program is `build\folder_size.exe`.
 
 ## Output
 
-    0: ./build/folder_size
-    1: .
-    Path: .
+    prices.txt: 32 bytes
+    tasks.txt: 26 bytes
+    temperatures.txt: 15 bytes
+    Total: 73 bytes
