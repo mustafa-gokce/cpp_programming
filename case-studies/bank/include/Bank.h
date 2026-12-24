@@ -37,6 +37,14 @@ public:
     [[nodiscard]] Account::ResultType withdraw(int number, int64_t cents);
 
     /*
+     * Move money from the sender to the receiver.
+     * Both accounts must exist, and the sender needs enough money.
+     * The amount must be larger than zero.
+     * A refused transfer changes nothing.
+     */
+    [[nodiscard]] Account::ResultType transfer(int sender, int receiver, int64_t cents);
+
+    /*
      * Get a copy of the account with this number.
      * Return nothing when there is no such account.
      */

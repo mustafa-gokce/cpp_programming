@@ -48,6 +48,28 @@ Account::ResultType Bank::withdraw(const int number, const int64_t cents)
     return Account::ResultType::UNKNOWN_ACCOUNT;
 }
 
+Account::ResultType Bank::transfer(const int sender, const int receiver, const int64_t cents)
+{
+    // amount must be larger than zero
+    if (cents <= 0) {
+        return Account::ResultType::WRONG_AMOUNT;
+    }
+
+    // receiver must exist, so the deposit is never refused
+    if (!this->getAccountWithNumber(receiver).has_value()) {
+        return Account::ResultType::UNKNOWN_ACCOUNT;
+    }
+
+    // withdrawal must be done, a refused one has changed nothing
+    const Account::ResultType result = this->withdraw(sender, cents);
+    if (result != Account::ResultType::DONE) {
+        return result;
+    }
+
+    // after the checks the deposit is accepted
+    return this->deposit(receiver, cents);
+}
+
 std::optional<Account::Account> Bank::getAccountWithNumber(const int number) const
 {
     // only read, the caller gets a copy
