@@ -51,6 +51,13 @@ public:
     [[nodiscard]] std::optional<Account::Account> getAccountWithNumber(int number) const;
 
 private:
+    /*
+     * Get the position of the account with this number.
+     * It is end() when there is no such account.
+     */
+    [[nodiscard]] std::vector<Account::Account>::iterator getPositionWithNumber(int number);
+
+private:
     std::vector<Account::Account> accounts; // all accounts in the order of their opening
     int nextNumber;                         // number of the next account
 };

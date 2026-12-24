@@ -1,6 +1,24 @@
 #include "../include/Bank.h"
 
+#include <algorithm>
+
 namespace bank::Bank {
+
+/*
+ * Get the position of the first account with this number.
+ * It is cend() when there is no such account.
+ */
+static std::vector<Account::Account>::const_iterator getAccountPositionWithNumber(
+    const std::vector<Account::Account> &accounts, const int number)
+{
+    // the wanted account has this number
+    const auto isWanted = [number](const Account::Account &account) {
+        return account.getNumber() == number;
+    };
+
+    // expose the position, find_if stops at the first match
+    return std::find_if(accounts.cbegin(), accounts.cend(), isWanted);
+}
 
 Bank::Bank()
     : nextNumber(1)
@@ -21,31 +39,31 @@ int Bank::openAccount(const std::string &owner)
 
 Account::ResultType Bank::deposit(const int number, const int64_t cents)
 {
-    // with & it is the account in the list, not a copy
-    for (Account::Account &account : this->accounts) {
-        if (account.getNumber() == number) {
-            if (!account.deposit(cents)) {
-                return Account::ResultType::WRONG_AMOUNT;
-            }
-            return Account::ResultType::DONE;
-        }
+    // account must exist, end() means that it does not
+    const std::vector<Account::Account>::iterator iterator = this->getPositionWithNumber(number);
+    if (iterator == this->accounts.end()) {
+        return Account::ResultType::UNKNOWN_ACCOUNT;
     }
 
-    // no account has this number
-    return Account::ResultType::UNKNOWN_ACCOUNT;
+    // amount must be accepted, iterator leads to the account and not to a copy
+    if (!iterator->deposit(cents)) {
+        return Account::ResultType::WRONG_AMOUNT;
+    }
+
+    // expose what became of the deposit
+    return Account::ResultType::DONE;
 }
 
 Account::ResultType Bank::withdraw(const int number, const int64_t cents)
 {
-    // with & it is the account in the list again
-    for (Account::Account &account : this->accounts) {
-        if (account.getNumber() == number) {
-            return account.withdraw(cents);
-        }
+    // account must exist
+    const std::vector<Account::Account>::iterator iterator = this->getPositionWithNumber(number);
+    if (iterator == this->accounts.end()) {
+        return Account::ResultType::UNKNOWN_ACCOUNT;
     }
 
-    // no account has this number
-    return Account::ResultType::UNKNOWN_ACCOUNT;
+    // the account checks the amount itself
+    return iterator->withdraw(cents);
 }
 
 Account::ResultType Bank::transfer(const int sender, const int receiver, const int64_t cents)
@@ -72,15 +90,25 @@ Account::ResultType Bank::transfer(const int sender, const int receiver, const i
 
 std::optional<Account::Account> Bank::getAccountWithNumber(const int number) const
 {
-    // only read, the caller gets a copy
-    for (const Account::Account &account : this->accounts) {
-        if (account.getNumber() == number) {
-            return account;
-        }
+    // account must exist, cend() means that it does not
+    const std::vector<Account::Account>::const_iterator iterator
+        = getAccountPositionWithNumber(this->accounts, number);
+    if (iterator == this->accounts.cend()) {
+        return std::nullopt;
     }
 
-    // no account has this number
-    return std::nullopt;
+    // expose a copy of the account
+    return *iterator;
+}
+
+std::vector<Account::Account>::iterator Bank::getPositionWithNumber(const int number)
+{
+    // the search itself only reads
+    const std::vector<Account::Account>::const_iterator iterator
+        = getAccountPositionWithNumber(this->accounts, number);
+
+    // expose the same position in a form that may change the account
+    return this->accounts.begin() + (iterator - this->accounts.cbegin());
 }
 
 } // namespace bank::Bank
