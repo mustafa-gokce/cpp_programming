@@ -23,6 +23,43 @@ public:
     text_game::Game::Game game; // new for each test
 };
 
+// a game in which one exit is locked
+class TestLock
+{
+public:
+    /*
+     * Put the key into the hall, beside the locked exit.
+     */
+    TestLock()
+        : game()
+    {
+        std::istringstream input("room hall\ntext A dry hall.\nexit north cellar\n"
+                                 "item key\nlock north key\n"
+                                 "room cellar\ntext A cold cellar.\n");
+        REQUIRE(game.load(input));
+    }
+
+public:
+    text_game::Game::Game game; // new for each test
+};
+
+TEST_CASE_METHOD(TestLock, "Without the key the exit stays locked", "[Game][testLock]")
+{
+    REQUIRE(game.execute("go north") == "The way north is locked.");
+    REQUIRE(game.execute("look") == "A dry hall.\nExits: north\nItems: key");
+}
+
+TEST_CASE_METHOD(TestLock, "With the key the player passes", "[Game][testLock]")
+{
+    REQUIRE(game.execute("take key") == "You take the key.");
+    REQUIRE(game.execute("go north") == "A cold cellar.\nExits: none");
+}
+
+TEST_CASE_METHOD(TestGame, "Help names every command", "[Game][testHelp]")
+{
+    REQUIRE(game.execute("help") == "Commands: drop, go, help, inventory, look, quit, take");
+}
+
 TEST_CASE_METHOD(TestGame, "Look describes the first room", "[Game][testLook]")
 {
     REQUIRE(game.execute("look") == "A dry hall.\nExits: north");
@@ -34,6 +71,7 @@ TEST_CASE_METHOD(TestGame, "A wrong command is not understood", "[Game][testUnkn
     REQUIRE(game.execute("") == "I do not understand that.");
     REQUIRE(game.execute("look north") == "I do not understand that.");
     REQUIRE(game.execute("inventory now") == "I do not understand that.");
+    REQUIRE(game.execute("help me") == "I do not understand that.");
 }
 
 TEST_CASE_METHOD(TestGame, "Go leads to another room and back", "[Game][testGo]")
