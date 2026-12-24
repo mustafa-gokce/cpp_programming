@@ -41,3 +41,7 @@ case-studies/inventory/include/Inventory.h C-407 final comes in lecture 132
 lectures/122_object_lifetime/main.cpp C-405 the lecture creates the object of a std::unique_ptr with std::make_unique
 lectures/122_object_lifetime/main.cpp C-304 the lecture hands an owner to a std::vector with std::move
 lectures/129_copy_control/include/CounterFile.h C-407 final comes in lecture 132
+lectures/130_inheritance/src/ C-905 the lectures print when each part of an object starts and ends
+lectures/130_inheritance T-114 the tests come in lecture 131
+lectures/130_inheritance/include/Circle.h C-407 final comes in lecture 132
+lectures/130_inheritance/include/Rectangle.h C-407 final comes in lecture 132
