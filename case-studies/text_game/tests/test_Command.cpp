@@ -1,0 +1,46 @@
+#include <catch2/catch_all.hpp>
+
+#include "../include/Command.h"
+
+TEST_CASE("A line gives a command and a word", "[Command][testParse]")
+{
+    using namespace text_game;
+
+    const Command::Command command = Command::parseCommand("go north");
+    REQUIRE(command.type == Command::CommandType::GO);
+    REQUIRE(command.word == "north");
+}
+
+TEST_CASE("A command can stand alone", "[Command][testParse]")
+{
+    using namespace text_game;
+
+    const Command::Command command = Command::parseCommand("look");
+    REQUIRE(command.type == Command::CommandType::LOOK);
+    REQUIRE(command.word.empty());
+}
+
+TEST_CASE("An unknown word gives UNKNOWN", "[Command][testUnknown]")
+{
+    using namespace text_game;
+
+    const Command::Command command = Command::parseCommand("dance north");
+    REQUIRE(command.type == Command::CommandType::UNKNOWN);
+    REQUIRE(command.word.empty());
+}
+
+TEST_CASE("An empty line gives UNKNOWN", "[Command][testUnknown]")
+{
+    using namespace text_game;
+
+    const Command::Command command = Command::parseCommand("");
+    REQUIRE(command.type == Command::CommandType::UNKNOWN);
+}
+
+TEST_CASE("A third word gives UNKNOWN", "[Command][testUnknown]")
+{
+    using namespace text_game;
+
+    const Command::Command command = Command::parseCommand("go north now");
+    REQUIRE(command.type == Command::CommandType::UNKNOWN);
+}
