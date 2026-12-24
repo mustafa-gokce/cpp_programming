@@ -1,7 +1,9 @@
 #ifndef SHAPES_SHAPE_H
 #define SHAPES_SHAPE_H
 
+#include <memory>
 #include <string>
+#include <vector>
 
 namespace shapes {
 
@@ -35,6 +37,11 @@ public:
 private:
     std::string name; // kind of shape
 };
+
+/*
+ * Get the sum of the areas of all shapes.
+ */
+[[nodiscard]] double getTotalArea(const std::vector<std::unique_ptr<Shape>> &allShapes);
 
 } // namespace shapes
 

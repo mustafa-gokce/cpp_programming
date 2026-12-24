@@ -16,4 +16,14 @@ std::string Shape::getName() const
     return this->name;
 }
 
+double getTotalArea(const std::vector<std::unique_ptr<Shape>> &allShapes)
+{
+    // each object adds its own area
+    double total = 0.0;
+    for (const std::unique_ptr<Shape> &shape : allShapes) {
+        total += shape->getArea();
+    }
+    return total;
+}
+
 } // namespace shapes
