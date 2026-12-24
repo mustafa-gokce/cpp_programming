@@ -10,7 +10,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # settings of every target of the course
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 
-# program that writes the events to a file
+# program that prints the events of a file
 add_executable(${PROJECT_NAME} main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE
     course_settings
