@@ -41,6 +41,11 @@ std::optional<int> getNumber(const std::string &text)
 
 bool readItem(const std::string &line, Inventory::Inventory &inventory)
 {
+    // line must not end with a separator, because getline gives no part after it
+    if (!line.empty() && line.back() == Settings::SEPARATOR) {
+        return false;
+    }
+
     // a separator ends each part
     std::istringstream parts(line);
     std::string name;
