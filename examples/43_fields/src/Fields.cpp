@@ -24,4 +24,23 @@ std::vector<std::string> getFields(const std::string &line, const char separator
     return fields;
 }
 
+std::optional<int> getNumber(const std::string &text)
+{
+    std::istringstream input(text);
+
+    // fails without digits and for a number too large
+    int number = 0;
+    if (!(input >> number)) {
+        return std::nullopt;
+    }
+
+    // one more character means: not only a number
+    char rest = ' ';
+    if (input >> rest) {
+        return std::nullopt;
+    }
+
+    return number;
+}
+
 } // namespace fields::Fields
