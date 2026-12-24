@@ -1,6 +1,8 @@
 #include <filesystem>
 #include <fstream>
 #include <sstream>
+#include <string>
+#include <vector>
 
 #include <catch2/catch_all.hpp>
 
@@ -71,6 +73,30 @@ TEST_CASE_METHOD(TestStorage, "A name on two lines is wrong", "[Storage][testTwi
 {
     std::istringstream input("glue;1;0\nglue;5;0\n");
     REQUIRE(inventory::Storage::read(input, inventory) == 2);
+}
+
+TEST_CASE_METHOD(TestStorage, "A damaged line is refused", "[Storage][testDamage]")
+{
+    // one wrong line for each damage
+    const std::vector<std::string> lines{
+        "",                // empty line
+        "screws;120",      // part missing
+        "screws;12o;50",   // letter o
+        "screws;-5;50",    // minus sign
+        "screws,120,50",   // commas
+        ";120;50",         // no name
+        "screws;120;50;7", // fourth part
+        "screws;120;50;",  // ; at the end
+    };
+
+    for (const std::string &line : lines) {
+        // shows the line when the check fails
+        CAPTURE(line);
+
+        // empty again, no name is taken
+        inventory::Inventory::Inventory empty;
+        REQUIRE_FALSE(inventory::Storage::readItem(line, empty));
+    }
 }
 
 TEST_CASE_METHOD(TestStorage, "A save replaces the old file", "[Storage][testSave]")
