@@ -35,3 +35,38 @@ TEST_CASE_METHOD(TestStorage, "The lines are sorted by name", "[Storage][testOrd
     inventory::Storage::write(output, inventory);
     REQUIRE(output.str() == "nails;0;0\nwood glue;2;4\n");
 }
+
+TEST_CASE_METHOD(TestStorage, "Written text can be read again", "[Storage][testRoundTrip]")
+{
+    REQUIRE(inventory.setItem("screws", 120, 50));
+    REQUIRE(inventory.setItem("wood glue", 2, 4));
+    inventory::Storage::write(output, inventory);
+
+    // read the text into a second inventory
+    std::istringstream input(output.str());
+    inventory::Inventory::Inventory loaded;
+    REQUIRE(inventory::Storage::read(input, loaded) == std::nullopt);
+
+    // written again, it is the same text
+    std::ostringstream again;
+    inventory::Storage::write(again, loaded);
+    REQUIRE(again.str() == output.str());
+}
+
+TEST_CASE_METHOD(TestStorage, "The first wrong line gives its number", "[Storage][testBroken]")
+{
+    std::istringstream input("screws;120;50\nbad;1\nnails;x;0\n");
+    REQUIRE(inventory::Storage::read(input, inventory) == 2);
+}
+
+TEST_CASE_METHOD(TestStorage, "A fourth part is wrong", "[Storage][testParts]")
+{
+    std::istringstream input("screws;120;50;7\n");
+    REQUIRE(inventory::Storage::read(input, inventory) == 1);
+}
+
+TEST_CASE_METHOD(TestStorage, "A name on two lines is wrong", "[Storage][testTwice]")
+{
+    std::istringstream input("glue;1;0\nglue;5;0\n");
+    REQUIRE(inventory::Storage::read(input, inventory) == 2);
+}
