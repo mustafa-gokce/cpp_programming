@@ -14,7 +14,7 @@
 
 namespace text_game::World {
 
-// all rooms of one game
+// all rooms and characters of one game
 class World
 {
 public:
