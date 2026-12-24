@@ -1,22 +1,25 @@
 #include "../include/Command.h"
 
-#include <map>
 #include <sstream>
 
 namespace text_game::Command {
 
-Command parseCommand(const std::string &line)
+std::map<std::string, CommandType> getCommandTypes()
 {
-    // the words that the game knows
-    const std::map<std::string, CommandType> types = {
+    // the only list of the words that the game knows
+    return {
         {"look", CommandType::LOOK},
         {"go", CommandType::GO},
         {"take", CommandType::TAKE},
         {"drop", CommandType::DROP},
         {"inventory", CommandType::INVENTORY},
+        {"help", CommandType::HELP},
         {"quit", CommandType::QUIT},
     };
+}
 
+Command parseCommand(const std::string &line)
+{
     // >> reads word by word and skips blanks
     std::istringstream input(line);
     std::string verb;
@@ -25,6 +28,7 @@ Command parseCommand(const std::string &line)
     input >> verb >> word >> extra;
 
     // find never adds a word to the map
+    const std::map<std::string, CommandType> types = getCommandTypes();
     const std::map<std::string, CommandType>::const_iterator found = types.find(verb);
     if (found == types.end() || !extra.empty()) {
         return Command{CommandType::UNKNOWN, std::string()};

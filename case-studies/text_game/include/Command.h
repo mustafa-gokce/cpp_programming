@@ -2,6 +2,7 @@
 #define TEXT_GAME_COMMAND_H
 
 #include <cstdint>
+#include <map>
 #include <string>
 
 namespace text_game::Command {
@@ -16,6 +17,7 @@ enum class CommandType : uint8_t {
     TAKE,        // pick up an item
     DROP,        // put an item down
     INVENTORY,   // list the items of the player
+    HELP,        // name the commands
     QUIT         // end the game
 };
 
@@ -25,6 +27,11 @@ struct Command
     CommandType type; // what to do
     std::string word; // with what, can be empty
 };
+
+/*
+ * Get every word that the game knows, with its command.
+ */
+[[nodiscard]] std::map<std::string, CommandType> getCommandTypes();
 
 /*
  * Turn a line such as "go north" into a command.
