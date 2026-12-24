@@ -1,0 +1,69 @@
+#ifndef TEXT_GAME_GAME_H
+#define TEXT_GAME_GAME_H
+
+#include <istream>
+#include <string>
+
+#include "../include/World.h"
+
+namespace text_game::Game {
+
+class Game final
+{
+public:
+    /*
+     * The world and the player in it.
+     * A new game has no world.
+     */
+    Game();
+    ~Game();
+
+    // delete copy constructor and copy assignment operator
+    Game(const Game &) = delete;
+    Game &operator=(const Game &) = delete;
+
+    // delete move constructor and move assignment operator
+    Game(Game &&) = delete;
+    Game &operator=(Game &&) = delete;
+
+public:
+    /*
+     * Read the world and put the player into its first room.
+     * A wrong file or an exit to a missing room gives false.
+     * Call it once.
+     */
+    [[nodiscard]] bool load(std::istream &input);
+
+    /*
+     * Do what a line of the player says.
+     * The result is the answer of the game.
+     */
+    [[nodiscard]] std::string execute(const std::string &line);
+
+    /*
+     * Get whether the player has typed quit.
+     */
+    [[nodiscard]] bool getFinished() const;
+
+    /*
+     * Get the name of a room that is missing.
+     * The text is empty when load found none.
+     */
+    [[nodiscard]] std::string getMissingRoomName() const;
+
+private:
+    /*
+     * Get the description of the room of the player.
+     */
+    [[nodiscard]] std::string getRoomDescription() const;
+
+private:
+    World::World world;      // world with all rooms
+    std::string roomName;    // name of the room of the player
+    std::string missingName; // name of a room that is missing
+    bool finished;           // true when the player has typed quit
+};
+
+} // namespace text_game::Game
+
+#endif // TEXT_GAME_GAME_H
