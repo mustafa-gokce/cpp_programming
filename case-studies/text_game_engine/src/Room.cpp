@@ -1,6 +1,24 @@
 #include "../include/Room.h"
 
+#include <algorithm>
+
 namespace text_game::Room {
+
+std::string joinNames(const std::set<std::string> &names)
+{
+    // a set visits its names in sorted order
+    std::string list;
+    std::for_each(names.cbegin(), names.cend(), [&list](const std::string &name) {
+        // a comma only between two names
+        if (!list.empty()) {
+            list += ", ";
+        }
+        list += name;
+    });
+
+    // expose the list
+    return list;
+}
 
 std::string Room::getText() const
 {
@@ -55,18 +73,40 @@ std::string Room::getRoomNameWithDirection(const std::string &direction) const
 
 std::string Room::getDirections() const
 {
-    // a map visits its keys in sorted order
-    std::string list;
+    // collect the directions, they are the keys of the exits
+    std::set<std::string> directions;
     for (const auto &[direction, roomName] : this->exits) {
-        // a comma only between two directions
-        if (!list.empty()) {
-            list += ", ";
-        }
-        list += direction;
+        directions.insert(direction);
     }
 
-    // expose the list
-    return list;
+    // expose them with commas, as the items
+    return joinNames(directions);
+}
+
+bool Room::addItem(const std::string &item)
+{
+    // item must have a name and must be new, a set holds it only once
+    if (item.empty() || this->items.count(item) != 0) {
+        return false;
+    }
+
+    // the name is new, so the item goes in
+    this->items.insert(item);
+
+    // the item lies in the room
+    return true;
+}
+
+bool Room::removeItem(const std::string &item)
+{
+    // erase says how many items it removed
+    return this->items.erase(item) != 0;
+}
+
+std::string Room::getItemList() const
+{
+    // expose the names of the items
+    return joinNames(this->items);
 }
 
 } // namespace text_game::Room
