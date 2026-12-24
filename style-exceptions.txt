@@ -37,3 +37,4 @@ lectures/101_sets T-114 the code stands only in main
 lectures/103_lambda_functions/include/Invoice.h C-407,C-411 final comes in lecture 132, and invoices are sorted later, a const member cannot be assigned
 lectures/113_argc_and_argv T-114 the code stands only in main.cpp
 case-studies/inventory/include/Inventory.h C-407 final comes in lecture 132
+lectures/122_object_lifetime/main.cpp C-405 the lecture creates the object of a std::unique_ptr with std::make_unique
