@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <map>
+#include <optional>
 #include <string>
 
 namespace phone_book::PhoneBook {
@@ -14,16 +15,22 @@ class PhoneBook
 {
 public:
     /*
-     * Add a name with its number.
-     * A name that is there gets the new number.
-     */
-    void setNumber(const std::string &name, const std::string &number);
-
-    /*
      * Get the number of a name.
      * An unknown name gives an empty text.
      */
     [[nodiscard]] std::string getNumberWithNameOrEmpty(const std::string &name) const;
+
+    /*
+     * Get the number of a name with one search.
+     * An unknown name gives an empty optional.
+     */
+    [[nodiscard]] std::optional<std::string> getNumberWithName(const std::string &name) const;
+
+    /*
+     * Add a name with its number.
+     * A name that is there gets the new number.
+     */
+    void setNumber(const std::string &name, const std::string &number);
 
     /*
      * Get all names with their numbers, sorted by name.
