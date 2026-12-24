@@ -63,6 +63,39 @@ public:
     text_game::Game::Game game; // new for each test
 };
 
+// a game like data/cellar.txt, with a goal
+class TestGoal
+{
+public:
+    /*
+     * The goal is the cellar, behind a locked exit.
+     */
+    TestGoal()
+        : game()
+    {
+        std::istringstream input("goal cellar\n"
+                                 "room hall\ntext A dry hall.\nexit north cellar\n"
+                                 "item key\nlock north key\n"
+                                 "item lamp\nguard lamp\n"
+                                 "room cellar\ntext A cold cellar.\n");
+        REQUIRE(game.load(input));
+    }
+
+public:
+    text_game::Game::Game game; // new for each test
+};
+
+TEST_CASE_METHOD(TestGoal, "A whole game reaches the goal", "[Game][testGoal]")
+{
+    REQUIRE(game.execute("talk") == "Guard: I am looking for the lamp.");
+    REQUIRE(game.execute("take lamp") == "You take the lamp.");
+    REQUIRE(game.execute("talk") == "Guard: Good, you have the lamp.");
+    REQUIRE(game.execute("go north") == "The way north is locked.");
+    REQUIRE(game.execute("take key") == "You take the key.");
+    const std::string arrival = "A cold cellar.\nExits: none\nYou have reached the goal.";
+    REQUIRE(game.execute("go north") == arrival);
+}
+
 TEST_CASE_METHOD(TestTalk, "The guard answers by the inventory", "[Game][testTalk]")
 {
     REQUIRE(game.execute("talk") == "Guard: I am looking for the lamp.");
