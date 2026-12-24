@@ -43,6 +43,39 @@ public:
     text_game::Game::Game game; // new for each test
 };
 
+// a game with a guard who looks for a lamp
+class TestTalk
+{
+public:
+    /*
+     * Put the guard and the lamp into the hall.
+     */
+    TestTalk()
+        : game()
+    {
+        std::istringstream input("room hall\ntext A dry hall.\nitem lamp\nguard lamp\n"
+                                 "exit north cellar\n"
+                                 "room cellar\ntext A cold cellar.\n");
+        REQUIRE(game.load(input));
+    }
+
+public:
+    text_game::Game::Game game; // new for each test
+};
+
+TEST_CASE_METHOD(TestTalk, "The guard answers by the inventory", "[Game][testTalk]")
+{
+    REQUIRE(game.execute("talk") == "Guard: I am looking for the lamp.");
+    REQUIRE(game.execute("take lamp") == "You take the lamp.");
+    REQUIRE(game.execute("talk") == "Guard: Good, you have the lamp.");
+}
+
+TEST_CASE_METHOD(TestTalk, "In an empty room nobody answers", "[Game][testTalk]")
+{
+    REQUIRE(game.execute("go north") == "A cold cellar.\nExits: none");
+    REQUIRE(game.execute("talk") == "There is nobody here.");
+}
+
 TEST_CASE_METHOD(TestLock, "Without the key the exit stays locked", "[Game][testLock]")
 {
     REQUIRE(game.execute("go north") == "The way north is locked.");
@@ -57,7 +90,7 @@ TEST_CASE_METHOD(TestLock, "With the key the player passes", "[Game][testLock]")
 
 TEST_CASE_METHOD(TestGame, "Help names every command", "[Game][testHelp]")
 {
-    REQUIRE(game.execute("help") == "Commands: drop, go, help, inventory, look, quit, take");
+    REQUIRE(game.execute("help") == "Commands: drop, go, help, inventory, look, quit, take, talk");
 }
 
 TEST_CASE_METHOD(TestGame, "Look describes the first room", "[Game][testLook]")
@@ -72,6 +105,7 @@ TEST_CASE_METHOD(TestGame, "A wrong command is not understood", "[Game][testUnkn
     REQUIRE(game.execute("look north") == "I do not understand that.");
     REQUIRE(game.execute("inventory now") == "I do not understand that.");
     REQUIRE(game.execute("help me") == "I do not understand that.");
+    REQUIRE(game.execute("talk guard") == "I do not understand that.");
 }
 
 TEST_CASE_METHOD(TestGame, "Go leads to another room and back", "[Game][testGo]")
