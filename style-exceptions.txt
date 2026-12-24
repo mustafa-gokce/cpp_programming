@@ -34,3 +34,4 @@ case-studies/bank/tests/test_Money.cpp T-102 the function needs no data, a fixtu
 examples/45_lifetime/main.cpp C-405 the lecture creates the object of a std::unique_ptr with std::make_unique
 examples/45_lifetime/main.cpp C-304 the lecture hands an owner to a std::vector with std::move
 examples/48_shapes/ C-210 the namespace is the name of the project, a second Shape for the file would make every line long
+examples/48_shapes/ C-404 the lecture teaches override, so that the compiler checks the function of a derived class
