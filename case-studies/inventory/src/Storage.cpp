@@ -1,5 +1,7 @@
 #include "../include/Storage.h"
 
+#include <sstream>
+
 #include "../include/Settings.h"
 
 namespace inventory::Storage {
@@ -11,6 +13,78 @@ void write(std::ostream &output, const Inventory::Inventory &inventory)
         output << name << Settings::SEPARATOR << item.quantity;
         output << Settings::SEPARATOR << item.minimum << '\n';
     }
+}
+
+std::optional<int> getNumber(const std::string &text)
+{
+    // read from the text as from the keyboard
+    std::istringstream input(text);
+
+    // text must start with a number, a too large one is refused too
+    int number = 0;
+    if (!(input >> number)) {
+        return std::nullopt;
+    }
+
+    // nothing must follow the number
+    char rest = ' ';
+    if (input >> rest) {
+        return std::nullopt;
+    }
+
+    // expose the number
+    return number;
+}
+
+bool readItem(const std::string &line, Inventory::Inventory &inventory)
+{
+    // a separator ends each part
+    std::istringstream parts(line);
+    std::string name;
+    std::string quantityAsString;
+    std::string minimumAsString;
+    std::getline(parts, name, Settings::SEPARATOR);
+    std::getline(parts, quantityAsString, Settings::SEPARATOR);
+    std::getline(parts, minimumAsString, Settings::SEPARATOR);
+
+    // nothing must come after the third part
+    std::string rest;
+    if (std::getline(parts, rest)) {
+        return false;
+    }
+
+    // quantity and minimum must be numbers, a missing part is none
+    const std::optional<int> quantity = getNumber(quantityAsString);
+    const std::optional<int> minimum = getNumber(minimumAsString);
+    if (!quantity.has_value() || !minimum.has_value()) {
+        return false;
+    }
+
+    // name must be new, an earlier line is never replaced
+    if (inventory.getItemWithName(name).has_value()) {
+        return false;
+    }
+
+    // setItem checks name and limits
+    return inventory.setItem(name, quantity.value(), minimum.value());
+}
+
+std::optional<int> read(std::istream &input, Inventory::Inventory &inventory)
+{
+    // count the lines from 1
+    int lineNumber = 0;
+    std::string line;
+    while (std::getline(input, line)) {
+        ++lineNumber;
+
+        // line must be right, the first wrong one ends the reading
+        if (!readItem(line, inventory)) {
+            return lineNumber;
+        }
+    }
+
+    // no line was wrong
+    return std::nullopt;
 }
 
 } // namespace inventory::Storage
