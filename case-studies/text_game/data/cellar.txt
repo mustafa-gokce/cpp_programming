@@ -1,3 +1,5 @@
+goal cellar
+
 room hall
 text A dry hall.
 exit north cellar
