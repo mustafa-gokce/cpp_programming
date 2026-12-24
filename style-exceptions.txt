@@ -35,3 +35,5 @@ examples/45_lifetime/main.cpp C-405 the lecture creates the object of a std::uni
 examples/45_lifetime/main.cpp C-304 the lecture hands an owner to a std::vector with std::move
 examples/48_shapes/ C-210 the namespace is the name of the project, a second Shape for the file would make every line long
 examples/48_shapes/ C-404 the lecture teaches override, so that the compiler checks the function of a derived class
+examples/48_shapes/main.cpp C-405 the lecture puts new objects into a std::vector with std::make_unique
+examples/48_shapes/tests/test_Shape.cpp C-405 the test fills a list in the same way as main
