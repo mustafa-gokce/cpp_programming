@@ -4,6 +4,8 @@ exit north cellar
 exit east garden
 item key
 lock north key
+item lamp
+guard lamp
 
 room cellar
 text A cold cellar.
