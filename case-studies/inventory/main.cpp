@@ -1,8 +1,10 @@
 #include <cstddef>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <optional>
 #include <string>
+#include <system_error>
 #include <vector>
 
 #include "include/Storage.h"
@@ -40,9 +42,10 @@ int main(int argc, char *argv[])
     const std::string path = words.front();
     const std::vector<std::string> request(words.begin() + 1, words.end());
 
-    // only add may start a new file
+    // only add may start a new file, never over an old one
     std::ifstream input(path);
-    if (!input && request.front() != "add") {
+    std::error_code error;
+    if (!input && (request.front() != "add" || std::filesystem::exists(path, error))) {
         std::cerr << "Cannot open " << path << '\n';
         return 1;
     }
@@ -55,6 +58,9 @@ int main(int argc, char *argv[])
         std::cerr << "Cannot read " << path << '\n';
         return 1;
     }
+
+    // save can only replace a file that is closed
+    input.close();
     if (wrongLine.has_value()) {
         std::cerr << path << ": line " << wrongLine.value() << " is wrong\n";
         return 1;
@@ -67,13 +73,11 @@ int main(int argc, char *argv[])
 
     // low changes nothing, so only a change is saved
     if (isChange) {
-        // opening empties the old file, then all items are written
-        std::ofstream output(path);
-        if (!output) {
+        // a failed save keeps the old file
+        if (!inventory::Storage::save(path, stock)) {
             std::cerr << "Cannot write " << path << '\n';
             return 1;
         }
-        inventory::Storage::write(output, stock);
 
         // the file is written, now show the new quantity
         const std::string name = request.at(1);
