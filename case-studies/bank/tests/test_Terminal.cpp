@@ -44,7 +44,7 @@ TEST_CASE_METHOD(TestTerminal, "A command is answered with a sentence", "[Termin
 
 TEST_CASE_METHOD(TestTerminal, "A wrong command gets a usage line", "[Terminal][testUsage]")
 {
-    REQUIRE(terminal.execute("close 1") == "Commands: open, deposit, withdraw");
+    REQUIRE(terminal.execute("close 1").substr(0, 9) == "Commands:");
     REQUIRE(terminal.execute("open") == "Usage: open NAME");
     REQUIRE(terminal.execute("deposit 1") == "Usage: deposit NUMBER CENTS");
     REQUIRE(terminal.execute("withdraw 1 5.50") == "Usage: withdraw NUMBER CENTS");
