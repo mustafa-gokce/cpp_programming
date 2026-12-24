@@ -10,11 +10,30 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # settings of every target of the course
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 
-# program that reaches employees through a pointer
-add_executable(${PROJECT_NAME}
-    main.cpp
+# the employee, header and source
+add_library(${PROJECT_NAME}_lib
     include/Employee.h src/Employee.cpp
 )
-target_link_libraries(${PROJECT_NAME} PRIVATE
+target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
 )
+
+# program that reaches employees through a pointer
+add_executable(${PROJECT_NAME} main.cpp)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    ${PROJECT_NAME}_lib
+    course_settings
+)
+
+# tests, run by ctest
+enable_testing()
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
+add_executable(${PROJECT_NAME}_test
+    tests/test_Employee.cpp
+)
+target_link_libraries(${PROJECT_NAME}_test PRIVATE
+    ${PROJECT_NAME}_lib
+    Catch2::Catch2WithMain
+    course_settings
+)
+add_test(NAME ${PROJECT_NAME}_test COMMAND ${PROJECT_NAME}_test)
