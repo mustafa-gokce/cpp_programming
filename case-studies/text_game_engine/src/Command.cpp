@@ -22,6 +22,9 @@ std::string fromCommandType(const CommandType commandType)
     case CommandType::INVENTORY: {
         return "inventory";
     }
+    case CommandType::TALK: {
+        return "talk";
+    }
     case CommandType::HELP: {
         return "help";
     }
@@ -51,6 +54,9 @@ CommandType toCommandType(const std::string &commandType)
     }
     if (commandType == "inventory") {
         return CommandType::INVENTORY;
+    }
+    if (commandType == "talk") {
+        return CommandType::TALK;
     }
     if (commandType == "help") {
         return CommandType::HELP;
