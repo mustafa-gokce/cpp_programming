@@ -16,7 +16,7 @@ public:
     /*
      * Print that the rectangle ends.
      */
-    ~Rectangle();
+    ~Rectangle() override;
 
     // delete copy constructor and copy assignment operator
     Rectangle(const Rectangle &) = delete;
@@ -30,7 +30,7 @@ public:
     /*
      * Get the area.
      */
-    [[nodiscard]] double getArea() const;
+    [[nodiscard]] double getArea() const override;
 
 private:
     const double width;  // length of one side
