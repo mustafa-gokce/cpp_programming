@@ -1,6 +1,7 @@
 #include "../include/Terminal.h"
 
 #include <cstdint>
+#include <optional>
 
 #include "../include/Money.h"
 
@@ -23,21 +24,55 @@ std::string Terminal::execute(const std::string &line)
         return "Account " + std::to_string(number) + " belongs to " + owner;
     }
 
-    // both commands need two numbers
-    if (command == "deposit" || command == "withdraw") {
+    // show only reads
+    if (command == "show") {
+        return this->showAccount(words);
+    }
+
+    // these commands move money
+    if (command == "deposit" || command == "withdraw" || command == "transfer") {
         return this->changeMoney(command, words);
     }
 
-    return "Commands: open, deposit, withdraw";
+    return "Commands: open, deposit, withdraw, transfer, show, quit";
+}
+
+std::string Terminal::showAccount(std::istringstream &words)
+{
+    // one number and nothing after it
+    int number = 0;
+    std::string extra;
+    if (!(words >> number) || words >> extra) {
+        return "Usage: show NUMBER";
+    }
+
+    // the bank may have no such account
+    const std::optional<Account::Account> account = this->bank.getAccountWithNumber(number);
+    if (!account.has_value()) {
+        return this->getResultText(Account::ResultType::UNKNOWN_ACCOUNT);
+    }
+
+    return "Account " + std::to_string(number) + " of " + account.value().getOwner() + ": "
+           + Money::getMoneyText(account.value().getBalance());
 }
 
 std::string Terminal::changeMoney(const std::string &command, std::istringstream &words)
 {
-    // two numbers and nothing after them
+    // a transfer has a second account
     int number = 0;
+    int receiver = 0;
+    words >> number;
+    if (command == "transfer") {
+        words >> receiver;
+    }
+
+    // after a failed read the next one fails too
     int64_t cents = 0;
     std::string extra;
-    if (!(words >> number >> cents) || words >> extra) {
+    if (!(words >> cents) || words >> extra) {
+        if (command == "transfer") {
+            return "Usage: transfer SENDER RECEIVER CENTS";
+        }
         return "Usage: " + command + " NUMBER CENTS";
     }
 
@@ -51,8 +86,10 @@ std::string Terminal::changeMoney(const std::string &command, std::istringstream
     Account::ResultType result = Account::ResultType::UNKNOWN;
     if (command == "deposit") {
         result = this->bank.deposit(number, cents);
-    } else {
+    } else if (command == "withdraw") {
         result = this->bank.withdraw(number, cents);
+    } else {
+        result = this->bank.transfer(number, receiver, cents);
     }
 
     return this->getResultText(result);

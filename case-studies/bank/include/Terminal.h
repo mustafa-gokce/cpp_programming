@@ -21,8 +21,14 @@ public:
 
 private:
     /*
-     * Run deposit or withdraw.
-     * The words give number and cents.
+     * Show one account.
+     * The words give its number.
+     */
+    [[nodiscard]] std::string showAccount(std::istringstream &words);
+
+    /*
+     * Run deposit, withdraw or transfer.
+     * The words give numbers and cents.
      */
     [[nodiscard]] std::string changeMoney(const std::string &command, std::istringstream &words);
 
