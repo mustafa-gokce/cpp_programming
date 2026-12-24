@@ -36,6 +36,11 @@ std::optional<int> getNumber(const std::string &text)
 
 bool readItem(const std::string &line, Inventory::Inventory &inventory)
 {
+    // getline gives no part after a ; at the end
+    if (!line.empty() && line.back() == ';') {
+        return false;
+    }
+
     // a ; ends each part
     std::istringstream parts(line);
     std::string name;
