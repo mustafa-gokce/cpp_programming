@@ -110,3 +110,20 @@ TEST_CASE_METHOD(TestTransfer, "A wrong transfer changes nothing", "[Bank][testT
     REQUIRE(bank.transfer(ada, bob, -400) == bank::Account::ResultType::WRONG_AMOUNT);
     REQUIRE(getSum() == 1000);
 }
+
+TEST_CASE_METHOD(TestTransfer, "The highest balance comes first", "[Bank][testRanking]")
+{
+    REQUIRE(bank.deposit(bob, 2000) == bank::Account::ResultType::DONE);
+    const std::vector<bank::Account::Account> ranking = bank.getRanking();
+    REQUIRE(ranking.size() == static_cast<std::size_t>(2));
+    REQUIRE(ranking[0].getOwner() == "Bob");
+    REQUIRE(ranking[1].getOwner() == "Ada");
+}
+
+TEST_CASE_METHOD(TestTransfer, "For equal balances the number decides", "[Bank][testRanking]")
+{
+    REQUIRE(bank.deposit(bob, 1000) == bank::Account::ResultType::DONE);
+    const std::vector<bank::Account::Account> ranking = bank.getRanking();
+    REQUIRE(ranking[0].getNumber() == ada);
+    REQUIRE(ranking[1].getNumber() == bob);
+}
