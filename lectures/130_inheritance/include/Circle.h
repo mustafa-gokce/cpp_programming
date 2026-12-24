@@ -5,7 +5,7 @@
 
 namespace shapes::Circle {
 
-class Circle : public GenericShape::GenericShape
+class Circle final : public GenericShape::GenericShape
 {
 public:
     /*
@@ -16,7 +16,7 @@ public:
     /*
      * Print that the circle ends.
      */
-    ~Circle() override;
+    ~Circle() final;
 
     // delete copy constructor and copy assignment operator
     Circle(const Circle &) = delete;
@@ -30,7 +30,7 @@ public:
     /*
      * Get the area.
      */
-    [[nodiscard]] double getArea() const override;
+    [[nodiscard]] double getArea() const final;
 
 private:
     const double radius; // distance from the middle to the edge
