@@ -2,6 +2,7 @@
 #define TEXT_GAME_GAME_H
 
 #include <istream>
+#include <set>
 #include <string>
 
 #include "../include/World.h"
@@ -63,11 +64,27 @@ private:
      */
     [[nodiscard]] std::string go(const std::string &direction);
 
+    /*
+     * Move an item from the room to the player.
+     */
+    [[nodiscard]] std::string take(const std::string &item);
+
+    /*
+     * Move an item from the player to the room.
+     */
+    [[nodiscard]] std::string drop(const std::string &item);
+
+    /*
+     * Get the sentence that names the items of the player.
+     */
+    [[nodiscard]] std::string getInventoryText() const;
+
 private:
-    World::World world;      // world with all rooms
-    std::string roomName;    // name of the room of the player
-    std::string missingName; // name of a room that is missing
-    bool finished;           // true when the player has typed quit
+    World::World world;              // world with all rooms
+    std::string roomName;            // name of the room of the player
+    std::string missingName;         // name of a room that is missing
+    std::set<std::string> inventory; // items of the player
+    bool finished;                   // true when the player has typed quit
 };
 
 } // namespace text_game::Game
