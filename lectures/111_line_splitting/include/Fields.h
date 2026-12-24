@@ -14,8 +14,8 @@ namespace fields::Fields {
 [[nodiscard]] std::vector<std::string> getFields(const std::string &line, char separator);
 
 /*
- * Get the whole number that a text holds.
- * A text with anything else, and a number too large for int, give no value.
+ * Get the whole number that a text holds, blanks around it are allowed.
+ * Any other text, and a number too large for int, give no value.
  */
 [[nodiscard]] std::optional<int> getNumber(const std::string &text);
 
