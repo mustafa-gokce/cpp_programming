@@ -1,3 +1,6 @@
+#include <string>
+#include <vector>
+
 #include <catch2/catch_all.hpp>
 
 #include "../include/Inventory.h"
@@ -61,4 +64,26 @@ TEST_CASE_METHOD(TestInventory, "The quantity stops at the limit", "[Inventory][
 
     REQUIRE_FALSE(inventory.add("screws", LIMIT - 19));
     REQUIRE(inventory.add("screws", LIMIT - 20));
+}
+
+TEST_CASE_METHOD(TestInventory, "The largest gap comes first", "[Inventory][testLow]")
+{
+    REQUIRE(inventory.setItem("glue", 1, 4));
+    REQUIRE(inventory.setItem("nails", 50, 50));
+    REQUIRE(inventory.setItem("tape", 0, 10));
+
+    const std::vector<std::string> names = {"tape", "glue"};
+    REQUIRE(inventory.getLowNames() == names);
+}
+
+TEST_CASE_METHOD(TestInventory, "A wrong item is not stored", "[Inventory][testSet]")
+{
+    constexpr int LIMIT = inventory::Inventory::MAXIMUM_QUANTITY;
+
+    REQUIRE_FALSE(inventory.setItem("", 1, 1));
+    REQUIRE_FALSE(inventory.setItem("glue", -1, 0));
+    REQUIRE_FALSE(inventory.setItem("glue", LIMIT + 1, 0));
+    REQUIRE_FALSE(inventory.setItem("glue", 0, -1));
+    REQUIRE_FALSE(inventory.setItem("glue", 0, LIMIT + 1));
+    REQUIRE(inventory.getItems().size() == static_cast<std::size_t>(1));
 }
