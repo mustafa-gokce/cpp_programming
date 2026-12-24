@@ -15,10 +15,18 @@ int main()
         invoices::Invoice::Invoice("Maria", 25000),
     };
 
-    // a lambda: a function without its own name
-    const auto isLarge = [](const invoices::Invoice::Invoice &invoice) {
-        // 10000 cents are 100.00
-        static constexpr int64_t limit = 10000;
+    // limit must be 0 or more, 10000 cents are 100.00
+    int64_t limit = 0;
+    std::cout << "Limit in cents: ";
+    if (!(std::cin >> limit) || limit < 0) {
+        std::cerr << "Please type a whole number, 0 or more\n";
+        return 1;
+    }
+
+    // limit is captured as a copy, callCount as a reference
+    int64_t callCount = 0;
+    const auto isLarge = [limit, &callCount](const invoices::Invoice::Invoice &invoice) {
+        ++callCount;
         return invoice.getCents() > limit;
     };
 
@@ -29,5 +37,8 @@ int main()
 
     // count_if calls the lambda for each invoice
     const int64_t largeCount = std::count_if(openInvoices.cbegin(), openInvoices.cend(), isLarge);
-    std::cout << "Invoices above 100.00: " << largeCount << '\n';
+    std::cout << "Invoices above " << limit << " cents: " << largeCount << '\n';
+
+    // the lambda has changed the variable of main
+    std::cout << "Calls of the lambda: " << callCount << '\n';
 }
