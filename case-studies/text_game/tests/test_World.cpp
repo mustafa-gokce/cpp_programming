@@ -84,6 +84,23 @@ TEST_CASE_METHOD(TestWorld, "A lock names its key", "[World][testLock]")
     REQUIRE(hall->getKeyName("north") == "key");
 }
 
+TEST_CASE_METHOD(TestWorld, "A line creates its character", "[World][testCharacter]")
+{
+    REQUIRE(load("room hall\ntext A.\nguard lamp\nitem lamp\n"
+                 "room cellar\ntext B.\nmerchant\n"
+                 "room attic\ntext C.\n"));
+
+    text_game::Character::Character *guard = world.getCharacter("hall");
+    REQUIRE_FALSE(guard == nullptr);
+    REQUIRE(guard->getName() == "Guard");
+
+    text_game::Character::Character *merchant = world.getCharacter("cellar");
+    REQUIRE_FALSE(merchant == nullptr);
+    REQUIRE(merchant->getName() == "Merchant");
+
+    REQUIRE(world.getCharacter("attic") == nullptr);
+}
+
 TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
 {
     // each text has one mistake
@@ -106,7 +123,15 @@ TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
         "room hall\ntext A.\nexit up hall\nlock up key\n", // no such item
         "room hall\ntext A.\nexit up hall\nlock up\n",     // no key
         "room hall\ntext A.\nitem key\nexit up hall\n"
-        "lock up key now\n", // three words
+        "lock up key now\n",                        // three words
+        "room hall\ntext A.\nguard\n",              // no item
+        "room hall\ntext A.\nguard lamp\n",         // no such item
+        "room hall\ntext A.\nitem a\nguard a b\n",  // two words
+        "room hall\ntext A.\nmerchant Bo\n",        // a word
+        "room hall\ntext A.\nmerchant\nmerchant\n", // two
+        "guard lamp\n",                             // no room above
+        "room hall\ntext A.\nitem a\nmerchant\n"
+        "guard a\n", // two characters
     };
 
     // a new world for each of them
