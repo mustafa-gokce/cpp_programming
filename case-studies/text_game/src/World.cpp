@@ -39,6 +39,11 @@ const Room::Room *World::getRoom(const std::string &name) const
     return &found->second;
 }
 
+std::string World::getStartName() const
+{
+    return this->startName;
+}
+
 std::size_t World::getRoomCount() const
 {
     return this->rooms.size();
@@ -77,6 +82,11 @@ bool World::readLine(const std::string &line, std::string &roomName)
         words >> name >> extra;
         if (name.empty() || !extra.empty() || this->rooms.count(name) != 0) {
             return false;
+        }
+
+        // the map sorts its names, so the first one is kept here
+        if (this->rooms.empty()) {
+            this->startName = name;
         }
         this->rooms[name] = Room::Room();
         roomName = name;
