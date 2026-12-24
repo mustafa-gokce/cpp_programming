@@ -12,6 +12,7 @@ TEST_CASE("A command type has its word", "[Command][testType]")
     REQUIRE(Command::fromCommandType(Command::CommandType::TAKE) == "take");
     REQUIRE(Command::fromCommandType(Command::CommandType::DROP) == "drop");
     REQUIRE(Command::fromCommandType(Command::CommandType::INVENTORY) == "inventory");
+    REQUIRE(Command::fromCommandType(Command::CommandType::TALK) == "talk");
     REQUIRE(Command::fromCommandType(Command::CommandType::HELP) == "help");
     REQUIRE(Command::fromCommandType(Command::CommandType::QUIT) == "quit");
 }
@@ -23,6 +24,7 @@ TEST_CASE("A word gives its command type", "[Command][testType]")
     REQUIRE(Command::toCommandType("take") == Command::CommandType::TAKE);
     REQUIRE(Command::toCommandType("drop") == Command::CommandType::DROP);
     REQUIRE(Command::toCommandType("inventory") == Command::CommandType::INVENTORY);
+    REQUIRE(Command::toCommandType("talk") == Command::CommandType::TALK);
     REQUIRE(Command::toCommandType("help") == Command::CommandType::HELP);
     REQUIRE(Command::toCommandType("quit") == Command::CommandType::QUIT);
 }
