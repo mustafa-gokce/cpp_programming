@@ -15,7 +15,7 @@ public:
         : game()
     {
         std::istringstream input("room hall\ntext A dry hall.\nexit north cellar\n"
-                                 "room cellar\ntext A cold cellar.\nexit south hall\n");
+                                 "room cellar\ntext A cold cellar.\nexit south hall\nitem key\n");
         REQUIRE(game.load(input));
     }
 
@@ -33,11 +33,12 @@ TEST_CASE_METHOD(TestGame, "A wrong command is not understood", "[Game][testUnkn
     REQUIRE(game.execute("dance") == "I do not understand that.");
     REQUIRE(game.execute("") == "I do not understand that.");
     REQUIRE(game.execute("look north") == "I do not understand that.");
+    REQUIRE(game.execute("inventory now") == "I do not understand that.");
 }
 
 TEST_CASE_METHOD(TestGame, "Go leads to another room and back", "[Game][testGo]")
 {
-    REQUIRE(game.execute("go north") == "A cold cellar.\nExits: south");
+    REQUIRE(game.execute("go north") == "A cold cellar.\nExits: south\nItems: key");
     REQUIRE(game.execute("go south") == "A dry hall.\nExits: north");
 }
 
@@ -51,6 +52,37 @@ TEST_CASE_METHOD(TestGame, "Go without a direction moves nobody", "[Game][testGo
 {
     REQUIRE(game.execute("go") == "Go where?");
     REQUIRE(game.execute("look") == "A dry hall.\nExits: north");
+}
+
+TEST_CASE_METHOD(TestGame, "Take moves an item to the player", "[Game][testTake]")
+{
+    REQUIRE(game.execute("go north") == "A cold cellar.\nExits: south\nItems: key");
+    REQUIRE(game.execute("take key") == "You take the key.");
+    REQUIRE(game.execute("inventory") == "You have: key");
+    REQUIRE(game.execute("look") == "A cold cellar.\nExits: south");
+}
+
+TEST_CASE_METHOD(TestGame, "Drop moves an item into the room", "[Game][testDrop]")
+{
+    REQUIRE(game.execute("go north") == "A cold cellar.\nExits: south\nItems: key");
+    REQUIRE(game.execute("take key") == "You take the key.");
+    REQUIRE(game.execute("go south") == "A dry hall.\nExits: north");
+    REQUIRE(game.execute("drop key") == "You drop the key.");
+    REQUIRE(game.execute("look") == "A dry hall.\nExits: north\nItems: key");
+    REQUIRE(game.execute("inventory") == "You have nothing.");
+}
+
+TEST_CASE_METHOD(TestGame, "A missing item changes nothing", "[Game][testTake]")
+{
+    REQUIRE(game.execute("take key") == "There is no key here.");
+    REQUIRE(game.execute("drop key") == "You have no key.");
+    REQUIRE(game.execute("inventory") == "You have nothing.");
+}
+
+TEST_CASE_METHOD(TestGame, "Take and drop need an item", "[Game][testTake]")
+{
+    REQUIRE(game.execute("take") == "Take what?");
+    REQUIRE(game.execute("drop") == "Drop what?");
 }
 
 TEST_CASE_METHOD(TestGame, "Quit ends the game", "[Game][testQuit]")
