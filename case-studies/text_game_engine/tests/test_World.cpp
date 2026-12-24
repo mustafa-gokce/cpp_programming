@@ -66,6 +66,7 @@ TEST_CASE_METHOD(TestWorld, "A world text gives its rooms", "[World][testLoad]")
     REQUIRE(load("room hall\ntext A dry hall.\nexit north cellar\n\n"
                  "room cellar\ntext A cold cellar.\n"));
     REQUIRE(world.getRoomCount() == static_cast<std::size_t>(2));
+    REQUIRE(world.getStartName() == "hall");
 
     // the hall has what its lines say
     const Room::Room *hall = world.getRoomWithName("hall");
