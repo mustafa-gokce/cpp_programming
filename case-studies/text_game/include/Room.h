@@ -2,9 +2,16 @@
 #define TEXT_GAME_ROOM_H
 
 #include <map>
+#include <set>
 #include <string>
 
 namespace text_game::Room {
+
+/*
+ * Join the names of items with commas.
+ * Without items the text is empty.
+ */
+[[nodiscard]] std::string joinItems(const std::set<std::string> &items);
 
 // one place in the game
 class Room
@@ -40,10 +47,30 @@ public:
      */
     [[nodiscard]] std::string getDirections() const;
 
+    /*
+     * Put an item into the room.
+     * An empty word or an item that is already here is refused.
+     */
+    [[nodiscard]] bool addItem(const std::string &item);
+
+    /*
+     * Take an item out of the room.
+     * The result is false when the item is not here.
+     */
+    [[nodiscard]] bool removeItem(const std::string &item);
+
+    /*
+     * Get the names of all items in the room.
+     * They are sorted from A to Z.
+     */
+    [[nodiscard]] std::string getItemList() const;
+
 private:
     std::string text; // description
 
     std::map<std::string, std::string> exits; // direction, room
+
+    std::set<std::string> items; // things that lie here
 };
 
 } // namespace text_game::Room

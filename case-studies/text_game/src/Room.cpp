@@ -1,6 +1,23 @@
 #include "../include/Room.h"
 
+#include <algorithm>
+
 namespace text_game::Room {
+
+std::string joinItems(const std::set<std::string> &items)
+{
+    // a set visits its names in sorted order
+    std::string list;
+    std::for_each(items.begin(), items.end(), [&list](const std::string &item) {
+        // a comma only between two names
+        if (!list.empty()) {
+            list += ", ";
+        }
+        list += item;
+    });
+
+    return list;
+}
 
 bool Room::setText(const std::string &description)
 {
@@ -58,6 +75,28 @@ std::string Room::getDirections() const
     }
 
     return list;
+}
+
+bool Room::addItem(const std::string &item)
+{
+    // a name is needed, and a set holds it only once
+    if (item.empty() || this->items.count(item) != 0) {
+        return false;
+    }
+
+    this->items.insert(item);
+    return true;
+}
+
+bool Room::removeItem(const std::string &item)
+{
+    // erase says how many items it removed
+    return this->items.erase(item) != 0;
+}
+
+std::string Room::getItemList() const
+{
+    return joinItems(this->items);
 }
 
 } // namespace text_game::Room
