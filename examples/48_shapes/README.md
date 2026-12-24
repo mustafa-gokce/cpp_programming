@@ -5,6 +5,8 @@ function `getArea` of the object runs.
 
 `Shape` is abstract: `getArea` is pure virtual, so each object is a rectangle or a circle.
 
+The program keeps both in one `std::vector<std::unique_ptr<Shape>>`, prints each area and the total area.
+
 ```
 cmake -S . -B build
 cmake --build build
