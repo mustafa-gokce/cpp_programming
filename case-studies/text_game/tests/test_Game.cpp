@@ -15,7 +15,7 @@ public:
         : game()
     {
         std::istringstream input("room hall\ntext A dry hall.\nexit north cellar\n"
-                                 "room cellar\ntext A cold cellar.\n");
+                                 "room cellar\ntext A cold cellar.\nexit south hall\n");
         REQUIRE(game.load(input));
     }
 
@@ -33,6 +33,24 @@ TEST_CASE_METHOD(TestGame, "A wrong command is not understood", "[Game][testUnkn
     REQUIRE(game.execute("dance") == "I do not understand that.");
     REQUIRE(game.execute("") == "I do not understand that.");
     REQUIRE(game.execute("look north") == "I do not understand that.");
+}
+
+TEST_CASE_METHOD(TestGame, "Go leads to another room and back", "[Game][testGo]")
+{
+    REQUIRE(game.execute("go north") == "A cold cellar.\nExits: south");
+    REQUIRE(game.execute("go south") == "A dry hall.\nExits: north");
+}
+
+TEST_CASE_METHOD(TestGame, "Without an exit the player stays", "[Game][testGo]")
+{
+    REQUIRE(game.execute("go up") == "You cannot go up.");
+    REQUIRE(game.execute("look") == "A dry hall.\nExits: north");
+}
+
+TEST_CASE_METHOD(TestGame, "Go without a direction moves nobody", "[Game][testGo]")
+{
+    REQUIRE(game.execute("go") == "Go where?");
+    REQUIRE(game.execute("look") == "A dry hall.\nExits: north");
 }
 
 TEST_CASE_METHOD(TestGame, "Quit ends the game", "[Game][testQuit]")
