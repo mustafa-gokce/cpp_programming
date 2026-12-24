@@ -13,6 +13,7 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 # the engine of the game
 add_library(${PROJECT_NAME}_lib
     include/Command.h src/Command.cpp
+    include/Room.h src/Room.cpp
 )
 target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
@@ -23,6 +24,7 @@ enable_testing()
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
 add_executable(${PROJECT_NAME}_test
     tests/test_Command.cpp
+    tests/test_Room.cpp
 )
 target_link_libraries(${PROJECT_NAME}_test PRIVATE
     ${PROJECT_NAME}_lib
