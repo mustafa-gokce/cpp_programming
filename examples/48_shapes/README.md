@@ -1,9 +1,11 @@
-# Base and derived classes
+# Base classes and virtual functions
 
-A rectangle and a circle share the base class `Shape`. The program shows in which order constructors and destructors run.
+A rectangle and a circle share the base class `Shape`. One function prints the area of both through a reference to `Shape`, and the virtual
+function `getArea` of the object runs.
 
 ```
 cmake -S . -B build
 cmake --build build
 ./build/shapes
+cd build && ctest --output-on-failure
 ```
