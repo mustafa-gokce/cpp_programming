@@ -64,6 +64,10 @@ TEST_CASE_METHOD(TestFields, "Other texts give no number", "[Fields][testRefused
 
     // no text gives a number
     std::for_each(texts.cbegin(), texts.cend(), [](const std::string &text) {
+        // shows the text when the check fails
+        CAPTURE(text);
+
+        // the text is refused
         REQUIRE(fields::Fields::getNumber(text) == std::nullopt);
     });
 }
