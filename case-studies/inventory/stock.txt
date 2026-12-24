@@ -1,0 +1,3 @@
+nails;200;100
+screws;40;50
+wood glue;2;4
