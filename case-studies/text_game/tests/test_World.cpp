@@ -37,6 +37,7 @@ TEST_CASE_METHOD(TestWorld, "A world text gives its rooms", "[World][testLoad]")
     REQUIRE(load("room hall\ntext A dry hall.\nexit north cellar\n\n"
                  "room cellar\ntext A cold cellar.\n"));
     REQUIRE(world.getRoomCount() == static_cast<std::size_t>(2));
+    REQUIRE(world.getStartName() == "hall");
 
     const text_game::Room::Room *hall = world.getRoom("hall");
     REQUIRE_FALSE(hall == nullptr);
