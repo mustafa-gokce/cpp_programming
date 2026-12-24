@@ -1,6 +1,7 @@
 #include <cstddef>
 #include <map>
 #include <string>
+#include <vector>
 
 #include <catch2/catch_all.hpp>
 
@@ -42,4 +43,18 @@ TEST_CASE_METHOD(TestPhoneBook, "Square brackets add an unknown key", "[PhoneBoo
 {
     REQUIRE(numbers["Carl"].empty());
     REQUIRE(numbers.count("Carl") == static_cast<std::size_t>(1));
+}
+
+TEST_CASE_METHOD(TestPhoneBook, "All entries come sorted by name", "[PhoneBook][testOrder]")
+{
+    book.setNumber("Ben", "555-0142");
+    book.setNumber("Anna", "555-0101");
+    std::vector<std::string> names;
+
+    // the loop takes one entry after the other
+    for (const auto &[name, number] : book.getNumbers()) {
+        names.push_back(name);
+    }
+
+    REQUIRE(names == std::vector<std::string>{"Anna", "Ben"});
 }
