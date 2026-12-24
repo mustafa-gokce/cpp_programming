@@ -1,3 +1,5 @@
+#include <filesystem>
+#include <fstream>
 #include <sstream>
 
 #include <catch2/catch_all.hpp>
@@ -69,4 +71,41 @@ TEST_CASE_METHOD(TestStorage, "A name on two lines is wrong", "[Storage][testTwi
 {
     std::istringstream input("glue;1;0\nglue;5;0\n");
     REQUIRE(inventory::Storage::read(input, inventory) == 2);
+}
+
+TEST_CASE_METHOD(TestStorage, "A save replaces the old file", "[Storage][testSave]")
+{
+    std::ofstream("saved.txt") << "old;1;1\n";
+    REQUIRE(inventory.setItem("tape", 3, 0));
+    REQUIRE(inventory::Storage::save("saved.txt", inventory));
+
+    // the file holds the new line, the second file is gone
+    std::ifstream input("saved.txt");
+    std::string line;
+    std::getline(input, line);
+    REQUIRE(line == "tape;3;0");
+    REQUIRE_FALSE(std::filesystem::exists("saved.txt.new"));
+}
+
+TEST_CASE_METHOD(TestStorage, "A failed save keeps the old file", "[Storage][testKeep]")
+{
+    std::ofstream("kept.txt") << "old;1;1\n";
+
+    // a folder with this name, so no new file can be opened
+    std::filesystem::create_directory("kept.txt.new");
+    REQUIRE_FALSE(inventory::Storage::save("kept.txt", inventory));
+
+    // the old line is still there
+    std::ifstream input("kept.txt");
+    std::string line;
+    std::getline(input, line);
+    REQUIRE(line == "old;1;1");
+}
+
+TEST_CASE_METHOD(TestStorage, "A failed rename leaves no new file", "[Storage][testRename]")
+{
+    // a file cannot take the place of a folder
+    std::filesystem::create_directory("folder");
+    REQUIRE_FALSE(inventory::Storage::save("folder", inventory));
+    REQUIRE_FALSE(std::filesystem::exists("folder.new"));
 }
