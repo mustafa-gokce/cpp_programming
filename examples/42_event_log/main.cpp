@@ -4,9 +4,9 @@
 
 int main()
 {
-    // the file is made if it is not there
+    // app adds to the end of the file
     const std::string fileName = "events.txt";
-    std::ofstream file(fileName);
+    std::ofstream file(fileName, std::ios::app);
 
     // stop if the file is not open
     if (!file) {
