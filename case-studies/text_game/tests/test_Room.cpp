@@ -54,3 +54,26 @@ TEST_CASE_METHOD(TestRoom, "An empty word is refused", "[Room][testRefuse]")
     REQUIRE_FALSE(room.addExit("up", ""));
     REQUIRE(room.getDirections() == "east, north");
 }
+
+TEST_CASE_METHOD(TestRoom, "An item is added only once", "[Room][testItem]")
+{
+    REQUIRE(room.addItem("key"));
+    REQUIRE_FALSE(room.addItem("key"));
+    REQUIRE_FALSE(room.addItem(""));
+    REQUIRE(room.getItemList() == "key");
+}
+
+TEST_CASE_METHOD(TestRoom, "A removed item is gone", "[Room][testItem]")
+{
+    REQUIRE(room.addItem("key"));
+    REQUIRE(room.removeItem("key"));
+    REQUIRE_FALSE(room.removeItem("key"));
+    REQUIRE(room.getItemList().empty());
+}
+
+TEST_CASE_METHOD(TestRoom, "Items are listed from A to Z", "[Room][testList]")
+{
+    REQUIRE(room.addItem("map"));
+    REQUIRE(room.addItem("key"));
+    REQUIRE(room.getItemList() == "key, map");
+}
