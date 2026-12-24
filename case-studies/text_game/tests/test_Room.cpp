@@ -48,6 +48,21 @@ TEST_CASE_METHOD(TestRoom, "A second exit is refused", "[Room][testRefuse]")
     REQUIRE(room.getNextRoomName("north") == "cellar");
 }
 
+TEST_CASE_METHOD(TestRoom, "A lock keeps its first key", "[Room][testLock]")
+{
+    REQUIRE(room.addLock("north", "key"));
+    REQUIRE_FALSE(room.addLock("north", "coin"));
+    REQUIRE(room.getKeyName("north") == "key");
+    REQUIRE(room.getKeyName("east").empty());
+}
+
+TEST_CASE_METHOD(TestRoom, "A lock needs an exit and an item", "[Room][testLock]")
+{
+    REQUIRE_FALSE(room.addLock("west", "key"));
+    REQUIRE_FALSE(room.addLock("north", ""));
+    REQUIRE(room.getKeyName("north").empty());
+}
+
 TEST_CASE_METHOD(TestRoom, "An empty word is refused", "[Room][testRefuse]")
 {
     REQUIRE_FALSE(room.addExit("", "attic"));
