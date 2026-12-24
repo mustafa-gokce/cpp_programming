@@ -37,4 +37,18 @@ int main()
     }
 
     std::cout << "the owner is gone\n";
+
+    // two owners share one object
+    {
+        const std::shared_ptr<lifetime::Trace::Trace> first_owner
+            = std::make_shared<lifetime::Trace::Trace>("shared");
+
+        // a copy is one more owner
+        {
+            const std::shared_ptr<lifetime::Trace::Trace> second_owner = first_owner;
+            std::cout << "owners: " << first_owner.use_count() << '\n';
+        }
+
+        std::cout << "owners: " << first_owner.use_count() << '\n';
+    }
 }
