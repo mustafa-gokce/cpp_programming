@@ -30,7 +30,7 @@ std::optional<int> getNumber(const std::string &text)
     // read from the text as from the keyboard
     std::istringstream input(text);
 
-    // fails without digits and for a number too large
+    // text must start with a number, a too large one is refused too
     int number = 0;
     if (!(input >> number)) {
         return std::nullopt;
