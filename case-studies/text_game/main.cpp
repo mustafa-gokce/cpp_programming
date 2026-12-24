@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 
-#include "include/World.h"
+#include "include/Game.h"
 
 int main(int argc, char *argv[])
 {
@@ -20,20 +20,28 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    // stop at a wrong line or room
-    text_game::World::World world;
-    if (!world.load(input)) {
+    // a broken world is not played
+    text_game::Game::Game game;
+    if (!game.load(input)) {
+        const std::string missingName = game.getMissingRoomName();
+        if (!missingName.empty()) {
+            std::cerr << "Exit to a missing room: " << missingName << '\n';
+            return 1;
+        }
         std::cerr << "Wrong world file: " << path << '\n';
         return 1;
     }
 
-    // every exit must lead to a room
-    const std::string missingName = world.getMissingRoomName();
-    if (!missingName.empty()) {
-        std::cerr << "Exit to a missing room: " << missingName << '\n';
-        return 1;
-    }
+    // one command on each line, until quit
+    std::string line;
+    while (!game.getFinished()) {
+        std::cout << "> ";
 
-    // the world is ready for the game
-    std::cout << "Rooms: " << world.getRoomCount() << '\n';
+        // the input can also end without quit
+        if (!std::getline(std::cin, line)) {
+            std::cout << '\n';
+            break;
+        }
+        std::cout << game.execute(line) << '\n';
+    }
 }
