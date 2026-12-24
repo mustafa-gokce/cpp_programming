@@ -1,3 +1,6 @@
+#include <memory>
+#include <vector>
+
 #include <catch2/catch_all.hpp>
 
 #include "../include/Circle.h"
@@ -47,4 +50,14 @@ TEST_CASE_METHOD(TestGenericShape,
 
     // pi has many digits, so a small distance is allowed
     REQUIRE(shape.getArea() == Catch::Approx(12.566).margin(0.001));
+}
+
+TEST_CASE_METHOD(TestGenericShape,
+                 "The total area adds up the list",
+                 "[GenericShape][testTotalArea]")
+{
+    std::vector<std::unique_ptr<shapes::GenericShape::GenericShape>> allShapes;
+    allShapes.push_back(std::make_unique<shapes::Rectangle::Rectangle>(3.0, 4.0));
+    allShapes.push_back(std::make_unique<shapes::Rectangle::Rectangle>(2.5, 3.0));
+    REQUIRE(shapes::GenericShape::getTotalArea(allShapes) == Catch::Approx(19.5));
 }
