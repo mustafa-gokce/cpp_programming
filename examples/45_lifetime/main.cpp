@@ -1,5 +1,7 @@
 #include <iostream>
 #include <memory>
+#include <utility>
+#include <vector>
 
 #include "include/Trace.h"
 
@@ -18,9 +20,20 @@ int main()
 
     // the object ends with its owner
     {
-        const std::unique_ptr<lifetime::Trace::Trace> owner
+        std::unique_ptr<lifetime::Trace::Trace> first_owner
             = std::make_unique<lifetime::Trace::Trace>("owned");
         std::cout << "the owner lives\n";
+
+        // the vector takes over as owner
+        std::vector<std::unique_ptr<lifetime::Trace::Trace>> traces;
+        traces.push_back(std::move(first_owner));
+
+        if (first_owner == nullptr) {
+            std::cout << "the old owner is empty\n";
+        }
+
+        // a new object needs no std::move
+        traces.push_back(std::make_unique<lifetime::Trace::Trace>("second"));
     }
 
     std::cout << "the owner is gone\n";
