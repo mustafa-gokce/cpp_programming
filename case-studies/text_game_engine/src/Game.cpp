@@ -55,7 +55,7 @@ bool Game::load(std::istream &input)
         return false;
     }
 
-    // every exit must lead to a room
+    // every exit and the goal must have a room
     this->missingName = this->world.getMissingRoomName();
     if (!this->missingName.empty()) {
         return false;
@@ -172,6 +172,11 @@ std::string Game::go(const std::string &direction)
 
     // move to the new room
     this->roomName = nextName;
+
+    // the goal room adds one sentence
+    if (this->roomName == this->world.getGoalName()) {
+        return this->getRoomDescription() + "\nYou have reached the goal.";
+    }
 
     // expose the description of the new room
     return this->getRoomDescription();

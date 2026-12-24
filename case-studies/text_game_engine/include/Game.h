@@ -30,7 +30,7 @@ public:
 public:
     /*
      * Read the world and put the player into its first room.
-     * A wrong file or an exit to a missing room gives false.
+     * A wrong file or a missing room gives false.
      * Call it once.
      */
     [[nodiscard]] bool load(std::istream &input);
@@ -62,6 +62,7 @@ private:
      * Walk through the exit in a direction.
      * The player moves only when the room has that exit.
      * A locked exit also needs its key in the inventory.
+     * In the goal room the answer says so.
      */
     [[nodiscard]] std::string go(const std::string &direction);
 
