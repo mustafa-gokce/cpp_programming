@@ -1,7 +1,7 @@
-# Base and derived classes
+# Base classes and virtual functions
 
-A rectangle and a circle share the base class `GenericShape`. The program shows in which order
-constructors and destructors run.
+A rectangle and a circle share the base class `GenericShape`. One function prints the area of
+both through a reference to it, because `getArea` is virtual.
 
 ## Build
 
@@ -11,8 +11,10 @@ constructors and destructors run.
 ## Run
 
     ./build/shapes
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\shapes.exe`.
+On Windows the program is `build\shapes.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
