@@ -1,0 +1,47 @@
+#include <cstddef>
+#include <string>
+#include <vector>
+
+#include <catch2/catch_all.hpp>
+
+#include "../include/Fields.h"
+
+// one line with three fields
+class TestFields
+{
+public:
+    TestFields()
+        : screws{"screws", "120", "50"}
+    {}
+
+public:
+    std::vector<std::string> screws; // fields of a whole line
+};
+
+TEST_CASE_METHOD(TestFields, "A line is split at each separator", "[Fields][testSplit]")
+{
+    REQUIRE(fields::Fields::getFields("screws;120;50", ';') == screws);
+}
+
+TEST_CASE_METHOD(TestFields, "An empty line has no fields", "[Fields][testEmpty]")
+{
+    REQUIRE(fields::Fields::getFields("", ';').empty());
+}
+
+TEST_CASE_METHOD(TestFields, "A missing part is an empty field", "[Fields][testMissing]")
+{
+    // nothing in the middle, then nothing at the end
+    const std::vector<std::string> middle{"screws", "", "50"};
+    const std::vector<std::string> end{"screws", "120", ""};
+
+    REQUIRE(fields::Fields::getFields("screws;;50", ';') == middle);
+    REQUIRE(fields::Fields::getFields("screws;120;", ';') == end);
+}
+
+TEST_CASE_METHOD(TestFields, "A separator too many adds a field", "[Fields][testTooMany]")
+{
+    // the caller sees four fields and can refuse the line
+    const std::size_t count = fields::Fields::getFields("screws;120;50;", ';').size();
+
+    REQUIRE(count == static_cast<std::size_t>(4));
+}
