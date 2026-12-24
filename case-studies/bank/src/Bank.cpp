@@ -1,5 +1,7 @@
 #include "../include/Bank.h"
 
+#include <algorithm>
+
 namespace bank::Bank {
 
 Bank::Bank()
@@ -18,27 +20,27 @@ int Bank::openAccount(const std::string &owner)
 
 Account::ResultType Bank::deposit(const int number, const int64_t cents)
 {
-    // with & it is the account in the list, not a copy
-    for (Account::Account &account : this->accounts) {
-        if (account.getNumber() == number) {
-            if (!account.deposit(cents)) {
-                return Account::ResultType::WRONG_AMOUNT;
-            }
-            return Account::ResultType::DONE;
-        }
+    // end() means that there is no such account
+    const std::vector<Account::Account>::iterator found = this->getPositionWithNumber(number);
+    if (found == this->accounts.end()) {
+        return Account::ResultType::UNKNOWN_ACCOUNT;
     }
-    return Account::ResultType::UNKNOWN_ACCOUNT;
+
+    // found leads to the account in the list, not to a copy
+    if (!found->deposit(cents)) {
+        return Account::ResultType::WRONG_AMOUNT;
+    }
+    return Account::ResultType::DONE;
 }
 
 Account::ResultType Bank::withdraw(const int number, const int64_t cents)
 {
     // the account itself again
-    for (Account::Account &account : this->accounts) {
-        if (account.getNumber() == number) {
-            return account.withdraw(cents);
-        }
+    const std::vector<Account::Account>::iterator found = this->getPositionWithNumber(number);
+    if (found == this->accounts.end()) {
+        return Account::ResultType::UNKNOWN_ACCOUNT;
     }
-    return Account::ResultType::UNKNOWN_ACCOUNT;
+    return found->withdraw(cents);
 }
 
 Account::ResultType Bank::transfer(const int sender, const int receiver, const int64_t cents)
@@ -63,13 +65,28 @@ Account::ResultType Bank::transfer(const int sender, const int receiver, const i
 
 std::optional<Account::Account> Bank::getAccountWithNumber(const int number) const
 {
-    // only read, the caller gets a copy
-    for (const Account::Account &account : this->accounts) {
-        if (account.getNumber() == number) {
-            return account;
-        }
+    // in a const function the position only reads
+    const auto hasNumber = [number](const Account::Account &account) {
+        return account.getNumber() == number;
+    };
+    const std::vector<Account::Account>::const_iterator found = std::find_if(this->accounts.begin(),
+                                                                             this->accounts.end(),
+                                                                             hasNumber);
+
+    // the caller gets a copy of the account
+    if (found == this->accounts.end()) {
+        return std::nullopt;
     }
-    return std::nullopt;
+    return *found;
+}
+
+std::vector<Account::Account>::iterator Bank::getPositionWithNumber(const int number)
+{
+    // find_if stops at the first account with this number
+    const auto hasNumber = [number](const Account::Account &account) {
+        return account.getNumber() == number;
+    };
+    return std::find_if(this->accounts.begin(), this->accounts.end(), hasNumber);
 }
 
 } // namespace bank::Bank
