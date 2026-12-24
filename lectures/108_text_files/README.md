@@ -1,7 +1,6 @@
 # Text files
 
-The program adds three events to the end of the file `events.txt`. It prints nothing itself, so
-the second command shows the file.
+The program reads the events in the file `events.txt` and prints each line with its number.
 
 ## Build
 
@@ -10,15 +9,14 @@ the second command shows the file.
 
 ## Run
 
+Write some lines into `events.txt` with an editor first, beside this file.
+
     ./build/event_log
-    cat events.txt
 
 On Windows the program is `build\event_log.exe`.
 
 ## Output
 
-    $ ./build/event_log
-    $ cat events.txt
-    server started
-    user maria logged in
-    backup finished
+    1: server started
+    2: user maria logged in
+    3: backup finished
