@@ -27,6 +27,7 @@ enum class KeywordType : uint8_t {
     LOCK = 5,     // lock of an exit with its key
     GUARD = 6,    // guard with the item that he wants
     MERCHANT = 7, // merchant in the room
+    GOAL = 8,     // room that the player has to reach
 };
 
 /*
@@ -55,12 +56,13 @@ public:
 public:
     /*
      * Read the rooms from a file or from a text in memory.
-     * A line starts with room, text, exit, item, lock, guard or merchant.
+     * A line starts with room, text, exit, item, lock, guard, merchant or goal.
      * The first room of the file is the start.
      * An item can stand only once in the file.
      * A lock stands below its exit, and its key is an item of the file.
      * A room has at most one character.
      * A guard looks for an item of the file.
+     * A world has at most one goal, a single room name.
      * A wrong line, a room without text or no room at all gives false.
      */
     [[nodiscard]] bool load(std::istream &input);
@@ -88,13 +90,19 @@ public:
     [[nodiscard]] std::string getStartName() const;
 
     /*
+     * Get the name of the goal room.
+     * Without a goal the text is empty.
+     */
+    [[nodiscard]] std::string getGoalName() const;
+
+    /*
      * Get the number of rooms.
      */
     [[nodiscard]] std::size_t getRoomCount() const;
 
     /*
-     * Get the first room name that an exit needs and the file does not have.
-     * The text is empty when every exit leads to a room.
+     * Get the first room name that an exit or the goal needs and the file does not have.
+     * The text is empty when no room is missing.
      * Call it after a successful load.
      */
     [[nodiscard]] std::string getMissingRoomName() const;
@@ -119,6 +127,11 @@ private:
      * It becomes the present room.
      */
     [[nodiscard]] bool readRoom(std::istream &words, std::string &roomName);
+
+    /*
+     * Read the name of the goal room.
+     */
+    [[nodiscard]] bool readGoal(std::istream &words);
 
     /*
      * Read the description of the present room.
@@ -153,7 +166,8 @@ private:
 private:
     std::map<std::string, Room::Room> rooms; // rooms by their name
     std::string startName;                   // name of the first room of the file
-    std::vector<std::string> targets;        // names of the rooms that exits lead to
+    std::string goalName;                    // name of the room to reach, can be empty
+    std::vector<std::string> targets;        // names of the rooms that exits and the goal need
     std::set<std::string> itemNames;         // names of all items of the file
     std::set<std::string> keyNames;          // names of the items that locks and guards need
     std::map<std::string, std::unique_ptr<GenericCharacter::GenericCharacter>>

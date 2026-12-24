@@ -44,12 +44,16 @@ KeywordType toKeywordType(const std::string &keywordType)
     if (keywordType == "merchant") {
         return KeywordType::MERCHANT;
     }
+    if (keywordType == "goal") {
+        return KeywordType::GOAL;
+    }
     return KeywordType::UNKNOWN;
 }
 
 World::World()
     : rooms()
     , startName()
+    , goalName()
     , targets()
     , itemNames()
     , keyNames()
@@ -129,6 +133,12 @@ std::string World::getStartName() const
     return this->startName;
 }
 
+std::string World::getGoalName() const
+{
+    // expose the name of the goal
+    return this->goalName;
+}
+
 std::size_t World::getRoomCount() const
 {
     // expose the number of rooms
@@ -168,6 +178,11 @@ bool World::readLine(const std::string &line, std::string &roomName)
     const KeywordType keywordType = toKeywordType(keyword);
     if (keywordType == KeywordType::ROOM) {
         return this->readRoom(words, roomName);
+    }
+
+    // the goal can stand anywhere
+    if (keywordType == KeywordType::GOAL) {
+        return this->readGoal(words);
     }
 
     // a room must stand above the other lines
@@ -226,6 +241,23 @@ bool World::readRoom(std::istream &words, std::string &roomName)
     roomName = name;
 
     // the room waits for its text
+    return true;
+}
+
+bool World::readGoal(std::istream &words)
+{
+    // the goal must be one word, and only once in the file
+    std::string target;
+    words >> target;
+    if (target.empty() || !isAtEnd(words) || !this->goalName.empty()) {
+        return false;
+    }
+
+    // the room is checked after loading, like the target of an exit
+    this->goalName = target;
+    this->targets.push_back(target);
+
+    // the world has its goal
     return true;
 }
 
