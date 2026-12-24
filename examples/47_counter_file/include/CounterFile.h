@@ -16,7 +16,8 @@ public:
     explicit CounterFile(const std::string &path);
 
     /*
-     * The compiler ends the members, so the file is closed.
+     * The destructor ends the members, so the file is closed.
+     * The compiler writes it.
      */
     ~CounterFile() = default;
 
