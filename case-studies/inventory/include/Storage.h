@@ -35,6 +35,12 @@ void write(std::ostream &output, const Inventory::Inventory &inventory);
  */
 [[nodiscard]] std::optional<int> read(std::istream &input, Inventory::Inventory &inventory);
 
+/*
+ * Write all items into a new file, then rename it to the path.
+ * When that did not work, the file at the path stays as it was.
+ */
+[[nodiscard]] bool save(const std::string &path, const Inventory::Inventory &inventory);
+
 } // namespace inventory::Storage
 
 #endif // INVENTORY_STORAGE_H
