@@ -52,6 +52,8 @@ TEST_CASE_METHOD(TestWorld, "A keyword gives its type", "[World][testType]")
     REQUIRE(World::toKeywordType("exit") == World::KeywordType::EXIT);
     REQUIRE(World::toKeywordType("item") == World::KeywordType::ITEM);
     REQUIRE(World::toKeywordType("lock") == World::KeywordType::LOCK);
+    REQUIRE(World::toKeywordType("guard") == World::KeywordType::GUARD);
+    REQUIRE(World::toKeywordType("merchant") == World::KeywordType::MERCHANT);
 }
 
 TEST_CASE_METHOD(TestWorld, "Any other text gives UNKNOWN", "[World][testType]")
@@ -119,6 +121,27 @@ TEST_CASE_METHOD(TestWorld, "A lock names its key", "[World][testLock]")
     REQUIRE(hall->getKeyNameWithDirection("north") == "key");
 }
 
+TEST_CASE_METHOD(TestWorld, "A line creates its character", "[World][testCharacter]")
+{
+    // a guard, a merchant and an empty room
+    REQUIRE(load("room hall\ntext A.\nguard lamp\nitem lamp\n"
+                 "room cellar\ntext B.\nmerchant\n"
+                 "room attic\ntext C.\n"));
+
+    // the guard stands in the hall
+    const GenericCharacter::GenericCharacter *guard = world.getCharacterWithRoomName("hall");
+    REQUIRE_FALSE(guard == nullptr);
+    REQUIRE(guard->getName() == "Guard");
+
+    // the merchant stands in the cellar
+    const GenericCharacter::GenericCharacter *merchant = world.getCharacterWithRoomName("cellar");
+    REQUIRE_FALSE(merchant == nullptr);
+    REQUIRE(merchant->getName() == "Merchant");
+
+    // nobody stands in the attic
+    REQUIRE(world.getCharacterWithRoomName("attic") == nullptr);
+}
+
 TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
 {
     // each text has one mistake
@@ -141,7 +164,14 @@ TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
         "room hall\ntext A.\nexit up hall\nlock up key\n", // no such item
         "room hall\ntext A.\nexit up hall\nlock up\n",     // no key
         "room hall\ntext A.\nitem key\nexit up hall\n"
-        "lock up key now\n", // three words
+        "lock up key now\n",                               // three words
+        "room hall\ntext A.\nguard\n",                     // no item
+        "room hall\ntext A.\nguard lamp\n",                // no such item
+        "room hall\ntext A.\nitem a\nguard a b\n",         // two words
+        "room hall\ntext A.\nmerchant Bo\n",               // a word
+        "room hall\ntext A.\nmerchant\nmerchant\n",        // two
+        "guard lamp\nroom hall\ntext A.\nitem lamp\n",     // no room above
+        "room hall\ntext A.\nitem a\nmerchant\nguard a\n", // two characters
     };
 
     // a new world for each of them
