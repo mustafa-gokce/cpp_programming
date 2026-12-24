@@ -54,6 +54,7 @@ TEST_CASE_METHOD(TestWorld, "A keyword gives its type", "[World][testType]")
     REQUIRE(World::toKeywordType("lock") == World::KeywordType::LOCK);
     REQUIRE(World::toKeywordType("guard") == World::KeywordType::GUARD);
     REQUIRE(World::toKeywordType("merchant") == World::KeywordType::MERCHANT);
+    REQUIRE(World::toKeywordType("goal") == World::KeywordType::GOAL);
 }
 
 TEST_CASE_METHOD(TestWorld, "Any other text gives UNKNOWN", "[World][testType]")
@@ -142,6 +143,13 @@ TEST_CASE_METHOD(TestWorld, "A line creates its character", "[World][testCharact
     REQUIRE(world.getCharacterWithRoomName("attic") == nullptr);
 }
 
+TEST_CASE_METHOD(TestWorld, "A goal without a room is named", "[World][testGoal]")
+{
+    REQUIRE(load("goal attic\nroom hall\ntext A.\n"));
+    REQUIRE(world.getGoalName() == "attic");
+    REQUIRE(world.getMissingRoomName() == "attic");
+}
+
 TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
 {
     // each text has one mistake
@@ -172,6 +180,9 @@ TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
         "room hall\ntext A.\nmerchant\nmerchant\n",        // two
         "guard lamp\nroom hall\ntext A.\nitem lamp\n",     // no room above
         "room hall\ntext A.\nitem a\nmerchant\nguard a\n", // two characters
+        "goal\nroom hall\ntext A.\n",                      // no name
+        "goal a b\nroom a\ntext A.\n",                     // two words
+        "goal a\ngoal a\nroom a\ntext A.\n",               // goal twice
     };
 
     // a new world for each of them
