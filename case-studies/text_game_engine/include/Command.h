@@ -16,8 +16,14 @@ enum class CommandType : uint8_t {
     TAKE = 3,      // pick up an item
     DROP = 4,      // put an item down
     INVENTORY = 5, // list the items of the player
-    QUIT = 6,      // end the game
+    HELP = 6,      // name the commands
+    QUIT = 7,      // end the game
 };
+
+/*
+ * Command type to string.
+ */
+std::string fromCommandType(CommandType commandType);
 
 /*
  * String to command type.

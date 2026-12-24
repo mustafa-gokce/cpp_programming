@@ -4,6 +4,37 @@
 
 namespace text_game::Command {
 
+std::string fromCommandType(const CommandType commandType)
+{
+    switch (commandType) {
+    case CommandType::LOOK: {
+        return "look";
+    }
+    case CommandType::GO: {
+        return "go";
+    }
+    case CommandType::TAKE: {
+        return "take";
+    }
+    case CommandType::DROP: {
+        return "drop";
+    }
+    case CommandType::INVENTORY: {
+        return "inventory";
+    }
+    case CommandType::HELP: {
+        return "help";
+    }
+    case CommandType::QUIT: {
+        return "quit";
+    }
+    case CommandType::UNKNOWN:
+    default: {
+        return "unknown";
+    }
+    }
+}
+
 CommandType toCommandType(const std::string &commandType)
 {
     if (commandType == "look") {
@@ -20,6 +51,9 @@ CommandType toCommandType(const std::string &commandType)
     }
     if (commandType == "inventory") {
         return CommandType::INVENTORY;
+    }
+    if (commandType == "help") {
+        return CommandType::HELP;
     }
     if (commandType == "quit") {
         return CommandType::QUIT;
