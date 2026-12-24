@@ -1,5 +1,7 @@
 #include "../include/Inventory.h"
 
+#include <algorithm>
+
 #include "../include/Settings.h"
 
 namespace inventory::Inventory {
@@ -66,6 +68,70 @@ std::optional<Item> Inventory::getItemWithName(const std::string &name) const
 
     // the caller gets a copy of the item
     return iterator->second;
+}
+
+bool Inventory::setItem(const std::string &name, const int quantity, const int minimum)
+{
+    // name must not be empty
+    if (name.empty()) {
+        return false;
+    }
+
+    // quantity must be within the limits
+    if (quantity < 0 || quantity > Settings::MAXIMUM_QUANTITY) {
+        return false;
+    }
+
+    // minimum must be within the limits
+    if (minimum < 0 || minimum > Settings::MAXIMUM_QUANTITY) {
+        return false;
+    }
+
+    // a known item is replaced
+    this->items[name] = Item{quantity, minimum};
+
+    // the item has its new numbers
+    return true;
+}
+
+const std::map<std::string, Item> &Inventory::getItems() const
+{
+    // expose the items
+    return this->items;
+}
+
+std::vector<std::string> Inventory::getLowNames() const
+{
+    // collect the names below their minimum
+    std::vector<std::string> names;
+    for (const auto &[name, item] : this->items) {
+        if (item.quantity < item.minimum) {
+            names.push_back(name);
+        }
+    }
+
+    // [this] lets the lambda call getGapWithName
+    const auto isBefore = [this](const std::string &first, const std::string &second) {
+        const int firstGap = this->getGapWithName(first);
+        const int secondGap = this->getGapWithName(second);
+        if (firstGap == secondGap) {
+            return first < second;
+        }
+        return firstGap > secondGap;
+    };
+
+    // std::sort asks isBefore which of two comes first
+    std::sort(names.begin(), names.end(), isBefore);
+
+    // expose the names, the largest gap first
+    return names;
+}
+
+int Inventory::getGapWithName(const std::string &name) const
+{
+    // at reads and never adds a name
+    const Item &item = this->items.at(name);
+    return item.minimum - item.quantity;
 }
 
 } // namespace inventory::Inventory
