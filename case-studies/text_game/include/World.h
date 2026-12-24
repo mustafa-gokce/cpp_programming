@@ -20,12 +20,13 @@ class World
 public:
     /*
      * Read the rooms from a file or from a text in memory.
-     * A line starts with room, text, exit, item, lock, guard or merchant.
+     * A line starts with room, text, exit, item, lock, guard, merchant or goal.
      * The first room of the file is the start.
      * An item can stand only once in the file.
      * A lock stands below its exit, and its key is an item of the file.
      * A room has at most one character.
      * A guard looks for an item of the file.
+     * A world has at most one goal, a single room name.
      * A wrong line, a room without text or no room at all gives false.
      */
     [[nodiscard]] bool load(std::istream &input);
@@ -52,13 +53,19 @@ public:
     [[nodiscard]] std::string getStartName() const;
 
     /*
+     * Get the name of the goal room.
+     * Without a goal the text is empty.
+     */
+    [[nodiscard]] std::string getGoalName() const;
+
+    /*
      * Get the number of rooms.
      */
     [[nodiscard]] std::size_t getRoomCount() const;
 
     /*
-     * Get the first name of an exit that has no room.
-     * The text is empty when every exit leads to a room.
+     * Get the first name of an exit or a goal that has no room.
+     * The text is empty when no room is missing.
      * Call it after a successful load.
      */
     [[nodiscard]] std::string getMissingRoomName() const;
@@ -74,8 +81,9 @@ private:
     std::map<std::string, Room::Room> rooms; // name, room
 
     std::string startName; // first room of the file
+    std::string goalName;  // room to reach, can be empty
 
-    std::vector<std::string> targets; // rooms that exits name
+    std::vector<std::string> targets; // rooms named by exits and goal
 
     std::set<std::string> itemNames; // every item of the file
 

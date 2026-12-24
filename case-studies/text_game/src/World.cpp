@@ -78,6 +78,11 @@ std::string World::getStartName() const
     return this->startName;
 }
 
+std::string World::getGoalName() const
+{
+    return this->goalName;
+}
+
 std::size_t World::getRoomCount() const
 {
     return this->rooms.size();
@@ -124,6 +129,21 @@ bool World::readLine(const std::string &line, std::string &roomName)
         }
         this->rooms[name] = Room::Room();
         roomName = name;
+        return true;
+    }
+
+    // the goal can stand anywhere, but only once
+    if (keyword == "goal") {
+        std::string target;
+        std::string extra;
+        words >> target >> extra;
+        if (target.empty() || !extra.empty() || !this->goalName.empty()) {
+            return false;
+        }
+
+        // checked after loading, like the target of an exit
+        this->goalName = target;
+        this->targets.push_back(target);
         return true;
     }
 
