@@ -1,7 +1,7 @@
 # Text game engine
 
-An engine for games that are played by typing commands such as `go north`. The file of a world
-puts a guard or a merchant into a room, and `talk` asks them.
+An engine for games that are played by typing commands such as `go north`. All of a game comes
+from a file, the second one is `data/tower.txt`.
 
 ## Build
 
@@ -18,11 +18,11 @@ In PowerShell type `cd build` and `ctest --output-on-failure` on two lines.
 
 ## Output
 
-    > talk
-    Guard: I am looking for the lamp.
-    > take lamp
-    You take the lamp.
-    > talk
-    Guard: Good, you have the lamp.
+    > take key
+    You take the key.
+    > go north
+    A cold cellar.
+    Exits: south
+    You have reached the goal.
     > quit
     Goodbye.
