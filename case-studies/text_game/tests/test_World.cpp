@@ -64,6 +64,15 @@ TEST_CASE_METHOD(TestWorld, "An exit without a room is named", "[World][testMiss
     REQUIRE(world.getMissingRoomName() == "attic");
 }
 
+TEST_CASE_METHOD(TestWorld, "An item lies in the room above it", "[World][testItem]")
+{
+    REQUIRE(load("room hall\ntext A.\nitem key\n"));
+
+    const text_game::Room::Room *hall = world.getRoom("hall");
+    REQUIRE_FALSE(hall == nullptr);
+    REQUIRE(hall->getItemList() == "key");
+}
+
 TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
 {
     // each text has one mistake
@@ -78,6 +87,10 @@ TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
         "room hall\ntext A.\nexit north\n",            // no target
         "room hall\ntext A.\nexit north old cellar\n", // two words
         "room hall\ntext A.\ndoor north cellar\n",     // unknown
+        "room hall\ntext A.\nitem\n",                  // no item
+        "room hall\ntext A.\nitem old key\n",          // two words
+        "room a\ntext A.\nitem key\n"
+        "room b\ntext B.\nitem key\n", // item twice
     };
 
     // a new world for each of them
