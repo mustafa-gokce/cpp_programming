@@ -24,3 +24,16 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     ${PROJECT_NAME}_lib
     course_settings
 )
+
+# tests, run by ctest
+enable_testing()
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
+add_executable(${PROJECT_NAME}_test
+    tests/test_EventLog.cpp
+)
+target_link_libraries(${PROJECT_NAME}_test PRIVATE
+    ${PROJECT_NAME}_lib
+    Catch2::Catch2WithMain
+    course_settings
+)
+add_test(NAME ${PROJECT_NAME}_test COMMAND ${PROJECT_NAME}_test)
