@@ -10,10 +10,13 @@ namespace text_game::Command {
  * What the player wants to do.
  */
 enum class CommandType : uint8_t {
-    UNKNOWN = 0, // not understood
-    LOOK = 1,    // describe the room
-    GO = 2,      // walk in a direction
-    QUIT = 3,    // end the game
+    UNKNOWN = 0,   // not understood
+    LOOK = 1,      // describe the room
+    GO = 2,        // walk in a direction
+    TAKE = 3,      // pick up an item
+    DROP = 4,      // put an item down
+    INVENTORY = 5, // list the items of the player
+    QUIT = 6,      // end the game
 };
 
 /*

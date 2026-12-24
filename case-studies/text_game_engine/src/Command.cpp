@@ -12,6 +12,15 @@ CommandType toCommandType(const std::string &commandType)
     if (commandType == "go") {
         return CommandType::GO;
     }
+    if (commandType == "take") {
+        return CommandType::TAKE;
+    }
+    if (commandType == "drop") {
+        return CommandType::DROP;
+    }
+    if (commandType == "inventory") {
+        return CommandType::INVENTORY;
+    }
     if (commandType == "quit") {
         return CommandType::QUIT;
     }
