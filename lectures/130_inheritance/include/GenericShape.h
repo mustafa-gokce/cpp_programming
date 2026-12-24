@@ -1,7 +1,9 @@
 #ifndef SHAPES_GENERIC_SHAPE_H
 #define SHAPES_GENERIC_SHAPE_H
 
+#include <memory>
 #include <string>
+#include <vector>
 
 namespace shapes::GenericShape {
 
@@ -37,6 +39,11 @@ public:
 private:
     const std::string name; // kind of shape
 };
+
+/*
+ * Get the sum of the areas of all shapes.
+ */
+[[nodiscard]] double getTotalArea(const std::vector<std::unique_ptr<GenericShape>> &allShapes);
 
 } // namespace shapes::GenericShape
 
