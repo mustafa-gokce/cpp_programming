@@ -21,6 +21,11 @@ bool Account::deposit(const int64_t cents)
 
 ResultType Account::withdraw(const int64_t cents)
 {
+    // a negative amount would add money
+    if (cents <= 0) {
+        return ResultType::WRONG_AMOUNT;
+    }
+
     // never more than the balance
     if (cents > this->balance) {
         return ResultType::NOT_ENOUGH_MONEY;

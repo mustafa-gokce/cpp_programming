@@ -37,6 +37,7 @@ public:
 
     /*
      * Take out an amount in whole cents.
+     * It must be larger than zero.
      * More than the balance is refused.
      */
     [[nodiscard]] ResultType withdraw(const int64_t cents);
