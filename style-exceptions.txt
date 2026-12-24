@@ -31,3 +31,4 @@ case-studies/bank/include/Terminal.h C-407 final comes in lecture 132
 lectures/099_maps/include/PhoneBook.h C-407 final comes in lecture 132
 lectures/101_sets T-114 the code stands only in main
 lectures/103_lambda_functions/include/Invoice.h C-407,C-411 final comes in lecture 132, and invoices are sorted later, a const member cannot be assigned
+lectures/108_text_files T-114 the tests come in lecture 110
