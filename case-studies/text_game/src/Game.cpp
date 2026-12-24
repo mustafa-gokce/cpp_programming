@@ -37,6 +37,11 @@ std::string Game::execute(const std::string &line)
         return this->look();
     }
 
+    // the second word of go is the direction
+    if (command.type == Command::CommandType::GO) {
+        return this->go(command.word);
+    }
+
     // quit takes no second word
     if (command.type == Command::CommandType::QUIT && command.word.empty()) {
         this->finished = true;
@@ -69,6 +74,30 @@ std::string Game::look() const
     const std::string exits = directions.empty() ? "none" : directions;
 
     return room->getText() + "\nExits: " + exits;
+}
+
+std::string Game::go(const std::string &direction)
+{
+    // go alone names no direction
+    if (direction.empty()) {
+        return "Go where?";
+    }
+
+    // without a loaded world there is no room
+    const Room::Room *room = this->world.getRoom(this->roomName);
+    if (room == nullptr) {
+        return "You are nowhere.";
+    }
+
+    // without this exit the player stays
+    const std::string nextName = room->getNextRoomName(direction);
+    if (nextName.empty()) {
+        return "You cannot go " + direction + ".";
+    }
+
+    // move and describe the new room
+    this->roomName = nextName;
+    return this->look();
 }
 
 } // namespace text_game::Game

@@ -48,6 +48,12 @@ private:
      */
     [[nodiscard]] std::string look() const;
 
+    /*
+     * Walk through the exit in a direction.
+     * The player moves only when the room has that exit.
+     */
+    [[nodiscard]] std::string go(const std::string &direction);
+
 private:
     World::World world; // all rooms
 
