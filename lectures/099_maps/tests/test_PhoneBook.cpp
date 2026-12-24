@@ -1,0 +1,45 @@
+#include <map>
+#include <string>
+
+#include <catch2/catch_all.hpp>
+
+#include "../include/PhoneBook.h"
+
+/*
+ * Phone book test fixture.
+ * The phone book and the map are empty.
+ */
+class TestPhoneBook
+{
+public:
+    phone_book::PhoneBook::PhoneBook book;      // empty phone book
+    std::map<std::string, std::string> numbers; // empty map of the library
+};
+
+TEST_CASE_METHOD(TestPhoneBook, "A name has the number that was set", "[PhoneBook][testNumber]")
+{
+    book.setNumber("Anna", "555-0101");
+    REQUIRE(book.getNumberWithNameOrEmpty("Anna") == "555-0101");
+}
+
+TEST_CASE_METHOD(TestPhoneBook, "Setting a name again changes its number", "[PhoneBook][testNumber]")
+{
+    book.setNumber("Anna", "555-0101");
+    book.setNumber("Anna", "555-0199");
+    REQUIRE(book.getNumberWithNameOrEmpty("Anna") == "555-0199");
+    REQUIRE(book.getCount() == static_cast<std::size_t>(1));
+}
+
+TEST_CASE_METHOD(TestPhoneBook,
+                 "Asking for an unknown name adds nothing",
+                 "[PhoneBook][testUnknown]")
+{
+    REQUIRE(book.getNumberWithNameOrEmpty("Carl").empty());
+    REQUIRE(book.getCount() == static_cast<std::size_t>(0));
+}
+
+TEST_CASE_METHOD(TestPhoneBook, "Square brackets add an unknown key", "[PhoneBook][testBrackets]")
+{
+    REQUIRE(numbers["Carl"].empty());
+    REQUIRE(numbers.count("Carl") == static_cast<std::size_t>(1));
+}
