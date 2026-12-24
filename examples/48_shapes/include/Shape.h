@@ -15,9 +15,10 @@ public:
     explicit Shape(const std::string &name);
 
     /*
-     * Print that the base part ends.
+     * Destroy the shape.
+     * Virtual, so derived parts end too.
      */
-    virtual ~Shape();
+    virtual ~Shape() = default;
 
 public:
     /*
@@ -26,9 +27,10 @@ public:
     [[nodiscard]] std::string getName() const;
 
     /*
-     * Get the area, a derived class can replace this function.
+     * Get the area.
+     * Each derived shape defines it.
      */
-    [[nodiscard]] virtual double getArea() const;
+    [[nodiscard]] virtual double getArea() const = 0;
 
 private:
     std::string name; // kind of shape
