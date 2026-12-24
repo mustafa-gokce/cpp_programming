@@ -23,4 +23,10 @@ std::string GenericShape::getName() const
     return this->name;
 }
 
+double GenericShape::getArea() const
+{
+    // without a form there is no area
+    return 0.0;
+}
+
 } // namespace shapes::GenericShape

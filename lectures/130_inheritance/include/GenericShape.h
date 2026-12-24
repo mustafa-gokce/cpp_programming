@@ -16,7 +16,7 @@ public:
     /*
      * Print that the base part ends.
      */
-    ~GenericShape();
+    virtual ~GenericShape();
 
     // delete copy constructor and copy assignment operator
     GenericShape(const GenericShape &) = delete;
@@ -31,6 +31,11 @@ public:
      * Get the name.
      */
     [[nodiscard]] std::string getName() const;
+
+    /*
+     * Get the area, a derived class can replace this function.
+     */
+    [[nodiscard]] virtual double getArea() const;
 
 private:
     const std::string name; // kind of shape
