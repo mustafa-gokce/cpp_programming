@@ -101,10 +101,10 @@ TEST_CASE_METHOD(TestWorld, "A wrong world is refused", "[World][testRefuse]")
         "room hall\ntext A.\nitem\n",                  // no item
         "room hall\ntext A.\nitem old key\n",          // two words
         "room a\ntext A.\nitem key\n"
-        "room b\ntext B.\nitem key\n",                          // item twice
-        "room hall\ntext A.\nitem key\nlock north key\n",      // no exit
-        "room hall\ntext A.\nexit up hall\nlock up key\n",      // no such item
-        "room hall\ntext A.\nexit up hall\nlock up\n",          // no key
+        "room b\ntext B.\nitem key\n",                     // item twice
+        "room hall\ntext A.\nitem key\nlock north key\n",  // no exit
+        "room hall\ntext A.\nexit up hall\nlock up key\n", // no such item
+        "room hall\ntext A.\nexit up hall\nlock up\n",     // no key
         "room hall\ntext A.\nitem key\nexit up hall\n"
         "lock up key now\n", // three words
     };
