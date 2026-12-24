@@ -57,6 +57,9 @@ TEST_CASE_METHOD(TestFields, "Other texts give no number", "[Fields][testRefused
     const std::vector<std::string> texts{"abc", "12abc", "", "99999999999"};
 
     for (const std::string &text : texts) {
+        // shows the text when the check fails
+        CAPTURE(text);
+
         REQUIRE(fields::Fields::getNumber(text) == std::nullopt);
     }
 }
