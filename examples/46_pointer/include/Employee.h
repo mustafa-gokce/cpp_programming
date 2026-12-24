@@ -10,9 +10,12 @@ class Employee
 {
 public:
     /*
-     * Create an employee with a name and a phone number.
+     * Create an employee with a name, a phone number and a manager.
+     * The manager is nullptr when there is none.
      */
-    explicit Employee(const std::string &name, const std::string &phoneNumber);
+    explicit Employee(const std::string &name,
+                      const std::string &phoneNumber,
+                      const Employee *manager);
 
 public:
     /*
@@ -25,9 +28,15 @@ public:
      */
     [[nodiscard]] std::string getPhoneNumber() const;
 
+    /*
+     * Get the manager, or nullptr when there is none.
+     */
+    [[nodiscard]] const Employee *getManager() const;
+
 private:
     std::string name;        // shown to people
     std::string phoneNumber; // kept as text
+    const Employee *manager; // not owned, may be nullptr
 };
 
 } // namespace pointer::Employee

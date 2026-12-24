@@ -4,21 +4,17 @@
 
 int main()
 {
-    // two employees
-    const pointer::Employee::Employee anna("Anna", "555-0101");
-    const pointer::Employee::Employee ben("Ben", "555-0102");
+    // clara has no manager: nullptr means no object
+    const pointer::Employee::Employee clara("Clara", "555-0100", nullptr);
+    const pointer::Employee::Employee anna("Anna", "555-0101", &clara);
+    const pointer::Employee::Employee ben("Ben", "555-0102", &anna);
 
-    // & gives the address of anna
-    const pointer::Employee::Employee *current = &anna;
+    // start with the manager of ben
+    const pointer::Employee::Employee *manager = ben.getManager();
 
-    // * gives the object at that address
-    std::cout << (*current).getName() << '\n';
-
-    // -> reaches a member through a pointer
-    std::cout << current->getPhoneNumber() << '\n';
-
-    // a pointer can be changed
-    current = &ben;
-    std::cout << current->getName() << '\n';
-    std::cout << current->getPhoneNumber() << '\n';
+    // check the pointer before it is used
+    while (manager != nullptr) {
+        std::cout << manager->getName() << ' ' << manager->getPhoneNumber() << '\n';
+        manager = manager->getManager();
+    }
 }
