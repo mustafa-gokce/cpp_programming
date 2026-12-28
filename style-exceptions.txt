@@ -55,3 +55,4 @@ lectures/151_conditional_operator/main.cpp C-706 the lecture teaches do-while
 lectures/156_copy_and_move/ C-304 the lecture writes move functions and calls them with std::move
 lectures/156_copy_and_move/src/TemporaryFile.cpp C-904 a constructor and operator= cannot return that the file was not written
 lectures/160_variants/src/Setting.cpp C-704 std::visit calls the lambda with each type of the variant, so its parameter is auto
+lectures/162_c_arrays/main.cpp C-605 the lecture shows what a C array is
