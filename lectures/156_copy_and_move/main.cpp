@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "include/TemporaryFile.h"
 
@@ -28,6 +29,12 @@ int main()
     const copy_and_move::TemporaryFile::TemporaryFile archive = std::move(draft);
     printFile("archive", archive);
     printFile("draft", draft);
+
+    // the vector grows, and its files must change their place without a copy
+    std::vector<copy_and_move::TemporaryFile::TemporaryFile> files;
+    files.push_back(copy_and_move::TemporaryFile::TemporaryFile("one"));
+    files.push_back(copy_and_move::TemporaryFile::TemporaryFile("two"));
+    files.push_back(copy_and_move::TemporaryFile::TemporaryFile("three"));
 
     // one number for all objects, asked without an object
     const int createdCount = copy_and_move::TemporaryFile::TemporaryFile::getCreatedCount();
