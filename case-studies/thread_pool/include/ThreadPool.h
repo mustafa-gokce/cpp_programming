@@ -1,7 +1,9 @@
 #ifndef THREAD_POOL_THREAD_POOL_H
 #define THREAD_POOL_THREAD_POOL_H
 
+#include <condition_variable>
 #include <cstddef>
+#include <mutex>
 #include <thread>
 #include <vector>
 
@@ -11,13 +13,13 @@ class ThreadPool final
 {
 public:
     /*
-     * Fixed number of worker threads, the pool waits for them at its end.
+     * Fixed number of worker threads that sleep until the pool ends.
      * The workers keep the address of the pool, so it is neither copied nor moved.
      */
     explicit ThreadPool(std::size_t workerCount);
 
     /*
-     * Wait until every worker has ended.
+     * Wake every worker and wait until all of them have ended.
      */
     ~ThreadPool();
 
@@ -31,12 +33,15 @@ public:
 
 private:
     /*
-     * Say when a worker starts and ends.
+     * Sleep until the pool ends, and say when the worker starts and ends.
      */
     void runWorker(std::size_t number);
 
 private:
-    std::vector<std::thread> workers; // one thread for each worker
+    std::mutex mutex;                  // protects stopping
+    std::condition_variable condition; // wakes the sleeping workers
+    std::vector<std::thread> workers;  // one thread for each worker
+    bool stopping;                     // true when the pool ends
 };
 
 } // namespace thread_pool::ThreadPool
