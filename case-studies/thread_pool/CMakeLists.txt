@@ -15,6 +15,7 @@ find_package(Threads REQUIRED)
 
 # the finder of files with equal content and the thread pool
 add_library(${PROJECT_NAME}_lib
+    include/Settings.h
     include/ThreadPool.h src/ThreadPool.cpp
     include/FileFinder.h src/FileFinder.cpp
 )
