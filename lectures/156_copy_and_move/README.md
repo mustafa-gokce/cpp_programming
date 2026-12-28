@@ -1,6 +1,7 @@
 # Temporary files
 
 Each object creates a file with one line of text and removes it when the object ends.
+A copy gets a file of its own, and a copy assignment replaces only the text.
 A static member counts the files that all objects together have created.
 
 ## Build
@@ -18,6 +19,6 @@ On Windows the program is `build\copy_and_move.exe`. In PowerShell type `cd buil
 
 ## Output
 
-    temporary_1.txt
-    temporary_2.txt
+    copy: [temporary_2.txt] changed copy
+    draft: [temporary_1.txt] first draft
     files created: 2
