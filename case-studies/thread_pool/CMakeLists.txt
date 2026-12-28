@@ -42,6 +42,7 @@ enable_testing()
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
 add_executable(${PROJECT_NAME}_test
     tests/test_main.cpp
+    tests/test_ThreadPool.cpp
     tests/test_FileFinder.cpp
 )
 target_link_libraries(${PROJECT_NAME}_test PRIVATE
