@@ -20,6 +20,16 @@ public:
      */
     ~TemporaryFile();
 
+    /*
+     * Create a copy with a new file that holds the same text.
+     */
+    TemporaryFile(const TemporaryFile &other);
+
+    /*
+     * Take over the text of the other object, this object keeps its own file.
+     */
+    TemporaryFile &operator=(const TemporaryFile &other);
+
 public:
     /*
      * Get the number of files that all objects together have created.
@@ -30,6 +40,17 @@ public:
      * Get the path of the file.
      */
     [[nodiscard]] std::string getPath() const;
+
+    /*
+     * Get the text of the file.
+     */
+    [[nodiscard]] std::string getText() const;
+
+    /*
+     * Replace the text of the file.
+     * A file that cannot be written throws std::runtime_error.
+     */
+    void setText(const std::string &text);
 
 private:
     /*

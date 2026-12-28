@@ -12,14 +12,8 @@ int TemporaryFile::createdCount = 0;
 TemporaryFile::TemporaryFile(const std::string &text)
     : path(TemporaryFile::getNextPath())
 {
-    // write the text at once
-    std::ofstream file(this->path);
-    file << text << std::flush;
-
-    // the file must hold the text, a constructor has no result that could say so
-    if (!file) {
-        throw std::runtime_error("cannot write " + this->path.string());
-    }
+    // the new file gets its text
+    this->setText(text);
 }
 
 TemporaryFile::~TemporaryFile()
@@ -27,6 +21,27 @@ TemporaryFile::~TemporaryFile()
     // a file that is gone already is no problem here
     std::error_code error;
     std::filesystem::remove(this->path, error);
+}
+
+TemporaryFile::TemporaryFile(const TemporaryFile &other)
+    : path(TemporaryFile::getNextPath())
+{
+    // a second file with the same text
+    this->setText(other.getText());
+}
+
+TemporaryFile &TemporaryFile::operator=(const TemporaryFile &other)
+{
+    // objects must be different, otherwise there is nothing to copy
+    if (this == &other) {
+        return *this;
+    }
+
+    // this object exists already and keeps its file, only the text changes
+    this->setText(other.getText());
+
+    // the object itself is the result, as after every assignment
+    return *this;
 }
 
 int TemporaryFile::getCreatedCount()
@@ -39,6 +54,29 @@ std::string TemporaryFile::getPath() const
 {
     // expose the path
     return this->path.string();
+}
+
+std::string TemporaryFile::getText() const
+{
+    // read the only line of the file, without a file the text stays empty
+    std::ifstream file(this->path);
+    std::string text;
+    std::getline(file, text);
+
+    // expose the text
+    return text;
+}
+
+void TemporaryFile::setText(const std::string &text)
+{
+    // opening the file for writing removes the old text
+    std::ofstream file(this->path);
+    file << text << std::flush;
+
+    // the file must hold the new text
+    if (!file) {
+        throw std::runtime_error("cannot write " + this->path.string());
+    }
 }
 
 std::filesystem::path TemporaryFile::getNextPath()
