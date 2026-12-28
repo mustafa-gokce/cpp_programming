@@ -10,17 +10,29 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # settings of every target of the course
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/course_settings.cmake)
 
-# the finder of files with equal content
+# the thread library of the system
+find_package(Threads REQUIRED)
+
+# the finder of files with equal content and the thread pool
 add_library(${PROJECT_NAME}_lib
+    include/ThreadPool.h src/ThreadPool.cpp
     include/FileFinder.h src/FileFinder.cpp
 )
 target_link_libraries(${PROJECT_NAME}_lib PRIVATE
+    Threads::Threads
     course_settings
 )
 
 # the command-line tool
 add_executable(${PROJECT_NAME} main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE
+    ${PROJECT_NAME}_lib
+    course_settings
+)
+
+# a second program that only starts and stops a pool
+add_executable(${PROJECT_NAME}_demo demo.cpp)
+target_link_libraries(${PROJECT_NAME}_demo PRIVATE
     ${PROJECT_NAME}_lib
     course_settings
 )
