@@ -46,3 +46,5 @@ lectures/130_inheritance/main.cpp C-405 the lecture puts new objects into a std:
 lectures/130_inheritance/tests/test_GenericShape.cpp C-405 the test fills a list in the same way as main
 lectures/145_function_templates/include/Larger.h C-202 a template stands complete in its header, so it has no source file
 lectures/145_function_templates/include/Larger.h C-302 the lecture teaches a function template
+lectures/146_class_templates/include/History.h C-202 a template stands complete in its header, so it has no source file
+lectures/146_class_templates/include/History.h C-302 the lecture teaches a class template
