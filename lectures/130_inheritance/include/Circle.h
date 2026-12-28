@@ -1,6 +1,9 @@
 #ifndef SHAPES_CIRCLE_H
 #define SHAPES_CIRCLE_H
 
+#include <memory>
+#include <vector>
+
 #include "../include/GenericShape.h"
 
 namespace shapes::Circle {
@@ -32,9 +35,22 @@ public:
      */
     [[nodiscard]] double getArea() const final;
 
+    /*
+     * Get the radius.
+     * Only a circle has one.
+     */
+    [[nodiscard]] double getRadius() const;
+
 private:
     const double radius; // distance from the middle to the edge
 };
+
+/*
+ * Get the largest radius of all circles in the list.
+ * It is zero when there is no circle.
+ */
+[[nodiscard]]
+double getLargestRadius(const std::vector<std::unique_ptr<GenericShape::GenericShape>> &allShapes);
 
 } // namespace shapes::Circle
 
