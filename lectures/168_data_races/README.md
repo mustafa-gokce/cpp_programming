@@ -1,7 +1,7 @@
 # Shared counter
 
-Two threads add one to the same variable, a million times each, without any protection. This
-data race is there on purpose: the program shows that steps get lost.
+Two threads add one to the same counter, a million times each. A `std::mutex` protects the
+value, and a `std::lock_guard` locks and unlocks it, so no step is lost.
 
 ## Build
 
@@ -11,11 +11,11 @@ data race is there on purpose: the program shows that steps get lost.
 ## Run
 
     ./build/shared_counter
+    cd build && ctest --output-on-failure
 
-On Windows the program is `build\shared_counter.exe`.
+On Windows the program is `build\shared_counter.exe`. In PowerShell type `cd build` and
+`ctest --output-on-failure` on two lines.
 
 ## Output
 
-The number changes from run to run and is usually less than 2000000, for example:
-
-    counter: 1042485
+    counter: 2000000
