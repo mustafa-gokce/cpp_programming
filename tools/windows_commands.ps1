@@ -293,7 +293,7 @@ Invoke-Part 'L180 own project' {
     Invoke-Typed 'cp -r 049_catch my_project/catch'
     Add-Check 'cp -r copies the folder 049_catch' (Test-Path my_project/catch/catch2/catch_all.hpp)
 
-    # the object file of a Debug build has more parts than the normal format of Windows can hold
+    # some MinGW compilers cannot write the object file of a Debug build without -mbig-obj
     Invoke-Typed 'cd 049_catch'
     Invoke-Typed 'g++ -std=c++17 -g -c catch_amalgamated.cpp -o debug.o'
     Add-Info 'exit status of Catch2 with -g' $LASTEXITCODE
