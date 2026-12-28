@@ -57,3 +57,7 @@ lectures/156_copy_and_move/src/TemporaryFile.cpp C-904 a constructor and operato
 lectures/160_variants/src/Setting.cpp C-704 std::visit calls the lambda with each type of the variant, so its parameter is auto
 lectures/162_c_arrays/main.cpp C-605 the lecture shows what a C array is
 lectures/162_c_arrays/tests/test_Sum.cpp C-605 the test passes a C array to getSum
+lectures/165_code_reading/stats.h C-101,C-203,C-204,C-302,C-303,C-309,C-401,C-413,C-514,C-704,C-705,C-808 lecture 165 reads a program in the style of somebody else
+lectures/165_code_reading/main.cpp C-101,C-211,C-511,C-704,C-808,C-904 lecture 165 reads a program in the style of somebody else
+lectures/165_code_reading/stats.cpp C-101,C-206,C-603,C-701,C-704,C-705,C-707,C-806,C-808,C-904 lecture 165 reads a program in the style of somebody else
+lectures/165_code_reading T-114 the test comes in lecture 166
