@@ -3,6 +3,7 @@
 #include <fstream>
 #include <stdexcept>
 #include <system_error>
+#include <utility>
 
 namespace copy_and_move::TemporaryFile {
 
@@ -18,9 +19,8 @@ TemporaryFile::TemporaryFile(const std::string &text)
 
 TemporaryFile::~TemporaryFile()
 {
-    // a file that is gone already is no problem here
-    std::error_code error;
-    std::filesystem::remove(this->path, error);
+    // the file ends together with its object
+    this->removeFile();
 }
 
 TemporaryFile::TemporaryFile(const TemporaryFile &other)
@@ -39,6 +39,29 @@ TemporaryFile &TemporaryFile::operator=(const TemporaryFile &other)
 
     // this object exists already and keeps its file, only the text changes
     this->setText(other.getText());
+
+    // the object itself is the result, as after every assignment
+    return *this;
+}
+
+TemporaryFile::TemporaryFile(TemporaryFile &&other)
+    : path(std::move(other.path))
+{
+    // the other object must not remove the file that is ours now
+    other.path.clear();
+}
+
+TemporaryFile &TemporaryFile::operator=(TemporaryFile &&other)
+{
+    // objects must be different, otherwise the file would be lost
+    if (this == &other) {
+        return *this;
+    }
+
+    // end the own file first, then take over the other one
+    this->removeFile();
+    this->path = std::move(other.path);
+    other.path.clear();
 
     // the object itself is the result, as after every assignment
     return *this;
@@ -69,6 +92,11 @@ std::string TemporaryFile::getText() const
 
 void TemporaryFile::setText(const std::string &text)
 {
+    // an object that gave its file away needs a new one
+    if (this->path.empty()) {
+        this->path = TemporaryFile::getNextPath();
+    }
+
     // opening the file for writing removes the old text
     std::ofstream file(this->path);
     file << text << std::flush;
@@ -86,6 +114,13 @@ std::filesystem::path TemporaryFile::getNextPath()
 
     // the name carries the number
     return "temporary_" + std::to_string(TemporaryFile::createdCount) + ".txt";
+}
+
+void TemporaryFile::removeFile()
+{
+    // a file that is gone already is no problem here
+    std::error_code error;
+    std::filesystem::remove(this->path, error);
 }
 
 } // namespace copy_and_move::TemporaryFile

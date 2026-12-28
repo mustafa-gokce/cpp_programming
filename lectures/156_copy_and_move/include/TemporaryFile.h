@@ -30,6 +30,16 @@ public:
      */
     TemporaryFile &operator=(const TemporaryFile &other);
 
+    /*
+     * Take over the file of the other object, which has no file afterwards.
+     */
+    TemporaryFile(TemporaryFile &&other);
+
+    /*
+     * Remove the own file and take over the file of the other object.
+     */
+    TemporaryFile &operator=(TemporaryFile &&other);
+
 public:
     /*
      * Get the number of files that all objects together have created.
@@ -37,17 +47,18 @@ public:
     [[nodiscard]] static int getCreatedCount();
 
     /*
-     * Get the path of the file.
+     * Get the path of the file, it is empty after a move.
      */
     [[nodiscard]] std::string getPath() const;
 
     /*
-     * Get the text of the file.
+     * Get the text of the file, it is empty after a move.
      */
     [[nodiscard]] std::string getText() const;
 
     /*
      * Replace the text of the file.
+     * An object without a file gets a new one.
      * A file that cannot be written throws std::runtime_error.
      */
     void setText(const std::string &text);
@@ -58,9 +69,14 @@ private:
      */
     [[nodiscard]] static std::filesystem::path getNextPath();
 
+    /*
+     * Remove the file, if there is one.
+     */
+    void removeFile();
+
 private:
-    static int createdCount;          // files that all objects have created
-    const std::filesystem::path path; // path of the file of this object
+    static int createdCount;    // files that all objects have created
+    std::filesystem::path path; // path of the file, empty after a move
 };
 
 } // namespace copy_and_move::TemporaryFile
