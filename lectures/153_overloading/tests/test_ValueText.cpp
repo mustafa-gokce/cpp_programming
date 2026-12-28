@@ -35,7 +35,9 @@ TEST_CASE_METHOD(TestValueText, "Each type has its own text", "[ValueText][testO
     REQUIRE(overloading::ValueText::getText(room) == "'kitchen'");
 }
 
-TEST_CASE_METHOD(TestValueText, "Decimals get two digits", "[ValueText][testDigits]")
+TEST_CASE_METHOD(TestValueText, "Two digits are the default", "[ValueText][testDigits]")
 {
     REQUIRE(overloading::ValueText::getText(temperature) == "21.46");
+    REQUIRE(overloading::ValueText::getText(temperature, 1) == "21.5");
+    REQUIRE(overloading::ValueText::getText(temperature, 0) == "21");
 }
