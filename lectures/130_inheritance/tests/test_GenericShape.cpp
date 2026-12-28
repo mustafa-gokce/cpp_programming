@@ -61,3 +61,16 @@ TEST_CASE_METHOD(TestGenericShape,
     allShapes.push_back(std::make_unique<shapes::Rectangle::Rectangle>(2.5, 3.0));
     REQUIRE(shapes::GenericShape::getTotalArea(allShapes) == Catch::Approx(19.5));
 }
+
+TEST_CASE_METHOD(TestGenericShape, "Only circles count for the radius", "[GenericShape][testRadius]")
+{
+    // without a circle there is no radius
+    std::vector<std::unique_ptr<shapes::GenericShape::GenericShape>> allShapes;
+    allShapes.push_back(std::make_unique<shapes::Rectangle::Rectangle>(9.0, 9.0));
+    REQUIRE(shapes::Circle::getLargestRadius(allShapes) == Catch::Approx(0.0));
+
+    // the larger of two circles counts
+    allShapes.push_back(std::make_unique<shapes::Circle::Circle>(2.0));
+    allShapes.push_back(std::make_unique<shapes::Circle::Circle>(1.0));
+    REQUIRE(shapes::Circle::getLargestRadius(allShapes) == Catch::Approx(2.0));
+}
