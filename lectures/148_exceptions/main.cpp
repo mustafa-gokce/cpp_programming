@@ -2,6 +2,8 @@
 #include <iostream>
 #include <string>
 
+#include "include/Percent.h"
+
 int main(int argc, char *argv[])
 {
     // two arguments must be there, the name of the program and one word with the number
@@ -12,10 +14,10 @@ int main(int argc, char *argv[])
     }
     const std::string word = argv[1];
 
-    // std::stoi throws when the word does not start with a number
+    // std::stoi throws when no number stands in front, the constructor for a wrong number
     try {
-        const int percentage = std::stoi(word);
-        std::cout << "Percentage: " << percentage << '\n';
+        const percent::Percent::Percent percentage(std::stoi(word));
+        std::cout << "Percentage: " << percentage.getValue() << '\n';
     } catch (const std::exception &error) {
         // what() gives the text that came with the exception
         std::cerr << "Not possible: " << error.what() << '\n';
