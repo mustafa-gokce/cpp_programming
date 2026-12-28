@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <utility>
 
 #include "include/TemporaryFile.h"
 
@@ -10,8 +11,8 @@ void printFile(const std::string &name, const copy_and_move::TemporaryFile::Temp
 
 int main()
 {
-    // one object, one file
-    const copy_and_move::TemporaryFile::TemporaryFile draft("first draft");
+    // one object, one file, not const because it gives the file away later
+    copy_and_move::TemporaryFile::TemporaryFile draft("first draft");
 
     // change a copy, it ends with this block
     {
@@ -21,6 +22,11 @@ int main()
     }
 
     // the draft must still have its text
+    printFile("draft", draft);
+
+    // hand the draft over to the archive, and look at both
+    const copy_and_move::TemporaryFile::TemporaryFile archive = std::move(draft);
+    printFile("archive", archive);
     printFile("draft", draft);
 
     // one number for all objects, asked without an object
