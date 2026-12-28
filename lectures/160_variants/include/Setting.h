@@ -11,7 +11,7 @@ namespace variants::Setting {
  */
 struct Setting
 {
-    std::string name;                           // for example volume
+    const std::string name;                     // name of the setting, for example volume
     std::variant<bool, int, std::string> value; // on or off, a number or a text
 };
 
