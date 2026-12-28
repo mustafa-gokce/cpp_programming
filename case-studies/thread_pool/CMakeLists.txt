@@ -39,6 +39,12 @@ target_link_libraries(${PROJECT_NAME}_demo PRIVATE
     course_settings
 )
 
+# writes the files for a measurement of the finder
+add_executable(make_files make_files.cpp)
+target_link_libraries(make_files PRIVATE
+    course_settings
+)
+
 # tests, run by ctest
 enable_testing()
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
