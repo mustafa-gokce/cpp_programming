@@ -18,3 +18,15 @@ add_executable(${PROJECT_NAME}
 target_link_libraries(${PROJECT_NAME} PRIVATE
     course_settings
 )
+
+# tests, run by ctest
+enable_testing()
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
+add_executable(${PROJECT_NAME}_test
+    tests/test_History.cpp
+)
+target_link_libraries(${PROJECT_NAME}_test PRIVATE
+    Catch2::Catch2WithMain
+    course_settings
+)
+add_test(NAME ${PROJECT_NAME}_test COMMAND ${PROJECT_NAME}_test)
