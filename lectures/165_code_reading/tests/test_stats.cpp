@@ -35,3 +35,17 @@ TEST_CASE_METHOD(TestWordStats, "Every word is counted, a dash is not", "[WordSt
     REQUIRE(testStats.words().size() == static_cast<std::size_t>(5));
     REQUIRE(testStats.count("the") == 2);
 }
+
+TEST_CASE_METHOD(TestWordStats,
+                 "A word below the minimum length is not counted",
+                 "[WordStats][testMinimumLength]")
+{
+    // words with fewer letters are left out
+    static constexpr std::size_t minimumLength = 4;
+    testStats.add(testText, minimumLength);
+
+    // "room" has exactly four letters and stays, "the" has three
+    REQUIRE(testStats.count() == 4);
+    REQUIRE(testStats.count("room") == 1);
+    REQUIRE(testStats.count("the") == 0);
+}
