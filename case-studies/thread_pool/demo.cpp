@@ -1,35 +1,39 @@
 #include <chrono>
 #include <cstddef>
 #include <iostream>
-#include <string>
 #include <thread>
+#include <vector>
 
 #include "include/ThreadPool.h"
 
 int main()
 {
-    // the pool lives only inside this block
-    {
-        static constexpr std::size_t workerCount = 4;
-        thread_pool::ThreadPool::ThreadPool pool(workerCount);
+    // one element for each result, so no two tasks write to the same one
+    static constexpr std::size_t taskCount = 8;
+    std::vector<std::size_t> results(taskCount);
 
-        // eight tasks for four workers, so some tasks have to wait
-        static constexpr int taskCount = 8;
-        static constexpr std::chrono::milliseconds workTime = std::chrono::milliseconds(100);
-        for (int number = 1; number <= taskCount; ++number) {
-            // each task needs its own copy of the number
-            const auto task = [number]() {
-                // the pause stands for real work
-                std::this_thread::sleep_for(workTime);
-                std::cout << "task " + std::to_string(number) + " is done\n";
-            };
-            pool.addTask(task);
-        }
+    // the pool is created after the results, so it ends before them
+    static constexpr std::size_t workerCount = 4;
+    thread_pool::ThreadPool::ThreadPool pool(workerCount);
 
-        // the block ends while tasks are still waiting
-        std::cout << "the pool ends now\n";
+    // eight tasks for four workers, so some tasks have to wait
+    static constexpr std::chrono::milliseconds workTime = std::chrono::milliseconds(100);
+    for (std::size_t index = 0; index < taskCount; ++index) {
+        // each task needs its own copy of the index, and all of them share the results
+        const auto task = [index, &results]() {
+            // the pause stands for real work
+            std::this_thread::sleep_for(workTime);
+            const std::size_t number = index + 1;
+            results.at(index) = number * number;
+        };
+        pool.addTask(task);
     }
 
-    // the destructor has finished all tasks, so this line comes last
-    std::cout << "the pool is gone\n";
+    // after this call all tasks have written their results
+    pool.waitForTasks();
+
+    // print the results in the order of the tasks, it is the same in each run
+    for (std::size_t index = 0; index < results.size(); ++index) {
+        std::cout << "task " << index + 1 << " gives " << results.at(index) << '\n';
+    }
 }
