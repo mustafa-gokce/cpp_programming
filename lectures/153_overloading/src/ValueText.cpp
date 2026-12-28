@@ -17,10 +17,9 @@ std::string getText(const int value)
     return std::to_string(value);
 }
 
-std::string getText(const double value)
+std::string getText(const double value, const int digitCount)
 {
-    // write the number with two digits behind the point
-    static constexpr int digitCount = 2;
+    // write the number with the wanted digits behind the point
     std::ostringstream output;
     output << std::fixed << std::setprecision(digitCount) << value;
 
