@@ -48,3 +48,5 @@ lectures/145_function_templates/include/Larger.h C-202 a template stands complet
 lectures/145_function_templates/include/Larger.h C-302 the lecture teaches a function template
 lectures/146_class_templates/include/History.h C-202 a template stands complete in its header, so it has no source file
 lectures/146_class_templates/include/History.h C-302 the lecture teaches a class template
+lectures/148_exceptions/main.cpp C-904 the lecture teaches exceptions
+lectures/148_exceptions T-114 the tests come in lecture 149
