@@ -1,10 +1,26 @@
 #include <filesystem>
 #include <string>
+#include <type_traits>
 #include <utility>
+#include <vector>
 
 #include <catch2/catch_all.hpp>
 
 #include "../include/TemporaryFile.h"
+
+/*
+ * Report with a title and a file.
+ * It writes none of the five functions.
+ */
+struct Report
+{
+    // not const, a move takes the content of both members
+    std::string title;                                // name of the report
+    copy_and_move::TemporaryFile::TemporaryFile file; // text of the report
+};
+
+// the compiler checks it when it builds the test: a move of a report does not throw
+static_assert(std::is_nothrow_move_constructible_v<Report>, "moving a report can throw");
 
 class TestTemporaryFile
 {
@@ -101,4 +117,27 @@ TEST_CASE_METHOD(TestTemporaryFile, "A moved object can be used again", "[Tempor
     file.setText("new draft");
     REQUIRE(file.getText() == "new draft");
     REQUIRE_FALSE(file.getPath() == archive.getPath());
+}
+
+TEST_CASE_METHOD(TestTemporaryFile, "The members copy a report", "[TemporaryFile][testReport]")
+{
+    const Report report{"January", file};
+    const Report copy = report;
+    REQUIRE(copy.title == "January");
+    REQUIRE(copy.file.getText() == "draft");
+    REQUIRE_FALSE(copy.file.getPath() == report.file.getPath());
+}
+
+TEST_CASE_METHOD(TestTemporaryFile, "A vector grows without a copy", "[TemporaryFile][testVector]")
+{
+    // three new files, and not one more while the vector grows
+    const int before = copy_and_move::TemporaryFile::TemporaryFile::getCreatedCount();
+    std::vector<copy_and_move::TemporaryFile::TemporaryFile> files;
+    files.push_back(copy_and_move::TemporaryFile::TemporaryFile("one"));
+    files.push_back(copy_and_move::TemporaryFile::TemporaryFile("two"));
+    files.push_back(copy_and_move::TemporaryFile::TemporaryFile("three"));
+
+    // the three files of the vector are the only new ones
+    REQUIRE(copy_and_move::TemporaryFile::TemporaryFile::getCreatedCount() == before + 3);
+    REQUIRE(files.front().getText() == "one");
 }
