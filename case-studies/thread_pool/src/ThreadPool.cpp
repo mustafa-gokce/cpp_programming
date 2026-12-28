@@ -27,7 +27,7 @@ ThreadPool::~ThreadPool()
         this->stopping = true;
     }
 
-    // wake all workers, each one has to end
+    // wake all workers, each one has to see the flag
     this->condition.notify_all();
 
     // join every worker, its object must not end while it can be joined
@@ -36,16 +36,54 @@ ThreadPool::~ThreadPool()
     });
 }
 
+void ThreadPool::addTask(const std::function<void()> &task)
+{
+    // change the queue under the lock, the end of this block unlocks it
+    {
+        const std::lock_guard<std::mutex> guard(this->mutex);
+        this->tasks.push(task);
+    }
+
+    // one new task needs only one worker
+    this->condition.notify_one();
+}
+
+std::optional<std::function<void()>> ThreadPool::takeTask()
+{
+    // sleep until there is a task or the pool ends
+    std::unique_lock<std::mutex> lock(this->mutex);
+    const auto isAwake = [this]() { return this->stopping || !this->tasks.empty(); };
+    this->condition.wait(lock, isAwake);
+
+    // queue must have a task, only a pool that ends wakes a worker without one
+    if (this->tasks.empty()) {
+        return std::nullopt;
+    }
+
+    // take the oldest task out of the queue
+    const std::function<void()> task = this->tasks.front();
+    this->tasks.pop();
+
+    // expose the task, the end of this function unlocks the mutex
+    return task;
+}
+
 void ThreadPool::runWorker(const std::size_t number)
 {
     // send each line as one text, several pieces could mix with the other threads
     const std::string name = "worker " + std::to_string(number);
     std::cout << name + " starts\n";
 
-    // sleep until the flag is true, the mutex is free during the sleep
-    {
-        std::unique_lock<std::mutex> lock(this->mutex);
-        this->condition.wait(lock, [this]() { return this->stopping; });
+    // run one task after the other
+    while (true) {
+        // task must exist, no value means that all work is done
+        const std::optional<std::function<void()>> task = this->takeTask();
+        if (!task.has_value()) {
+            break;
+        }
+
+        // the lock is free here, so the other workers can take tasks
+        task.value()();
     }
 
     // the pool ends, so this worker ends too

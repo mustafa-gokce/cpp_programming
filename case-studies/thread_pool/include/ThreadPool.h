@@ -3,7 +3,10 @@
 
 #include <condition_variable>
 #include <cstddef>
+#include <functional>
 #include <mutex>
+#include <optional>
+#include <queue>
 #include <thread>
 #include <vector>
 
@@ -13,13 +16,13 @@ class ThreadPool final
 {
 public:
     /*
-     * Fixed number of worker threads that sleep until the pool ends.
+     * Fixed number of worker threads that run the tasks of a queue.
      * The workers keep the address of the pool, so it is neither copied nor moved.
      */
     explicit ThreadPool(std::size_t workerCount);
 
     /*
-     * Wake every worker and wait until all of them have ended.
+     * Let the workers finish all tasks and wait until all of them have ended.
      */
     ~ThreadPool();
 
@@ -31,17 +34,30 @@ public:
     ThreadPool(ThreadPool &&) = delete;
     ThreadPool &operator=(ThreadPool &&) = delete;
 
+public:
+    /*
+     * Add a task to the queue, one of the workers runs it.
+     */
+    void addTask(const std::function<void()> &task);
+
 private:
     /*
-     * Sleep until the pool ends, and say when the worker starts and ends.
+     * Take the oldest task out of the queue, and sleep while there is none.
+     * A pool that ends and has no task left gives no value.
+     */
+    [[nodiscard]] std::optional<std::function<void()>> takeTask();
+
+    /*
+     * Run tasks until the pool ends, and say when the worker starts and ends.
      */
     void runWorker(std::size_t number);
 
 private:
-    std::mutex mutex;                  // protects stopping
-    std::condition_variable condition; // wakes the sleeping workers
-    std::vector<std::thread> workers;  // one thread for each worker
-    bool stopping;                     // true when the pool ends
+    std::mutex mutex;                        // protects tasks and stopping
+    std::condition_variable condition;       // wakes the sleeping workers
+    std::vector<std::thread> workers;        // one thread for each worker
+    std::queue<std::function<void()>> tasks; // tasks that wait for a worker
+    bool stopping;                           // true when the pool ends
 };
 
 } // namespace thread_pool::ThreadPool
