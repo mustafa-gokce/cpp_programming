@@ -18,7 +18,7 @@ target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
 )
 
-# program that creates two files and counts them
+# program that copies a file and changes the copy
 add_executable(${PROJECT_NAME}
     main.cpp
 )
