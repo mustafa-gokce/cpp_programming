@@ -27,6 +27,7 @@ int main()
 
     // print what the whole list gives
     std::cout << "total area: " << shapes::GenericShape::getTotalArea(allShapes) << '\n';
+    std::cout << "largest radius: " << shapes::Circle::getLargestRadius(allShapes) << '\n';
 }
 
 void printArea(const shapes::GenericShape::GenericShape &shape)
