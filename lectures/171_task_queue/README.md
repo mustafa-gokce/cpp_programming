@@ -18,4 +18,4 @@ On Windows the program is `build\task_queue.exe`.
 
     clean the cache
     save report.txt
-    2 tasks finished
+    2 tasks before me
