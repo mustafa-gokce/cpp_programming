@@ -22,7 +22,7 @@ public:
     TestMeasurementList &operator=(TestMeasurementList &&) = delete;
 
 protected:
-    const std::vector<int> values; // humidity in percent
+    std::vector<int> values; // humidity in percent
 };
 
 TEST_CASE_METHOD(TestMeasurementList,
@@ -42,4 +42,40 @@ TEST_CASE_METHOD(TestMeasurementList,
     REQUIRE(measurements::MeasurementList::getCountText(0) == "0 values");
     REQUIRE(measurements::MeasurementList::getCountText(1) == "1 value");
     REQUIRE(measurements::MeasurementList::getCountText(3) == "3 values");
+}
+
+TEST_CASE_METHOD(TestMeasurementList,
+                 "Values below the minimum are removed from the list",
+                 "[MeasurementList][testRemove]")
+{
+    // only the value 3 is below the minimum
+    measurements::MeasurementList::removeBelow(values, 10);
+    REQUIRE(values == std::vector<int>{40, 50});
+
+    // a value equal to the minimum stays, and an empty list is no problem
+    measurements::MeasurementList::removeBelow(values, 50);
+    REQUIRE(values == std::vector<int>{50});
+    measurements::MeasurementList::removeBelow(values, 51);
+    measurements::MeasurementList::removeBelow(values, 51);
+    REQUIRE(values.empty());
+}
+
+TEST_CASE_METHOD(TestMeasurementList,
+                 "Each value is brought into the range from 0 to 100",
+                 "[MeasurementList][testLimit]")
+{
+    values.push_back(104);
+    values.push_back(-2);
+    measurements::MeasurementList::limitToPercent(values);
+    REQUIRE(values == std::vector<int>{40, 3, 50, 100, 0});
+}
+
+TEST_CASE_METHOD(TestMeasurementList,
+                 "The spread is the largest value minus the smallest",
+                 "[MeasurementList][testSpread]")
+{
+    // the largest value is not the last one
+    values.push_back(10);
+    REQUIRE(measurements::MeasurementList::getSpread(values) == 47);
+    REQUIRE(measurements::MeasurementList::getSpread(std::vector<int>()) == 0);
 }
