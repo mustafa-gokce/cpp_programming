@@ -2,6 +2,7 @@
 
 Each object creates a file with one line of text and removes it when the object ends.
 A copy gets a file of its own, and a copy assignment replaces only the text.
+A move hands the file over, and the other object has no file any more.
 A static member counts the files that all objects together have created.
 
 ## Build
@@ -21,4 +22,6 @@ On Windows the program is `build\copy_and_move.exe`. In PowerShell type `cd buil
 
     copy: [temporary_2.txt] changed copy
     draft: [temporary_1.txt] first draft
+    archive: [temporary_1.txt] first draft
+    draft: []
     files created: 2
