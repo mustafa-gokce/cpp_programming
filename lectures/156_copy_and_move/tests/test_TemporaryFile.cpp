@@ -52,3 +52,26 @@ TEST_CASE_METHOD(TestTemporaryFile, "All objects share one count", "[TemporaryFi
     REQUIRE(copy_and_move::TemporaryFile::TemporaryFile::getCreatedCount() == before + 2);
     REQUIRE_FALSE(second.getPath() == third.getPath());
 }
+
+TEST_CASE_METHOD(TestTemporaryFile, "A copy gets its own file", "[TemporaryFile][testCopy]")
+{
+    // a change of the copy must not reach the original
+    {
+        copy_and_move::TemporaryFile::TemporaryFile copy = file;
+        REQUIRE(copy.getText() == "draft");
+        copy.setText("changed");
+        REQUIRE(file.getText() == "draft");
+    }
+
+    // the copy is gone, the file of the original is still there
+    REQUIRE(file.getText() == "draft");
+}
+
+TEST_CASE_METHOD(TestTemporaryFile, "An assignment keeps the file", "[TemporaryFile][testCopy]")
+{
+    copy_and_move::TemporaryFile::TemporaryFile other("other");
+    const std::string path = other.getPath();
+    other = file;
+    REQUIRE(other.getText() == "draft");
+    REQUIRE(other.getPath() == path);
+}
