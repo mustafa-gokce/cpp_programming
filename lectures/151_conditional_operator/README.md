@@ -1,7 +1,7 @@
-# Conditional operator, continue and do-while
+# Conditional operator, do-while, std::clamp and erase
 
-The program counts five values of the humidity and asks for a minimum until the answer is
-from 0 to 100. Then it prints the mean of the values that are not below the minimum.
+The program asks for a minimum from 0 to 100 and prints the mean of the values that are not
+below it. Then it removes the others and brings the rest into the range.
 
 ## Build
 
@@ -18,10 +18,12 @@ On Windows the program is `build\measurements.exe`. In PowerShell type `cd build
 
 ## Output
 
-With the answers -5, 120 and 10:
+With the answers 120 and 10:
 
     5 values
-    Minimum (0 to 100): -5
     Minimum (0 to 100): 120
     Minimum (0 to 100): 10
     mean: 65
+    40 55 104 61
+    40 55 100 61
+    spread: 60
