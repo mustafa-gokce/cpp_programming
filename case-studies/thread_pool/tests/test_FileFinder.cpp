@@ -8,6 +8,7 @@
 #include <catch2/catch_all.hpp>
 
 #include "../include/FileFinder.h"
+#include "../include/Settings.h"
 
 using namespace thread_pool;
 
@@ -85,4 +86,35 @@ TEST_CASE_METHOD(TestFileFinder, "A folder inside is left out", "[FileFinder][te
 TEST_CASE_METHOD(TestFileFinder, "A missing folder fails", "[FileFinder][testMissing]")
 {
     REQUIRE_FALSE(FileFinder::getHashGroups(folder / "nothing").has_value());
+}
+
+TEST_CASE_METHOD(TestFileFinder, "Four threads group like one", "[FileFinder][testPool]")
+{
+    // many small files with ten different contents
+    static constexpr int fileCount = 100;
+    static constexpr int contentCount = 10;
+    for (int number = 0; number < fileCount; ++number) {
+        writeFile(std::to_string(number) + ".txt", std::to_string(number % contentCount));
+    }
+
+    // every task has to put its result at its own place
+    static constexpr std::size_t threadCount = 4;
+    const std::optional<FileFinder::HashGroups> groups = FileFinder::getHashGroups(folder,
+                                                                                   threadCount);
+    REQUIRE(groups.has_value());
+    REQUIRE(groups->size() == static_cast<std::size_t>(contentCount));
+    REQUIRE(groups == FileFinder::getHashGroups(folder));
+}
+
+TEST_CASE_METHOD(TestFileFinder, "The maximum number is allowed", "[FileFinder][testCount]")
+{
+    REQUIRE(FileFinder::getHashGroups(folder, Settings::MAXIMUM_THREAD_COUNT).has_value());
+}
+
+TEST_CASE_METHOD(TestFileFinder, "A wrong thread number fails", "[FileFinder][testCount]")
+{
+    // one number below the range and one above it
+    static constexpr std::size_t tooMany = Settings::MAXIMUM_THREAD_COUNT + 1;
+    REQUIRE_FALSE(FileFinder::getHashGroups(folder, 0).has_value());
+    REQUIRE_FALSE(FileFinder::getHashGroups(folder, tooMany).has_value());
 }
