@@ -20,8 +20,8 @@ int max_count(const std::map<Key, int> &counts) {
 
 class word_stats {
  public:
-  // count every word of a stream
-  void add(std::istream &in);
+  // count the words of a stream that have at least min_length letters
+  void add(std::istream &in, std::size_t min_length = 1);
 
   // expose the number of words
   int count() const { return total_; }

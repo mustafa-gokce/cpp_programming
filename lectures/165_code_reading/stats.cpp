@@ -13,12 +13,15 @@ std::string word_stats::clean(const std::string_view word) {
   return key;
 }
 
-void word_stats::add(std::istream &in) {
+void word_stats::add(std::istream &in, const std::size_t min_length) {
   std::string word;
   while (in >> word) {
     // a dash alone has no letters, so this round of the loop ends early
     const auto key = clean(word);
     if (key.empty()) { continue; }
+
+    // leave out a word that is too short
+    if (key.size() < min_length) { continue; }
 
     counts_[key]++;
     total_++;
