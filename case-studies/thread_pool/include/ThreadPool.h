@@ -40,12 +40,24 @@ public:
      */
     void addTask(const std::function<void()> &task);
 
+    /*
+     * Wait until the queue is empty and no worker is busy.
+     * A task of this pool must not call it, the task would wait for itself.
+     */
+    void waitForTasks();
+
 private:
     /*
      * Take the oldest task out of the queue, and sleep while there is none.
+     * A worker that gets a task counts as busy.
      * A pool that ends and has no task left gives no value.
      */
     [[nodiscard]] std::optional<std::function<void()>> takeTask();
+
+    /*
+     * Count a worker as free again and wake those who wait for the tasks.
+     */
+    void finishTask();
 
     /*
      * Run tasks until the pool ends.
@@ -53,10 +65,12 @@ private:
     void runWorker();
 
 private:
-    std::mutex mutex;                        // protects tasks and stopping
+    std::mutex mutex;                        // protects tasks, busyCount and stopping
     std::condition_variable condition;       // wakes the sleeping workers
+    std::condition_variable taskFinished;    // wakes those who wait for the tasks
     std::vector<std::thread> workers;        // one thread for each worker
     std::queue<std::function<void()>> tasks; // tasks that wait for a worker
+    std::size_t busyCount;                   // workers that have a task now
     bool stopping;                           // true when the pool ends
 };
 

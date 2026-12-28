@@ -5,7 +5,8 @@
 namespace thread_pool::ThreadPool {
 
 ThreadPool::ThreadPool(const std::size_t workerCount)
-    : stopping(false)
+    : busyCount(0)
+    , stopping(false)
 {
     // start the workers
     for (std::size_t worker = 0; worker < workerCount; ++worker) {
@@ -46,6 +47,14 @@ void ThreadPool::addTask(const std::function<void()> &task)
     this->condition.notify_one();
 }
 
+void ThreadPool::waitForTasks()
+{
+    // an empty queue is not enough, a worker may still run a task
+    std::unique_lock<std::mutex> lock(this->mutex);
+    const auto isDone = [this]() { return this->tasks.empty() && this->busyCount == 0; };
+    this->taskFinished.wait(lock, isDone);
+}
+
 std::optional<std::function<void()>> ThreadPool::takeTask()
 {
     // sleep until there is a task or the pool ends
@@ -62,8 +71,23 @@ std::optional<std::function<void()>> ThreadPool::takeTask()
     const std::function<void()> task = this->tasks.front();
     this->tasks.pop();
 
+    // count under the same lock, so the task is never missing from both places at once
+    ++this->busyCount;
+
     // expose the task, the end of this function unlocks the mutex
     return task;
+}
+
+void ThreadPool::finishTask()
+{
+    // count down under the lock, the end of this block unlocks it
+    {
+        const std::lock_guard<std::mutex> guard(this->mutex);
+        --this->busyCount;
+    }
+
+    // every waiting thread has to check again
+    this->taskFinished.notify_all();
 }
 
 void ThreadPool::runWorker()
@@ -78,6 +102,7 @@ void ThreadPool::runWorker()
 
         // the lock is free here, so the other workers can take tasks
         task.value()();
+        this->finishTask();
     }
 }
 
