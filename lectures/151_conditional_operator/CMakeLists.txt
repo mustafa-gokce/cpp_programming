@@ -18,7 +18,7 @@ target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
 )
 
-# program that prints the values
+# program that asks for the minimum and prints the mean
 add_executable(${PROJECT_NAME}
     main.cpp
 )
