@@ -1,7 +1,8 @@
 # Duplicate finder
 
 The program finds files with equal content in one folder: it groups them by the hash value of
-their content. The six small files in `data` are there to try it.
+their content. The six small files in `data` are there to try it. The program
+`thread_pool_demo` shows the thread pool alone.
 
 ## Build
 
