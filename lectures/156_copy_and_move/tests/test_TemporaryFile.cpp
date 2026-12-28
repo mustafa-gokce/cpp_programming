@@ -1,5 +1,6 @@
 #include <filesystem>
 #include <string>
+#include <utility>
 
 #include <catch2/catch_all.hpp>
 
@@ -23,7 +24,7 @@ public:
     TestTemporaryFile &operator=(TestTemporaryFile &&) = delete;
 
 protected:
-    const copy_and_move::TemporaryFile::TemporaryFile file; // file with the text draft
+    copy_and_move::TemporaryFile::TemporaryFile file; // file with the text draft, may be moved
 };
 
 TEST_CASE_METHOD(TestTemporaryFile, "A file ends with its object", "[TemporaryFile][testEnd]")
@@ -74,4 +75,30 @@ TEST_CASE_METHOD(TestTemporaryFile, "An assignment keeps the file", "[TemporaryF
     other = file;
     REQUIRE(other.getText() == "draft");
     REQUIRE(other.getPath() == path);
+}
+
+TEST_CASE_METHOD(TestTemporaryFile, "A move takes the file", "[TemporaryFile][testMove]")
+{
+    const std::string path = file.getPath();
+    const copy_and_move::TemporaryFile::TemporaryFile archive = std::move(file);
+    REQUIRE(archive.getPath() == path);
+    REQUIRE(archive.getText() == "draft");
+    REQUIRE(file.getPath().empty());
+}
+
+TEST_CASE_METHOD(TestTemporaryFile, "A move removes the old file", "[TemporaryFile][testMove]")
+{
+    copy_and_move::TemporaryFile::TemporaryFile other("other");
+    const std::string oldPath = other.getPath();
+    other = std::move(file);
+    REQUIRE(other.getText() == "draft");
+    REQUIRE_FALSE(std::filesystem::exists(oldPath));
+}
+
+TEST_CASE_METHOD(TestTemporaryFile, "A moved object can be used again", "[TemporaryFile][testMove]")
+{
+    const copy_and_move::TemporaryFile::TemporaryFile archive = std::move(file);
+    file.setText("new draft");
+    REQUIRE(file.getText() == "new draft");
+    REQUIRE_FALSE(file.getPath() == archive.getPath());
 }
