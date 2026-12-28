@@ -1,17 +1,18 @@
 #include <iostream>
 #include <thread>
 
+#include "include/Counter.h"
+
 int main()
 {
-    // one variable that both threads change
-    int counter = 0;
+    // one counter that both threads change
+    shared_counter::Counter::Counter counter;
 
     // the work of one thread is to add one, a million times
     const auto countUp = [&counter]() {
         static constexpr int stepCount = 1000000;
         for (int step = 0; step < stepCount; ++step) {
-            // wrong on purpose: nothing stops the other thread between read and write
-            ++counter;
+            counter.add();
         }
     };
 
@@ -21,6 +22,6 @@ int main()
     first.join();
     second.join();
 
-    // steps of one thread can overwrite steps of the other, so the sum is not reliable
-    std::cout << "counter: " << counter << '\n';
+    // no step is lost, so every run prints the same sum
+    std::cout << "counter: " << counter.getValue() << '\n';
 }
