@@ -1,0 +1,2 @@
+Monday: check the backup
+Friday: send the report
