@@ -1,0 +1,2 @@
+The sensor reads the room - then
+the sensor waits again.
