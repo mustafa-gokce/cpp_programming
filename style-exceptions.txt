@@ -52,3 +52,4 @@ lectures/148_exceptions/main.cpp C-904 the lecture teaches exceptions
 lectures/148_exceptions/src/Percent.cpp C-904 the lecture teaches exceptions in constructors
 lectures/148_exceptions/tests/test_Percent.cpp C-904 the test catches what the constructor throws
 lectures/151_conditional_operator/main.cpp C-706 the lecture teaches do-while
+lectures/156_copy_and_move/src/TemporaryFile.cpp C-904 a constructor cannot return that the file was not written
