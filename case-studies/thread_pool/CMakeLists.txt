@@ -30,7 +30,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     course_settings
 )
 
-# a second program that only starts and stops a pool
+# a second program that runs tasks on a pool
 add_executable(${PROJECT_NAME}_demo demo.cpp)
 target_link_libraries(${PROJECT_NAME}_demo PRIVATE
     ${PROJECT_NAME}_lib
