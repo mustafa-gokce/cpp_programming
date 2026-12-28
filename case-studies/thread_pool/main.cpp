@@ -4,26 +4,42 @@
 #include <optional>
 #include <string>
 
+#include "include/Arguments.h"
 #include "include/FileFinder.h"
+#include "include/Settings.h"
+
+// shorter names for the namespaces of the arguments, the finder and the settings
+namespace Arguments = thread_pool::Arguments;
+namespace FileFinder = thread_pool::FileFinder;
+namespace Settings = thread_pool::Settings;
 
 /*
  * Print the groups that may hold copies, then the number of all files.
  */
-void printGroups(const thread_pool::FileFinder::HashGroups &groups);
+void printGroups(const FileFinder::HashGroups &groups);
 
 int main(int argc, char *argv[])
 {
-    // folder must be given, the program name counts too
-    static constexpr int argumentCount = 2;
+    // folder and threads must be given, the program name counts too
+    static constexpr int argumentCount = 3;
     if (argc != argumentCount) {
-        std::cerr << "Usage: thread_pool FOLDER\n";
+        std::cerr << "Usage: thread_pool FOLDER THREADS\n";
         return 1;
     }
     const std::string folder = argv[1];
+    const std::string threadCountAsString = argv[2];
+
+    // threads must be right, a wrong number ends the program before a file is read
+    const std::optional<std::size_t> threadCount = Arguments::getThreadCount(threadCountAsString);
+    if (!threadCount.has_value()) {
+        std::cerr << "THREADS must be from 1 to " << Settings::MAXIMUM_THREAD_COUNT;
+        std::cerr << ", not " << threadCountAsString << '\n';
+        return 1;
+    }
 
     // groups must exist, no value means that something could not be read
-    const std::optional<thread_pool::FileFinder::HashGroups> groups
-        = thread_pool::FileFinder::getHashGroups(folder);
+    const std::optional<FileFinder::HashGroups> groups
+        = FileFinder::getHashGroups(folder, threadCount.value());
     if (!groups.has_value()) {
         std::cerr << "Cannot read the files in " << folder << '\n';
         return 1;
@@ -33,7 +49,7 @@ int main(int argc, char *argv[])
     printGroups(groups.value());
 }
 
-void printGroups(const thread_pool::FileFinder::HashGroups &groups)
+void printGroups(const FileFinder::HashGroups &groups)
 {
     // a group of two or more files may hold copies
     std::size_t fileCount = 0;
