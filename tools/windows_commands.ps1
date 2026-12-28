@@ -274,7 +274,7 @@ Invoke-Part 'L074 CMake and ctest' {
     Add-Check 'ctest --output-on-failure passes' ((Invoke-Typed 'ctest --output-on-failure') -match '^100% tests passed')
 }
 
-Invoke-Part 'L166 loop' {
+Invoke-Part 'L177 loop' {
     Set-Location "$Folder/044_header_files"
     $output = Invoke-Typed 'foreach ($run in 1..100) { ./test_Square -r compact; if ($LASTEXITCODE -ne 0) { break } }' -Last 3
     Add-Check 'a test that passes runs 100 times' (@($output -match '^All tests passed').Count -eq 100)
@@ -287,7 +287,7 @@ Invoke-Part 'L166 loop' {
     Add-Check 'a test that fails ends the loop' (@($output -match 'failed: .* == 6').Count -eq 1)
 }
 
-Invoke-Part 'L169 own project' {
+Invoke-Part 'L180 own project' {
     Set-Location $Folder
     Invoke-Typed 'mkdir my_project'
     Invoke-Typed 'cp -r 049_catch my_project/catch'
