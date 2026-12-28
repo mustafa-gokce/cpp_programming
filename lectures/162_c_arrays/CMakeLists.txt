@@ -18,7 +18,7 @@ target_link_libraries(${PROJECT_NAME}_lib PRIVATE
     course_settings
 )
 
-# program that prints the three sums
+# program that prints the three sums and a name
 add_executable(${PROJECT_NAME}
     main.cpp
 )
