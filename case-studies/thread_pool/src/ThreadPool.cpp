@@ -1,18 +1,16 @@
 #include "../include/ThreadPool.h"
 
 #include <algorithm>
-#include <iostream>
-#include <string>
 
 namespace thread_pool::ThreadPool {
 
 ThreadPool::ThreadPool(const std::size_t workerCount)
     : stopping(false)
 {
-    // start the workers, each one gets its own number
-    for (std::size_t number = 1; number <= workerCount; ++number) {
+    // start the workers
+    for (std::size_t worker = 0; worker < workerCount; ++worker) {
         // the lambda captures this, so it can call a member function of this pool
-        const auto work = [this, number]() { this->runWorker(number); };
+        const auto work = [this]() { this->runWorker(); };
 
         // a new thread starts at once and runs the lambda
         this->workers.push_back(std::thread(work));
@@ -68,12 +66,8 @@ std::optional<std::function<void()>> ThreadPool::takeTask()
     return task;
 }
 
-void ThreadPool::runWorker(const std::size_t number)
+void ThreadPool::runWorker()
 {
-    // send each line as one text, several pieces could mix with the other threads
-    const std::string name = "worker " + std::to_string(number);
-    std::cout << name + " starts\n";
-
     // run one task after the other
     while (true) {
         // task must exist, no value means that all work is done
@@ -85,9 +79,6 @@ void ThreadPool::runWorker(const std::size_t number)
         // the lock is free here, so the other workers can take tasks
         task.value()();
     }
-
-    // the pool ends, so this worker ends too
-    std::cout << name + " ends\n";
 }
 
 } // namespace thread_pool::ThreadPool

@@ -48,9 +48,9 @@ private:
     [[nodiscard]] std::optional<std::function<void()>> takeTask();
 
     /*
-     * Run tasks until the pool ends, and say when the worker starts and ends.
+     * Run tasks until the pool ends.
      */
-    void runWorker(std::size_t number);
+    void runWorker();
 
 private:
     std::mutex mutex;                        // protects tasks and stopping
