@@ -64,3 +64,4 @@ lectures/165_code_reading/stats.h C-101,C-203,C-204,C-302,C-303,C-309,C-401,C-41
 lectures/165_code_reading/main.cpp C-101,C-211,C-511,C-704,C-808,C-904 lecture 165 reads a program in the style of somebody else
 lectures/165_code_reading/stats.cpp C-101,C-206,C-603,C-701,C-704,C-705,C-707,C-806,C-808,C-904 lecture 165 reads a program in the style of somebody else
 lectures/165_code_reading/tests/test_stats.cpp C-203,C-808 the test has the names of the program of somebody else
+case-studies/thread_pool/CMakeLists.txt M-301 the lecture runs the program as make_files, its target has the same name

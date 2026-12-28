@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <chrono>
 #include <cstddef>
 #include <iostream>
 #include <optional>
@@ -12,6 +13,10 @@
 namespace Arguments = thread_pool::Arguments;
 namespace FileFinder = thread_pool::FileFinder;
 namespace Settings = thread_pool::Settings;
+
+// short names for the clock that measures and for the unit of the result
+using Clock = std::chrono::steady_clock;
+using Milliseconds = std::chrono::milliseconds;
 
 /*
  * Print the groups that may hold copies, then the number of all files.
@@ -37,16 +42,24 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    // groups must exist, no value means that something could not be read
+    // this clock never goes back, so it is the right one for a duration
+    const Clock::time_point start = Clock::now();
     const std::optional<FileFinder::HashGroups> groups
         = FileFinder::getHashGroups(folder, threadCount.value());
+    const Clock::time_point end = Clock::now();
+
+    // keep the time between the two points in whole milliseconds
+    const Milliseconds spent = std::chrono::duration_cast<Milliseconds>(end - start);
+
+    // groups must exist, no value means that something could not be read
     if (!groups.has_value()) {
         std::cerr << "Cannot read the files in " << folder << '\n';
         return 1;
     }
 
-    // show which files may be copies
+    // show which files may be copies, and how long the search took
     printGroups(groups.value());
+    std::cout << "time: " << spent.count() << " ms\n";
 }
 
 void printGroups(const FileFinder::HashGroups &groups)
