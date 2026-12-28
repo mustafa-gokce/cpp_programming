@@ -35,5 +35,7 @@ int main()
 
     // the mutex is locked again, so the value is safe to read
     std::cout << "temperature: " << temperature << '\n';
+
+    // the second thread must end before its object does
     sensor.join();
 }
