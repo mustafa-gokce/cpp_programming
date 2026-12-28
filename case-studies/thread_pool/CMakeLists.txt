@@ -16,6 +16,7 @@ find_package(Threads REQUIRED)
 # the finder of files with equal content and the thread pool
 add_library(${PROJECT_NAME}_lib
     include/Settings.h
+    include/Arguments.h src/Arguments.cpp
     include/ThreadPool.h src/ThreadPool.cpp
     include/FileFinder.h src/FileFinder.cpp
 )
@@ -43,6 +44,7 @@ enable_testing()
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../dep/Catch2.cmake)
 add_executable(${PROJECT_NAME}_test
     tests/test_main.cpp
+    tests/test_Arguments.cpp
     tests/test_ThreadPool.cpp
     tests/test_FileFinder.cpp
 )
