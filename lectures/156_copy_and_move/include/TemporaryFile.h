@@ -32,13 +32,14 @@ public:
 
     /*
      * Take over the file of the other object, which has no file afterwards.
+     * It promises that no exception leaves it.
      */
-    TemporaryFile(TemporaryFile &&other);
+    TemporaryFile(TemporaryFile &&other) noexcept;
 
     /*
      * Remove the own file and take over the file of the other object.
      */
-    TemporaryFile &operator=(TemporaryFile &&other);
+    TemporaryFile &operator=(TemporaryFile &&other) noexcept;
 
 public:
     /*
@@ -72,7 +73,7 @@ private:
     /*
      * Remove the file, if there is one.
      */
-    void removeFile();
+    void removeFile() noexcept;
 
 private:
     static int createdCount;    // files that all objects have created

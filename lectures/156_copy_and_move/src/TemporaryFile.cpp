@@ -44,14 +44,14 @@ TemporaryFile &TemporaryFile::operator=(const TemporaryFile &other)
     return *this;
 }
 
-TemporaryFile::TemporaryFile(TemporaryFile &&other)
+TemporaryFile::TemporaryFile(TemporaryFile &&other) noexcept
     : path(std::move(other.path))
 {
     // the other object must not remove the file that is ours now
     other.path.clear();
 }
 
-TemporaryFile &TemporaryFile::operator=(TemporaryFile &&other)
+TemporaryFile &TemporaryFile::operator=(TemporaryFile &&other) noexcept
 {
     // objects must be different, otherwise the file would be lost
     if (this == &other) {
@@ -116,7 +116,7 @@ std::filesystem::path TemporaryFile::getNextPath()
     return "temporary_" + std::to_string(TemporaryFile::createdCount) + ".txt";
 }
 
-void TemporaryFile::removeFile()
+void TemporaryFile::removeFile() noexcept
 {
     // a file that is gone already is no problem here
     std::error_code error;
